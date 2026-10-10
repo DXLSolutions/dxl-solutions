@@ -24,10 +24,8 @@ export default function PrivacyPage() {
           <div>
             <h2>What we collect</h2>
             <p>
-              When you send an enquiry we receive the details you enter: your name, company, email address, phone or
-              WhatsApp number if you choose to give it, the services you are interested in, your budget range, timeline
-              and message. We also record basic campaign information from the page address (such as utm tags) so we know
-              how you found us.
+              This website has no forms. When you email or WhatsApp us, we receive what you send: your name, contact
+              details and anything you tell us about your project.
             </p>
           </div>
           <div>
@@ -40,9 +38,8 @@ export default function PrivacyPage() {
           <div>
             <h2>Where it is stored</h2>
             <p>
-              Enquiries are delivered to our internal customer records system and to our team by email through a
-              transactional email provider. Our website is hosted on Vercel, which keeps short lived technical logs to
-              operate the service securely.
+              Messages stay in our email and WhatsApp accounts, and we may note them in our internal customer records.
+              Our website is hosted on Vercel, which keeps short lived technical logs to operate the service securely.
             </p>
           </div>
           <div>

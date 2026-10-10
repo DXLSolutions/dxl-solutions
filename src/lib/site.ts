@@ -3,15 +3,16 @@
  * Change the email here (planned: solutions@dxl.global) and it updates
  * everywhere: header, footer, contact page, privacy notice and JSON-LD.
  */
-const whatsappNumber = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "").replace(/\D/g, "");
 
 export const site = {
   name: "DXL Solutions",
   parent: "DXL",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://solutions.dxl.global").replace(/\/$/, ""),
   email: "info@dxl.global",
-  /** Digits only, international format. Empty string hides WhatsApp everywhere. */
-  whatsapp: whatsappNumber,
+  /** Digits only, international format, used for wa.me links. */
+  whatsapp: "923339970011",
+  /** How the number is shown on the page. */
+  whatsappDisplay: "+92 333 997 0011",
   location: "Karachi, Pakistan",
   description:
     "DXL Solutions is a creative and technology team in Karachi building websites, mobile apps, brands and marketing for companies in the UK, the Gulf, the US and Pakistan.",
