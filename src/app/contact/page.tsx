@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import { Mail, MapPin, MessageCircle } from "lucide-react";
-import { EnquiryForm } from "@/components/contact/EnquiryForm";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Reveal } from "@/components/ui/Reveal";
@@ -15,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 const NEXT_STEPS = [
-  "We read every enquiry and reply within two working days.",
+  "Email or WhatsApp us a few lines about your project.",
   "A short call to understand your goals, timeline and budget.",
   "A written scope and quote, with no obligation.",
 ];
@@ -26,16 +24,15 @@ export default function ContactPage() {
     <section className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
       <div className="bg-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden />
       <div className="pointer-events-none absolute -top-40 -left-40 size-[520px] rounded-full bg-electric/40 blur-[120px]" aria-hidden />
-      <Container className="relative grid gap-14 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <Container className="relative max-w-3xl">
+        <div>
           <Reveal>
             <Eyebrow>Contact</Eyebrow>
             <h1 className="mt-6 text-[clamp(2.6rem,6.5vw,5.25rem)] leading-[0.98]">
               Tell us what you are <span className="text-gradient">building</span>.
             </h1>
             <p className="mt-6 max-w-md text-lg leading-relaxed text-mist">
-              Every project is scoped and quoted after a short call. Share as much or as little as you like and we will
-              take it from there.
+              Every project is scoped and quoted after a short call. Email or WhatsApp us and we will take it from there.
             </p>
           </Reveal>
 
@@ -68,7 +65,7 @@ export default function ContactPage() {
                     </span>
                     <span>
                       <span className="block text-sm text-mist">WhatsApp</span>
-                      <span className="block font-medium">Message us on WhatsApp</span>
+                      <span className="block font-medium">{site.whatsappDisplay}</span>
                     </span>
                   </a>
                 </li>
@@ -100,13 +97,6 @@ export default function ContactPage() {
           </Reveal>
         </div>
 
-        <div className="lg:col-span-7">
-          <Reveal delay={0.05}>
-            <Suspense fallback={<div className="min-h-[760px] rounded-[1.75rem] border border-line bg-ink-raised" aria-hidden />}>
-              <EnquiryForm />
-            </Suspense>
-          </Reveal>
-        </div>
       </Container>
     </section>
   );
