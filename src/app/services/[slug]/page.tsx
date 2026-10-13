@@ -33,7 +33,13 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
     title: service.title,
     description: service.metaDescription,
     alternates: { canonical: `/services/${service.slug}` },
-    openGraph: { title: `${service.title} | DXL Solutions`, description: service.metaDescription },
+    openGraph: {
+      title: `${service.title} | DXL Solutions`,
+      description: service.metaDescription,
+      url: `/services/${service.slug}`,
+      images: "/opengraph-image",
+    },
+    twitter: { card: "summary_large_image", images: "/opengraph-image" },
   };
 }
 

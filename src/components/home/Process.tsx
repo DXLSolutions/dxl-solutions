@@ -34,7 +34,7 @@ export function Process({ index = "02" }: { index?: string }) {
         <ol className="mt-16 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((step, i) => (
             <Reveal as="li" key={step.title} delay={i * 0.08} className="group relative bg-ink-raised p-7 sm:p-8">
-              <span className="font-display text-[5.5rem] leading-none font-semibold tracking-[-0.06em] text-paper/[0.08] transition-colors duration-500 group-hover:text-signal/40">
+              <span aria-hidden className="font-display text-[5.5rem] leading-none font-semibold tracking-[-0.06em] text-paper/[0.08] transition-colors duration-500 group-hover:text-signal/40">
                 0{i + 1}
               </span>
               <h3 className="mt-6 text-2xl">{step.title}</h3>
