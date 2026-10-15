@@ -14,8 +14,13 @@ export const serviceIcons: Record<ServiceSlug, typeof Code2> = {
 
 export function ServicesGrid({ heading = true }: { heading?: boolean }) {
   return (
-    <section className="py-24 sm:py-32" aria-labelledby={heading ? "services-title" : undefined}>
+    <section className="py-24 sm:py-32" aria-labelledby="services-title">
       <Container>
+        {!heading && (
+          <h2 id="services-title" className="sr-only">
+            Services
+          </h2>
+        )}
         {heading && (
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <Reveal className="lg:col-span-7">
