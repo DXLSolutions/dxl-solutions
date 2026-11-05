@@ -1,0 +1,65 @@
+import type { FC, ReactNode } from 'react'
+
+import Head from 'next/head'
+import { Seo } from '@/components/generals/seo'
+import { Layout } from '@/components/generals/layout'
+import { CtaSection } from '@/components/generals/cta-section'
+import { HomeHero } from '@/components/landing/home-hero'
+import { HomeTicker } from '@/components/landing/home-ticker'
+import { HomeManifesto } from '@/components/landing/home-manifesto'
+import { ServicesStack } from '@/components/landing/services-stack'
+import { ProcessRail } from '@/components/landing/process-rail'
+import { WorkPreview } from '@/components/landing/work-preview'
+import { HomeWhy } from '@/components/landing/home-why'
+import { HomeKarachi } from '@/components/landing/home-karachi'
+import { processSteps } from '@/constants/company'
+import { siteConfig } from '@/constants/site'
+
+const organizationSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ProfessionalService',
+    'name': siteConfig.name,
+    'description': siteConfig.description,
+    'email': siteConfig.email,
+    'telephone': siteConfig.whatsappDisplay,
+    'areaServed': ["United Kingdom", "The Gulf", "United States", "Pakistan"],
+    'address': {
+        '@type': 'PostalAddress',
+        'addressLocality': "Karachi",
+        'addressCountry': 'PK'
+    },
+    'parentOrganization': {
+        '@type': 'Organization',
+        'name': 'DXL'
+    }
+}
+
+const Home: FC = (): ReactNode => {
+    return (
+        <Layout>
+            <Seo />
+
+            <Head>
+                <script
+                    type='application/ld+json'
+                    dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+                />
+            </Head>
+
+            <HomeHero />
+            <HomeTicker />
+            <HomeManifesto />
+            <ServicesStack />
+            <ProcessRail
+                steps={processSteps}
+                intro="Every project follows the same four stages, with a live link to the work every week."
+            />
+            <WorkPreview />
+            <HomeWhy />
+            <HomeKarachi />
+            <CtaSection />
+        </Layout>
+    )
+}
+
+export default Home
