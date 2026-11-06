@@ -6,7 +6,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Stagger, StaggerItem } from '@/components/motion/reveal'
 import { TransitionLink } from '@/components/motion/page-transition'
-import { ServiceVisual } from '@/components/landing/service-visuals'
+import { ServiceWork } from '@/components/landing/service-work'
 import { services } from '@/constants/services'
 
 import {
@@ -114,7 +114,7 @@ export const ServicesIndex: FC = (): ReactNode => {
                                         hovered === service.slug ? 'opacity-100' : 'opacity-0'
                                     )}
                                 >
-                                    <ServiceVisual slug={service.slug} className='size-full' />
+                                    <ServiceWork slug={service.slug} className='size-full' />
                                 </div>
                             ))}
                         </motion.div>

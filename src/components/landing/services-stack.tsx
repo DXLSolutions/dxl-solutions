@@ -7,7 +7,7 @@ import { motion, useScroll, useTransform } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { ArrowLink } from '@/components/generals/button-link'
 import { SectionHeading } from '@/components/generals/section-heading'
-import { ServiceVisual } from '@/components/landing/service-visuals'
+import { ServiceWork } from '@/components/landing/service-work'
 import { services } from '@/constants/services'
 
 interface CardTheme {
@@ -88,7 +88,7 @@ const StackCard: FC<StackCardProps> = ({ service, index, total, progress }): Rea
                     </div>
 
                     <div aria-hidden className='relative min-h-0 flex-1 max-md:min-h-[300px] max-md:[@media(max-height:640px)]:hidden md:col-span-6 md:h-full'>
-                        <ServiceVisual slug={service.slug} className='absolute inset-0' />
+                        <ServiceWork slug={service.slug} className='absolute inset-0' />
                     </div>
 
                     <div className='md:hidden'>

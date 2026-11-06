@@ -1,0 +1,166 @@
+import type { FC, ReactNode } from 'react'
+import type { ServiceSlug } from '@/types'
+
+import Image from 'next/image'
+import { motion } from 'motion/react'
+import { cn } from '@/lib/utils'
+
+/*
+ * Real client work for each service card on the home page, in place of drawn placeholders.
+ * Every tile names the project it comes from.
+ */
+
+interface Tile {
+    src: string
+    name: string
+}
+
+const Label: FC<{ name: string, className?: string }> = ({ name, className }): ReactNode => (
+    <span className={cn('absolute bottom-2 left-2 z-10 bg-void/85 px-2 py-1 font-mono text-[9px] uppercase tracking-[0.16em] text-bone backdrop-blur-sm md:text-[10px]', className)}>
+        {name}
+    </span>
+)
+
+/* Websites: three live sites in browser windows, stacked. */
+const SITES: (Tile & { domain: string })[] = [
+    { src: '/images/work/axelerate/desktop-home.png', name: "Axelerate Engineering", domain: 'axelerate-axe.com' },
+    { src: '/images/work/lanka-coffee/desktop-home.png', name: "Lanka Coffee", domain: 'lanka-coffee.com' },
+    { src: '/images/work/dxl-academy/desktop-home.png', name: "DXL Academy", domain: 'dxl.academy' }
+]
+
+const WebWork: FC = (): ReactNode => (
+    <div className='relative h-full w-full'>
+        {SITES.map((site, index) => (
+            <motion.div
+                key={site.name}
+                className='absolute overflow-hidden border border-bone/15 bg-void shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]'
+                style={{ left: `${index * 9}%`, top: `${index * 13}%`, width: '82%', height: '62%', zIndex: index }}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.8, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+            >
+                <div className='flex items-center gap-2 border-b border-bone/10 px-3 py-2'>
+                    <span className='size-1.5 bg-ignition' />
+                    <span className='size-1.5 bg-bone/30' />
+                    <span className='size-1.5 bg-bone/30' />
+                    <span className='ml-2 truncate font-mono text-[9px] text-bone/50'>{site.domain}</span>
+                </div>
+                <div className='relative h-full'>
+                    <Image src={site.src} alt='' fill sizes='(min-width: 768px) 40vw, 80vw' className='object-cover object-top' />
+                </div>
+                <Label name={site.name} className='bottom-10' />
+            </motion.div>
+        ))}
+    </div>
+)
+
+/* Apps: the PGBX app, three screens fanned out. */
+const PHONES: string[] = ['/images/work/pgbx/mobile-splash.png', '/images/work/pgbx/mobile-rates.png', '/images/work/pgbx/mobile-services.png']
+
+const AppsWork: FC = (): ReactNode => (
+    <div className='relative flex h-full w-full items-center justify-center'>
+        {PHONES.map((src, index) => {
+            const offset = index - 1
+
+            return (
+                <motion.div
+                    key={src}
+                    className='absolute aspect-[375/812] h-[88%] overflow-hidden rounded-[22px] border-[5px] border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]'
+                    style={{ zIndex: index === 1 ? 2 : 1 }}
+                    initial={{ opacity: 0, x: 0, rotate: 0 }}
+                    whileInView={{ opacity: 1, x: `${offset * 62}%`, rotate: offset * 7, scale: index === 1 ? 1 : 0.9 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                >
+                    <Image src={src} alt='' fill sizes='240px' className='object-cover' />
+                </motion.div>
+            )
+        })}
+        <span className='absolute bottom-0 left-1/2 z-10 -translate-x-1/2 bg-void px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-bone'>
+            PGBX, gold and silver app
+        </span>
+    </div>
+)
+
+/* Social: two columns of real posts drifting past each other, like a feed. */
+const POSTS: Tile[][] = [
+    [
+        { src: '/images/work/burger-cult/02.webp', name: "Burger Cult" },
+        { src: '/images/work/house-brew/04.webp', name: "House Brew" },
+        { src: '/images/work/mission-ctrl/01.webp', name: "Mission CTRL" }
+    ],
+    [
+        { src: '/images/work/no-filter/01.webp', name: "No Filter" },
+        { src: '/images/work/margherita/01.webp', name: "Margherita" },
+        { src: '/images/work/mrch/04.webp', name: "MRCH" }
+    ],
+    [
+        { src: '/images/work/dosti-machine/01.webp', name: "Dosti Machine" },
+        { src: '/images/work/spread/04.webp', name: "Spread" },
+        { src: '/images/work/burger-cult/06.webp', name: "Burger Cult" }
+    ]
+]
+
+const SocialWork: FC = (): ReactNode => (
+    <div className='relative grid h-full w-full grid-cols-3 gap-2 overflow-hidden md:gap-3'>
+        {POSTS.map((column, index) => (
+            <motion.div
+                key={index}
+                className='flex flex-col gap-2 md:gap-3'
+                animate={{ y: index % 2 ? ['-18%', '0%', '-18%'] : ['0%', '-18%', '0%'] }}
+                transition={{ duration: 16 + index * 3, repeat: Infinity, ease: 'easeInOut' }}
+            >
+                {column.map(post => (
+                    <div key={post.src} className='relative aspect-[4/5] shrink-0 overflow-hidden bg-void'>
+                        <Image src={post.src} alt='' fill sizes='(min-width: 768px) 15vw, 30vw' className='object-cover' />
+                        <Label name={post.name} />
+                    </div>
+                ))}
+            </motion.div>
+        ))}
+    </div>
+)
+
+/* Brand identity: a wall of identities, one large and four around it. */
+const MARKS: (Tile & { area: string })[] = [
+    { src: '/images/work/mandarin-kitchen/meow.png', name: "Mandarin Kitchen", area: 'col-span-2 row-span-2' },
+    { src: '/images/work/khussa-mahal/01.webp', name: "Khussa Mahal", area: '' },
+    { src: '/images/work/breakout/passenger-approved.png', name: "Breakout Pakistan", area: '' },
+    { src: '/images/work/concrete-chilli/02.webp', name: "Concrete Chilli", area: '' },
+    { src: '/images/work/dil-ke-parday/02.webp', name: "Dil Ke Parday", area: '' }
+]
+
+const BrandWork: FC = (): ReactNode => (
+    <div className='grid h-full w-full grid-cols-3 grid-rows-3 gap-2 md:gap-3'>
+        {MARKS.map((mark, index) => (
+            <motion.div
+                key={mark.src}
+                className={cn('group relative overflow-hidden bg-void', mark.area, index === 4 && 'col-span-2')}
+                initial={{ opacity: 0, scale: 0.94 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.7, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            >
+                <Image src={mark.src} alt='' fill sizes='(min-width: 768px) 25vw, 50vw' className='object-cover transition-transform duration-700 group-hover:scale-105' />
+                <Label name={mark.name} />
+            </motion.div>
+        ))}
+    </div>
+)
+
+interface ServiceWorkProps {
+    slug: ServiceSlug
+    className?: string
+}
+
+export const ServiceWork: FC<ServiceWorkProps> = ({ slug, className }): ReactNode => {
+    return (
+        <div className={cn('overflow-hidden', className)}>
+            {slug === 'web' && <WebWork />}
+            {slug === 'apps' && <AppsWork />}
+            {slug === 'marketing' && <SocialWork />}
+            {slug === 'brand' && <BrandWork />}
+        </div>
+    )
+}

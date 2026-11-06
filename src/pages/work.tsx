@@ -5,7 +5,8 @@ import { Seo } from '@/components/generals/seo'
 import { Layout } from '@/components/generals/layout'
 import { PageHero } from '@/components/generals/page-hero'
 import { CtaSection } from '@/components/generals/cta-section'
-import { WorkIndex } from '@/components/landing/work-index'
+import { WorkDirectory } from '@/components/landing/work-directory'
+import { WorkCases } from '@/components/landing/work-cases'
 import { LiveShowcase } from '@/components/landing/work-live'
 import { ProjectInterlude } from '@/components/landing/work-interlude'
 import { liveProjects } from '@/constants/work'
@@ -15,15 +16,15 @@ const Work: FC = (): ReactNode => {
         <Layout>
             <Seo
                 title="Work"
-                description="Client work from DXL Solutions: the brand and website for DXL Academy in Karachi, the website and shop for Lanka Coffee in the Netherlands, the brand identity for Mandarin Kitchen, the website for Axelerate Engineering in Dubai, the drops for Breakout Pakistan, and the PGBX gold and silver app."
+                description="Client work from DXL Solutions: websites for DXL Academy, Lanka Coffee and Axelerate Engineering, the PGBX gold and silver app, brand identities for Mandarin Kitchen, Breakout Pakistan, Khussa Mahal and Burger Cult, and social media and event campaigns."
             />
 
             <PageHero
                 label="Work"
                 title="Real work, live for real clients."
-                intro="DXL Academy, Lanka Coffee and Axelerate Engineering are live, PGBX puts gold and silver in a phone, and Mandarin Kitchen and Breakout Pakistan carry identities we built."
+                intro="Websites, apps, brand identities and social media for clients in Pakistan, the Netherlands and the UAE. Filter by what you need, or open any project to see the work."
                 accents={{ real: 'text-ignition' }}
-                footer={<WorkIndex />}
+                footer={<WorkDirectory />}
             />
 
             {liveProjects.map((project, index) => (
@@ -39,6 +40,8 @@ const Work: FC = (): ReactNode => {
                     <LiveShowcase study={project} variant={index} />
                 </Fragment>
             ))}
+
+            <WorkCases />
 
             <CtaSection
                 title="Your brief, answered for real."
