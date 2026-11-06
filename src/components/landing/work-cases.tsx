@@ -12,7 +12,7 @@ import { caseStudies, disciplineLabel } from '@/constants/portfolio'
 /* The groups the cards sit in, by each project's first discipline. */
 const GROUPS: { key: Discipline, title: string, intro: string }[] = [
     { key: 'brand', title: "Brand identity", intro: "Names, marks, type, packaging and the places a brand has to show up: shopfronts, boxes, tags and billboards." },
-    { key: 'social', title: "Social media and campaigns", intro: "Feeds we run, launch campaigns and event branding, from the first teaser post to the ticket in your hand." }
+    { key: 'social', title: "Social media and campaigns", intro: "Launch campaigns and event branding, from the first teaser post to the ticket in your hand." }
 ]
 
 interface CardProps {
@@ -23,6 +23,8 @@ interface CardProps {
 /* A cover that turns to the second image on hover, with what the project was underneath. */
 const CaseCard: FC<CardProps> = ({ study, onOpen }): ReactNode => {
     const second = study.images.find(image => image.src !== study.cover.src)
+    /* A panorama (a carousel strip) is shown whole rather than cropped to the card. */
+    const wide = study.cover.width > study.cover.height * 2
 
     return (
         <button
@@ -38,7 +40,11 @@ const CaseCard: FC<CardProps> = ({ study, onOpen }): ReactNode => {
                     alt={study.cover.alt}
                     fill
                     sizes='(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw'
-                    className='object-cover transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105 group-hover:opacity-0'
+                    className={cn(
+                        'transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105',
+                        wide ? 'object-contain px-3' : 'object-cover',
+                        second && 'group-hover:opacity-0'
+                    )}
                 />
                 {second && (
                     <Image
@@ -51,7 +57,7 @@ const CaseCard: FC<CardProps> = ({ study, onOpen }): ReactNode => {
                 )}
                 <span className='absolute left-3 top-3 bg-void/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-bone backdrop-blur-sm'>
                     {study.images.length}
-                    {' images'}
+                    {study.images.length === 1 ? ' image' : ' images'}
                 </span>
                 <span className='absolute bottom-3 right-3 flex size-10 items-center justify-center bg-ignition text-void opacity-0 transition-all duration-500 group-hover:opacity-100'>
                     <ArrowUpRight aria-hidden className='size-5' />
@@ -205,8 +211,8 @@ export const WorkCases: FC = (): ReactNode => {
                 <SectionHeading
                     scramble
                     label="More work"
-                    title="Identities, campaigns and feeds."
-                    intro="Brands we named and drew, launches we ran and feeds we manage, for restaurants, labels, stores and events across Pakistan."
+                    title="Identities and campaigns."
+                    intro="Brands we drew and launches we ran, for restaurants, labels, markets and live events across Pakistan."
                 />
 
                 {GROUPS.map(group => {
