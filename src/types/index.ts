@@ -146,3 +146,41 @@ export type CityClock = {
     code: string
     timeZone: string
 }
+
+/* The four ways the work page sorts projects. */
+export type Discipline = 'web' | 'apps' | 'brand' | 'social'
+
+export type CaseImage = {
+    src: string
+    width: number
+    height: number
+    alt: string
+}
+
+/* A project shown as a card that opens into a gallery. */
+export type CaseStudy = {
+    slug: string
+    name: string
+    type: string
+    year: string
+    /* The first is the one the project is grouped under. */
+    disciplines: Discipline[]
+    context: string
+    brief: string
+    made: string[]
+    cover: CaseImage
+    images: CaseImage[]
+}
+
+/* One row of the index at the top of the work page. */
+export type DirectoryEntry = {
+    slug: string
+    name: string
+    type: string
+    href: string
+    featured: boolean
+    context: string
+    disciplines: Discipline[]
+    year: string
+    thumb: string
+}

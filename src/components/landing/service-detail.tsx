@@ -8,7 +8,7 @@ import { Spotlight } from '@/components/motion/spotlight'
 import { VelocityMarquee } from '@/components/motion/marquee'
 import { TransitionLink } from '@/components/motion/page-transition'
 import { Asterisk } from '@/components/generals/logo'
-import { ServiceVisual } from '@/components/landing/service-visuals'
+import { ServiceWork } from '@/components/landing/service-work'
 import { services } from '@/constants/services'
 
 import {
@@ -56,7 +56,7 @@ export const ServiceShowcase: FC<ServiceSectionProps> = ({ service }): ReactNode
                     className={cn('chamfer relative h-[62svh] min-h-[380px] origin-bottom overflow-hidden p-5 [--chamfer:28px] md:h-[74svh] md:p-10', SHOWCASE_TONES[service.slug])}
                     style={{ scale, rotateX, opacity }}
                 >
-                    <ServiceVisual slug={service.slug} className='size-full' />
+                    <ServiceWork slug={service.slug} className='size-full' />
                 </motion.div>
             </div>
         </section>
