@@ -87,18 +87,18 @@ const AppsWork: FC = (): ReactNode => (
 const POSTS: Tile[][] = [
     [
         { src: '/images/work/burger-cult/02.webp', name: "Burger Cult" },
-        { src: '/images/work/house-brew/04.webp', name: "House Brew" },
-        { src: '/images/work/mission-ctrl/01.webp', name: "Mission CTRL" }
+        { src: '/images/work/archives/06.webp', name: "Archives" },
+        { src: '/images/work/breakout/cafe-sol-look.png', name: "Breakout Pakistan" }
     ],
     [
-        { src: '/images/work/no-filter/01.webp', name: "No Filter" },
-        { src: '/images/work/margherita/01.webp', name: "Margherita" },
-        { src: '/images/work/mrch/04.webp', name: "MRCH" }
+        { src: '/images/work/archives/01.webp', name: "Archives" },
+        { src: '/images/work/burger-cult/06.webp', name: "Burger Cult" },
+        { src: '/images/work/archives/02.webp', name: "Archives" }
     ],
     [
-        { src: '/images/work/dosti-machine/01.webp', name: "Dosti Machine" },
-        { src: '/images/work/spread/04.webp', name: "Spread" },
-        { src: '/images/work/burger-cult/06.webp', name: "Burger Cult" }
+        { src: '/images/work/burger-cult/03.webp', name: "Burger Cult" },
+        { src: '/images/work/archives/08.webp', name: "Archives" },
+        { src: '/images/work/breakout/gate-24.png', name: "Breakout Pakistan" }
     ]
 ]
 
@@ -125,10 +125,10 @@ const SocialWork: FC = (): ReactNode => (
 /* Brand identity: a wall of identities, one large and four around it. */
 const MARKS: (Tile & { area: string })[] = [
     { src: '/images/work/mandarin-kitchen/meow.png', name: "Mandarin Kitchen", area: 'col-span-2 row-span-2' },
-    { src: '/images/work/khussa-mahal/01.webp', name: "Khussa Mahal", area: '' },
+    { src: '/images/work/burger-cult/01.webp', name: "Burger Cult", area: '' },
     { src: '/images/work/breakout/passenger-approved.png', name: "Breakout Pakistan", area: '' },
     { src: '/images/work/concrete-chilli/02.webp', name: "Concrete Chilli", area: '' },
-    { src: '/images/work/dil-ke-parday/02.webp', name: "Dil Ke Parday", area: '' }
+    { src: '/images/work/locate/01.webp', name: "Locate", area: '' }
 ]
 
 const BrandWork: FC = (): ReactNode => (

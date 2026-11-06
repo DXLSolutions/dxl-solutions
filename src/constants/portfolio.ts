@@ -18,26 +18,6 @@ export const disciplineLabel = (key: Discipline): string => disciplines.find(ite
 
 export const caseStudies: CaseStudy[] = [
     {
-        slug: 'khussa-mahal',
-        name: "Khussa Mahal",
-        type: "Footwear brand",
-        year: '2025',
-        disciplines: ['brand'],
-        context: "A heritage identity for handmade khussas, built on old postage stamps.",
-        brief: "Khussa Mahal sells authentic South Asian khussas. The identity borrows from vintage Lahore postage stamps and old printed books, so the brand feels inherited rather than invented.",
-        made: ["Stamp marks", "Logo and wordmark", "Billboard", "Flag banners", "Posters", "Opening book spread"],
-        cover: { src: '/images/work/khussa-mahal/01.webp', width: 1200, height: 1748, alt: "Khussa Mahal, footwear brand" },
-        images: [
-            { src: '/images/work/khussa-mahal/01.webp', width: 1200, height: 1748, alt: "Khussa Mahal, image 1 of 7" },
-            { src: '/images/work/khussa-mahal/02.webp', width: 1200, height: 1748, alt: "Khussa Mahal, image 2 of 7" },
-            { src: '/images/work/khussa-mahal/03.webp', width: 1600, height: 1068, alt: "Khussa Mahal, image 3 of 7" },
-            { src: '/images/work/khussa-mahal/04.webp', width: 1600, height: 1200, alt: "Khussa Mahal, image 4 of 7" },
-            { src: '/images/work/khussa-mahal/05.webp', width: 900, height: 1200, alt: "Khussa Mahal, image 5 of 7" },
-            { src: '/images/work/khussa-mahal/06.webp', width: 1600, height: 2400, alt: "Khussa Mahal, image 6 of 7" },
-            { src: '/images/work/khussa-mahal/07.webp', width: 1200, height: 1200, alt: "Khussa Mahal, image 7 of 7" }
-        ]
-    },
-    {
         slug: 'burger-cult',
         name: "Burger Cult",
         type: "Cloud kitchen",
@@ -55,42 +35,6 @@ export const caseStudies: CaseStudy[] = [
             { src: '/images/work/burger-cult/05.webp', width: 1600, height: 2400, alt: "Burger Cult, image 5 of 7" },
             { src: '/images/work/burger-cult/06.webp', width: 1200, height: 1500, alt: "Burger Cult, image 6 of 7" },
             { src: '/images/work/burger-cult/07.webp', width: 1200, height: 1500, alt: "Burger Cult, image 7 of 7" }
-        ]
-    },
-    {
-        slug: 'spread',
-        name: "Spread",
-        type: "Burger joint",
-        year: '2024',
-        disciplines: ['brand', 'social'],
-        context: "A custom alphabet, stamps and stickers for a burger joint with a loud voice.",
-        brief: "Spread wanted a voice as loud as its burgers. We drew a custom alphabet, a stamp system and a sticker set, then carried them onto bags, signboards and a run of food led social posts.",
-        made: ["Custom typeface", "Stamps", "Stickers", "Signboard", "Packaging", "Social posts"],
-        cover: { src: '/images/work/spread/04.webp', width: 1080, height: 1350, alt: "Spread, burger joint" },
-        images: [
-            { src: '/images/work/spread/01.webp', width: 1490, height: 1862, alt: "Spread, image 1 of 7" },
-            { src: '/images/work/spread/02.webp', width: 1600, height: 1333, alt: "Spread, image 2 of 7" },
-            { src: '/images/work/spread/03.webp', width: 1600, height: 1010, alt: "Spread, image 3 of 7" },
-            { src: '/images/work/spread/04.webp', width: 1080, height: 1350, alt: "Spread, image 4 of 7" },
-            { src: '/images/work/spread/05.webp', width: 1080, height: 1350, alt: "Spread, image 5 of 7" },
-            { src: '/images/work/spread/06.webp', width: 1200, height: 1200, alt: "Spread, image 6 of 7" },
-            { src: '/images/work/spread/07.webp', width: 1080, height: 1350, alt: "Spread, image 7 of 7" }
-        ]
-    },
-    {
-        slug: 'margherita',
-        name: "Margherita",
-        type: "Pizza parlour",
-        year: '2026',
-        disciplines: ['brand', 'social'],
-        context: "A warm serif identity and launch posts for a pizza parlour in Lahore.",
-        brief: "Margherita opens with a serif wordmark, a pizza box people keep and launch posts that build appetite before the first slice is served.",
-        made: ["Logo", "Pizza box", "Launch posts"],
-        cover: { src: '/images/work/margherita/01.webp', width: 1080, height: 1350, alt: "Margherita, pizza parlour" },
-        images: [
-            { src: '/images/work/margherita/01.webp', width: 1080, height: 1350, alt: "Margherita, image 1 of 3" },
-            { src: '/images/work/margherita/02.webp', width: 1080, height: 1350, alt: "Margherita, image 2 of 3" },
-            { src: '/images/work/margherita/03.webp', width: 1080, height: 1350, alt: "Margherita, image 3 of 3" }
         ]
     },
     {
@@ -112,44 +56,6 @@ export const caseStudies: CaseStudy[] = [
         ]
     },
     {
-        slug: 'mrch',
-        name: "MRCH",
-        type: "Pop culture store",
-        year: '2026',
-        disciplines: ['brand', 'social'],
-        context: "A playful identity and launch campaign for a pop culture store.",
-        brief: "MRCH sells collectibles and pop culture finds. Its identity plays like a game: a bright pixel wordmark, a Game Boy mailer and posts announcing the store at Dolmen Mall.",
-        made: ["Logo", "Game Boy mailer", "Packaging", "Launch posts"],
-        cover: { src: '/images/work/mrch/04.webp', width: 1200, height: 1500, alt: "MRCH, pop culture store" },
-        images: [
-            { src: '/images/work/mrch/01.webp', width: 1600, height: 900, alt: "MRCH, image 1 of 5" },
-            { src: '/images/work/mrch/02.webp', width: 1600, height: 1600, alt: "MRCH, image 2 of 5" },
-            { src: '/images/work/mrch/03.webp', width: 1600, height: 1351, alt: "MRCH, image 3 of 5" },
-            { src: '/images/work/mrch/04.webp', width: 1200, height: 1500, alt: "MRCH, image 4 of 5" },
-            { src: '/images/work/mrch/05.webp', width: 1080, height: 1350, alt: "MRCH, image 5 of 5" }
-        ]
-    },
-    {
-        slug: 'dil-ke-parday',
-        name: "Dil Ke Parday",
-        type: "Album branding",
-        year: '2025',
-        disciplines: ['brand'],
-        context: "A whole album world: wordmark, vinyl, matchboxes and merch.",
-        brief: "For the album Dil Ke Parday we built a visual world beyond the cover: a hand drawn wordmark, vinyl artwork, matchbox art, tees and posters for the release.",
-        made: ["Wordmark", "Vinyl cover", "Matchbox art", "Tees", "Posters"],
-        cover: { src: '/images/work/dil-ke-parday/02.webp', width: 1350, height: 1350, alt: "Dil Ke Parday, album branding" },
-        images: [
-            { src: '/images/work/dil-ke-parday/01.webp', width: 1600, height: 1120, alt: "Dil Ke Parday, image 1 of 7" },
-            { src: '/images/work/dil-ke-parday/02.webp', width: 1350, height: 1350, alt: "Dil Ke Parday, image 2 of 7" },
-            { src: '/images/work/dil-ke-parday/03.webp', width: 1600, height: 1200, alt: "Dil Ke Parday, image 3 of 7" },
-            { src: '/images/work/dil-ke-parday/04.webp', width: 1600, height: 1200, alt: "Dil Ke Parday, image 4 of 7" },
-            { src: '/images/work/dil-ke-parday/05.webp', width: 1600, height: 901, alt: "Dil Ke Parday, image 5 of 7" },
-            { src: '/images/work/dil-ke-parday/06.webp', width: 1600, height: 901, alt: "Dil Ke Parday, image 6 of 7" },
-            { src: '/images/work/dil-ke-parday/07.webp', width: 1200, height: 1697, alt: "Dil Ke Parday, image 7 of 7" }
-        ]
-    },
-    {
         slug: 'locate',
         name: "Locate",
         type: "Pop up bazaar",
@@ -166,75 +72,24 @@ export const caseStudies: CaseStudy[] = [
         ]
     },
     {
-        slug: 'dosti-machine',
-        name: "Dosti Machine",
-        type: "Community music event",
+        slug: 'archives',
+        name: "Archives",
+        type: "Concert",
         year: '2026',
         disciplines: ['social', 'brand'],
-        context: "Game inspired event branding: line up posts, activities and tickets.",
-        brief: "Dosti Machine is a community music event. Its line up posts, activity cards and ticketing play off retro handheld games, so every post feels like collecting a card.",
-        made: ["Event identity", "Line up posts", "Activities card", "Partner posts", "Ticketing", "Banners"],
-        cover: { src: '/images/work/dosti-machine/01.webp', width: 1200, height: 1499, alt: "Dosti Machine, community music event" },
+        context: "Artist posters and ticket drops for a sold out night of live music.",
+        brief: "Archives brought Alymdr, Mudabbir Azeez and Hasan Raheem to DHA Creek Club for one night, hosted by Ahmed Godil. We gave each artist a poster in one editorial serif and grainy black and white, then ran the ticket campaign to sell out.",
+        made: ["Event identity", "Artist posters", "Host announcement", "Ticket drop posts"],
+        cover: { src: '/images/work/archives/08.webp', width: 1200, height: 1500, alt: "Archives, concert" },
         images: [
-            { src: '/images/work/dosti-machine/01.webp', width: 1200, height: 1499, alt: "Dosti Machine, image 1 of 7" },
-            { src: '/images/work/dosti-machine/02.webp', width: 1200, height: 1501, alt: "Dosti Machine, image 2 of 7" },
-            { src: '/images/work/dosti-machine/03.webp', width: 1200, height: 1501, alt: "Dosti Machine, image 3 of 7" },
-            { src: '/images/work/dosti-machine/04.webp', width: 1200, height: 1499, alt: "Dosti Machine, image 4 of 7" },
-            { src: '/images/work/dosti-machine/05.webp', width: 1200, height: 1499, alt: "Dosti Machine, image 5 of 7" },
-            { src: '/images/work/dosti-machine/06.webp', width: 1200, height: 1499, alt: "Dosti Machine, image 6 of 7" },
-            { src: '/images/work/dosti-machine/07.webp', width: 1600, height: 1067, alt: "Dosti Machine, image 7 of 7" }
-        ]
-    },
-    {
-        slug: 'house-brew',
-        name: "House Brew",
-        type: "Music event",
-        year: '2024',
-        disciplines: ['social', 'brand'],
-        context: "Artist reveals, tickets and posters for a live music night.",
-        brief: "House Brew needed a campaign that filled a room. We designed artist reveal posts, tickets, banners and A3 posters in one halftone newsprint look.",
-        made: ["Artist reveals", "Tickets", "Banners", "A3 posters", "Social posts"],
-        cover: { src: '/images/work/house-brew/04.webp', width: 1080, height: 1350, alt: "House Brew, music event" },
-        images: [
-            { src: '/images/work/house-brew/01.webp', width: 1080, height: 1350, alt: "House Brew, image 1 of 6" },
-            { src: '/images/work/house-brew/02.webp', width: 1080, height: 1350, alt: "House Brew, image 2 of 6" },
-            { src: '/images/work/house-brew/03.webp', width: 1080, height: 1350, alt: "House Brew, image 3 of 6" },
-            { src: '/images/work/house-brew/04.webp', width: 1080, height: 1350, alt: "House Brew, image 4 of 6" },
-            { src: '/images/work/house-brew/05.webp', width: 1080, height: 1350, alt: "House Brew, image 5 of 6" },
-            { src: '/images/work/house-brew/06.webp', width: 1080, height: 1350, alt: "House Brew, image 6 of 6" }
-        ]
-    },
-    {
-        slug: 'mission-ctrl',
-        name: "Mission CTRL",
-        type: "Music event",
-        year: '2025',
-        disciplines: ['social'],
-        context: "A campaign run like a desktop from 1998.",
-        brief: "Mission CTRL ran its whole campaign as an old operating system: pop up warnings for early bird tickets, error dialogs for the line up and a jersey to match.",
-        made: ["Early bird posts", "Ticket posts", "Pop up series", "Jersey"],
-        cover: { src: '/images/work/mission-ctrl/01.webp', width: 1080, height: 1350, alt: "Mission CTRL, music event" },
-        images: [
-            { src: '/images/work/mission-ctrl/01.webp', width: 1080, height: 1350, alt: "Mission CTRL, image 1 of 4" },
-            { src: '/images/work/mission-ctrl/02.webp', width: 1080, height: 1080, alt: "Mission CTRL, image 2 of 4" },
-            { src: '/images/work/mission-ctrl/03.webp', width: 1080, height: 1350, alt: "Mission CTRL, image 3 of 4" },
-            { src: '/images/work/mission-ctrl/04.webp', width: 1080, height: 1350, alt: "Mission CTRL, image 4 of 4" }
-        ]
-    },
-    {
-        slug: 'no-filter',
-        name: "No Filter",
-        type: "Caf\u00e9",
-        year: '2025',
-        disciplines: ['social'],
-        context: "Social media, invites and seasonal campaigns for a caf\u00e9.",
-        brief: "We run the No Filter feed: menu stories, collaborations, event invites and seasonal posts, along with the menu and the cups.",
-        made: ["Social media management", "Event invites", "Menu design", "Cups and tees"],
-        cover: { src: '/images/work/no-filter/01.webp', width: 1080, height: 1350, alt: "No Filter, caf\u00e9" },
-        images: [
-            { src: '/images/work/no-filter/01.webp', width: 1080, height: 1350, alt: "No Filter, image 1 of 3" },
-            { src: '/images/work/no-filter/02.webp', width: 1080, height: 1350, alt: "No Filter, image 2 of 3" },
-            { src: '/images/work/no-filter/03.webp', width: 1080, height: 1350, alt: "No Filter, image 3 of 3" }
+            { src: '/images/work/archives/01.webp', width: 1080, height: 1350, alt: "Archives, image 1 of 8" },
+            { src: '/images/work/archives/02.webp', width: 1080, height: 1350, alt: "Archives, image 2 of 8" },
+            { src: '/images/work/archives/03.webp', width: 1080, height: 1350, alt: "Archives, image 3 of 8" },
+            { src: '/images/work/archives/04.webp', width: 1200, height: 1500, alt: "Archives, image 4 of 8" },
+            { src: '/images/work/archives/05.webp', width: 1080, height: 1080, alt: "Archives, image 5 of 8" },
+            { src: '/images/work/archives/06.webp', width: 1080, height: 1350, alt: "Archives, image 6 of 8" },
+            { src: '/images/work/archives/07.webp', width: 1600, height: 1603, alt: "Archives, image 7 of 8" },
+            { src: '/images/work/archives/08.webp', width: 1200, height: 1500, alt: "Archives, image 8 of 8" }
         ]
     },
     {
