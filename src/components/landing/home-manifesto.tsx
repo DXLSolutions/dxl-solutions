@@ -18,7 +18,7 @@ export const HomeManifesto: FC = (): ReactNode => {
     const railScale = useTransform(scrollYProgress, [0, 1], [0, 1])
 
     return (
-        <section id='manifesto' className='relative py-24 md:py-36'>
+        <section id='manifesto' className='relative py-28 md:py-48'>
             <div className='shell'>
                 <Reveal y={16}>
                     <SectionLabel label="The studio" scramble />

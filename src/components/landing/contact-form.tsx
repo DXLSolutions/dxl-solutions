@@ -195,7 +195,7 @@ export const ContactForm: FC = (): ReactNode => {
                         <motion.div
                             key='success'
                             role='status'
-                            className='chamfer relative overflow-hidden bg-ignition p-8 text-void [--chamfer:26px] md:p-12'
+                            className='on-ignition chamfer relative overflow-hidden bg-ignition p-8 text-void [--chamfer:26px] md:p-12'
                             initial={{ opacity: 0, y: 30, scale: 0.97 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -20 }}
@@ -335,7 +335,7 @@ export const ContactForm: FC = (): ReactNode => {
                                                 <span
                                                     className={cn(
                                                         'flex items-center gap-2 border px-4 py-2.5 text-[15px] transition-colors duration-300 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ignition',
-                                                        checked ? 'border-ignition bg-ignition text-void' : 'border-border text-bone/80 hover:border-bone/40 hover:text-bone'
+                                                        checked ? 'border-ignition bg-ignition text-ink' : 'border-border text-bone/80 hover:border-bone/40 hover:text-bone'
                                                     )}
                                                 >
                                                     <Asterisk aria-hidden className={cn('size-3 transition-transform duration-500', checked ? 'rotate-90' : 'text-ignition')} />

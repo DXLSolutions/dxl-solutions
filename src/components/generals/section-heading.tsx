@@ -28,7 +28,7 @@ export const SectionLabel: FC<SectionLabelProps> = ({ label, index, tone = 'dark
             )}
         >
             {index && (
-                <span className={cn('chamfer-br px-1.5 py-0.5 font-semibold [--chamfer:5px]', tone === 'ignition' ? 'bg-void text-bone' : 'bg-ignition text-void')}>
+                <span className={cn('chamfer-br px-1.5 py-0.5 font-semibold [--chamfer:5px]', tone === 'ignition' ? 'bg-void text-bone' : 'bg-ignition text-ink')}>
                     {index}
                 </span>
             )}

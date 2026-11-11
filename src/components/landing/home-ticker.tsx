@@ -50,7 +50,7 @@ export const HomeTicker: FC = (): ReactNode => {
                 </motion.div>
 
                 <motion.div
-                    className='absolute inset-x-[-6%] top-[64%] z-10 -translate-y-1/2 bg-ignition py-4 text-void shadow-[0_40px_90px_-30px_rgba(255,56,0,0.55)] md:py-6 will-change-transform'
+                    className='absolute inset-x-[-6%] top-[64%] z-10 -translate-y-1/2 bg-ignition py-4 text-ink shadow-[0_40px_90px_-30px_rgba(255,56,0,0.55)] md:py-6 will-change-transform'
                     style={{ rotate: orangeRotate }}
                 >
                     <VelocityMarquee baseVelocity={0.8} boost={1}>

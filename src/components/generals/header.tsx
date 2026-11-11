@@ -7,6 +7,7 @@ import { EASE_IN_OUT, EASE_OUT } from '@/lib/motion'
 import { RollText } from '@/components/motion/roll-text'
 import { useSmoothScroll } from '@/components/motion/smooth-scroll'
 import { ButtonLink } from '@/components/generals/button-link'
+import { ThemeToggle } from '@/components/generals/theme-toggle'
 import { Asterisk, SLTag } from '@/components/generals/logo'
 import { formatTime, useNow } from '@/hooks/use-now'
 
@@ -91,7 +92,7 @@ export const Header: FC = (): ReactNode => {
                 animate={{ y: visible ? '0%' : '-100%' }}
                 transition={{ duration: 0.8, ease: EASE_OUT }}
             >
-                <div className='shell flex h-[72px] items-center justify-between gap-6 md:h-20'>
+                <div className='shell flex h-20 items-center justify-between gap-6 md:h-24'>
                     <TransitionLink
                         href='/'
                         aria-label={`${siteConfig.name} home`}
@@ -99,7 +100,7 @@ export const Header: FC = (): ReactNode => {
                     >
                         <SLTag
                             tone='ignition'
-                            letters='fill-void'
+                            letters='fill-ink'
                             /* DXL CHANGE: logo ka asterisk ghoomta hai (sirf ye ek line) */ asteriskClassName='animate-spin-slow'
                             className='h-8 w-auto md:h-9'
                         />
@@ -117,7 +118,7 @@ export const Header: FC = (): ReactNode => {
                                             aria-current={active ? 'page' : undefined}
                                             className={cn(
                                                 'group flex items-center gap-2 px-4 py-2 font-mono text-[12px] font-medium uppercase tracking-[0.16em] transition-colors duration-300',
-                                                active ? 'text-bone' : 'text-bone/70 hover:text-bone'
+                                                active ? 'text-bone' : 'text-bone/55 hover:text-bone'
                                             )}
                                         >
                                             <span
@@ -135,7 +136,9 @@ export const Header: FC = (): ReactNode => {
                         </ul>
                     </nav>
 
-                    <div className='flex items-center gap-3'>
+                    <div className='flex items-center gap-2 md:gap-4'>
+                        <ThemeToggle className='relative z-10' />
+
                         <div className='hidden md:block'>
                             <ButtonLink href='/contact' size='sm' magnetic>
                                 Start a project

@@ -43,7 +43,7 @@ const NotFound: FC = (): ReactNode => {
                         transition={{ duration: 1.1, ease: EASE_OUT }}
                     >
                         <div className='animate-float'>
-                            <SLTag tone='ignition' letters='fill-void' asteriskClassName='animate-spin-slow' className='h-auto w-full' />
+                            <SLTag tone='ignition' letters='fill-ink' asteriskClassName='animate-spin-slow' className='h-auto w-full' />
                         </div>
                     </motion.div>
 

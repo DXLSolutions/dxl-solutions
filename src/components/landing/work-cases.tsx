@@ -206,7 +206,7 @@ export const WorkCases: FC = (): ReactNode => {
     }
 
     return (
-        <section id='more-work' className='relative py-24 md:py-36'>
+        <section id='more-work' className='relative py-28 md:py-48'>
             <div className='shell'>
                 <SectionHeading
                     scramble
