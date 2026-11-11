@@ -467,7 +467,7 @@ export const ProjectInterlude: FC<ProjectInterludeProps> = ({ from, to, total, v
         <section
             ref={ref}
             aria-label={`Next project: ${to.name}`}
-            className='relative h-[190vh] lg:h-[240vh] motion-reduce:h-auto'
+            className='theme-dark relative h-[190vh] lg:h-[240vh] motion-reduce:h-auto'
             style={{
                 '--to-glow': theme.glow,
                 '--to-ice': theme.ice,

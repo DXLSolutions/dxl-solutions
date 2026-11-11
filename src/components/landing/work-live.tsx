@@ -795,7 +795,7 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({ study, variant = 0 }): Rea
     return (
         <section
             id={study.slug}
-            className='relative scroll-mt-24 overflow-x-clip border-t border-border py-20 md:py-32'
+            className='theme-dark relative scroll-mt-24 overflow-x-clip border-t border-border py-20 md:py-32'
             style={{
                 '--lv-glow': showcase.theme.glow,
                 '--lv-ice': showcase.theme.ice,

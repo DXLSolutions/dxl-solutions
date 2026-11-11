@@ -11,7 +11,6 @@ import { motion } from 'motion/react'
 import { cn } from '@/lib/utils'
 import { EASE_IN_OUT } from '@/lib/motion'
 import { useIntro } from '@/components/motion/intro'
-import { Asterisk } from '@/components/generals/logo'
 import { routeLabels } from '@/constants/site'
 
 import {
@@ -156,49 +155,20 @@ interface CurtainProps {
     onRevealed: () => void
 }
 
-const Curtain: FC<CurtainProps> = ({ phase, label, onCovered, onRevealed }): ReactNode => {
-    const target = phase === 'cover' ? '0%' : phase === 'reveal' ? '-100%' : '100%'
-    const instant = phase === 'idle'
-
+/* A short fade to the page colour between routes. Quiet on purpose. */
+const Curtain: FC<CurtainProps> = ({ phase, onCovered, onRevealed }): ReactNode => {
     return (
-        <div
+        <motion.div
             aria-hidden
-            className={cn('fixed inset-0 z-[90]', phase === 'idle' ? 'pointer-events-none' : 'pointer-events-auto')}
-        >
-            <motion.div
-                className='absolute inset-0 bg-ignition'
-                initial={{ y: '100%' }}
-                animate={{ y: target }}
-                transition={instant ? { duration: 0 } : { duration: phase === 'cover' ? 0.55 : 0.75, ease: EASE_IN_OUT, delay: phase === 'reveal' ? 0.14 : 0 }}
-                onAnimationComplete={() => {
-                    if (phase === 'reveal') onRevealed()
-                }}
-            />
-
-            <motion.div
-                className='absolute inset-0 flex items-center justify-center overflow-hidden bg-void'
-                initial={{ y: '100%' }}
-                animate={{ y: target }}
-                transition={instant ? { duration: 0 } : { duration: phase === 'cover' ? 0.6 : 0.75, ease: EASE_IN_OUT, delay: phase === 'cover' ? 0.12 : 0 }}
-                onAnimationComplete={() => {
-                    if (phase === 'cover') onCovered()
-                }}
-            >
-                <div className='blueprint-grid edge-fade-radial absolute inset-0' />
-
-                <div className='relative flex flex-col items-center gap-5 px-6 text-center'>
-                    <Asterisk className='size-9 animate-spin-slow text-ignition' />
-
-                    <p className='font-mono text-[11px] uppercase tracking-[0.3em] text-ash'>
-                        Now entering
-                    </p>
-
-                    <p /* DXL CHANGE: naya font (sirf ye ek line) */ className='font-heading text-[clamp(2.4rem,7vw,6rem)] font-semibold leading-none tracking-[-0.04em] text-bone'>
-                        {label}
-                    </p>
-                </div>
-            </motion.div>
-        </div>
+            className={cn('fixed inset-0 z-[90] bg-void', phase === 'idle' ? 'pointer-events-none' : 'pointer-events-auto')}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: phase === 'cover' ? 1 : 0 }}
+            transition={phase === 'idle' ? { duration: 0 } : { duration: phase === 'cover' ? 0.25 : 0.35, ease: EASE_IN_OUT }}
+            onAnimationComplete={() => {
+                if (phase === 'cover') onCovered()
+                if (phase === 'reveal') onRevealed()
+            }}
+        />
     )
 }
 

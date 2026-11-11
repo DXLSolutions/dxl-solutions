@@ -23,7 +23,8 @@ const IntroContext = createContext<IntroContextValue>({
 })
 
 export const IntroProvider: FC<IntroProviderProps> = ({ children }): ReactNode => {
-    const [introDone, setIntroDone] = useState(false)
+    /* The preloader is gone, so the page is ready from the first frame. */
+    const [introDone, setIntroDone] = useState(true)
     const completeIntro = useCallback(() => setIntroDone(true), [])
     const value = useMemo(() => ({ introDone, completeIntro }), [introDone, completeIntro])
 

@@ -7,10 +7,7 @@ import Head from 'next/head'
 import localFont from 'next/font/local'
 import { MotionConfig } from 'motion/react'
 import { Archivo, JetBrains_Mono } from 'next/font/google'
-import { Cursor } from '@/components/motion/cursor'
 import { IntroProvider } from '@/components/motion/intro'
-import { Preloader } from '@/components/motion/preloader'
-import { ScrollProgress } from '@/components/motion/scroll-progress'
 import { TransitionProvider } from '@/components/motion/page-transition'
 import { SmoothScrollProvider } from '@/components/motion/smooth-scroll'
 
@@ -51,11 +48,6 @@ const App: FC<AppProps> = ({ Component, pageProps }): ReactNode => {
                     <IntroProvider>
                         <TransitionProvider>
                             <Component {...pageProps} />
-
-                            <Preloader />
-                            <ScrollProgress />
-                            <Cursor />
-                            <div aria-hidden className='grain-overlay' />
                         </TransitionProvider>
                     </IntroProvider>
                 </SmoothScrollProvider>

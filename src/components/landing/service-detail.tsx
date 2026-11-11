@@ -32,7 +32,7 @@ const SHOWCASE_TONES: Record<ServiceSlug, string> = {
     web: 'bg-graphite',
     apps: 'bg-bone',
     marketing: 'bg-ignition',
-    brand: 'bg-[#141414] ring-1 ring-inset ring-bone/10'
+    brand: 'theme-dark bg-[#141414] ring-1 ring-inset ring-bone/10'
 }
 
 interface ServiceSectionProps {

@@ -37,7 +37,7 @@ export const Reveal: FC<RevealProps> = ({
     className,
     delay = 0,
     duration = 1,
-    y = 40,
+    y = 24,
     x = 0,
     scale = 1,
     blur = false,

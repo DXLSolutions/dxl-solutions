@@ -19,7 +19,7 @@ const PREVIEW_TONES: Record<ServiceSlug, string> = {
     web: 'bg-graphite',
     apps: 'bg-bone',
     marketing: 'bg-ignition',
-    brand: 'bg-[#141414] ring-1 ring-inset ring-bone/10'
+    brand: 'theme-dark bg-[#141414] ring-1 ring-inset ring-bone/10'
 }
 
 /* Large service rows. On desktop a live preview of each discipline follows the pointer. */

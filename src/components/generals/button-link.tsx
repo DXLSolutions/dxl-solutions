@@ -1,8 +1,6 @@
 import type { FC, ReactNode } from 'react'
 
 import { cn } from '@/lib/utils'
-import { Magnetic } from '@/components/motion/magnetic'
-import { RollText } from '@/components/motion/roll-text'
 import { TransitionLink } from '@/components/motion/page-transition'
 
 import {
@@ -28,33 +26,22 @@ interface ButtonLinkProps {
 
 const isExternal = (href: string): boolean => /^(https?:|mailto:|tel:)/.test(href)
 
-const baseLayer: Record<ButtonVariant, string> = {
-    'primary': 'chamfer bg-ignition',
-    'light': 'chamfer bg-bone',
-    'dark': 'chamfer bg-void',
-    'outline': 'border border-bone/30',
-    'outline-dark': 'border border-void/35'
+/*
+ * Plain, quiet buttons. Bone and Void swap between night and day, so 'primary' is always the strongest
+ * button on the page; Ignition only shows up on hover.
+ */
+const variants: Record<ButtonVariant, string> = {
+    'primary': 'bg-bone text-void hover:bg-ignition hover:text-ink focus-visible:bg-ignition focus-visible:text-ink',
+    'light': 'border border-bone/25 text-bone hover:border-bone',
+    'dark': 'bg-void text-bone hover:bg-ignition hover:text-ink',
+    'outline': 'border border-bone/25 text-bone hover:border-bone',
+    'outline-dark': 'border border-void/30 text-void hover:border-void'
 }
 
-const fillLayer: Record<ButtonVariant, string> = {
-    'primary': 'chamfer bg-bone',
-    'light': 'chamfer bg-ignition',
-    'dark': 'chamfer bg-bone',
-    'outline': 'bg-bone',
-    'outline-dark': 'bg-void'
-}
-
-const textColor: Record<ButtonVariant, string> = {
-    'primary': 'text-void',
-    'light': 'text-void',
-    'dark': 'text-bone group-hover:text-void',
-    'outline': 'text-bone group-hover:text-void',
-    'outline-dark': 'text-void group-hover:text-bone'
-}
 const sizes: Record<ButtonSize, string> = {
-    sm: 'h-10 gap-2.5 px-4 text-[length:11px]',
-    md: 'h-12 gap-3 px-5 text-[length:12px]',
-    lg: 'h-14 gap-4 px-6 text-[length:12px] md:h-16 md:px-7 md:text-[length:13px]'
+    sm: 'h-10 gap-2 px-4 text-[length:14px]',
+    md: 'h-12 gap-2.5 px-5 text-[length:15px]',
+    lg: 'h-14 gap-3 px-7 text-[length:15px]'
 }
 
 const icons: Record<Exclude<ButtonIcon, 'none'>, typeof ArrowUpRight> = {
@@ -78,27 +65,19 @@ export const ButtonLink: FC<ButtonLinkProps> = ({
     const opensTab = /^https?:/.test(href)
 
     const classes = cn(
-        'group relative inline-flex shrink-0 items-center justify-center whitespace-nowrap font-mono font-semibold uppercase tracking-[0.12em] transition-colors duration-500 [--chamfer:10px] max-lg:transition-[color,scale] max-lg:active:scale-[0.96]',
-        textColor[variant],
+        'group relative inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full font-medium transition-colors duration-300',
+        variants[variant],
         sizes[size],
         className
     )
 
     const content = (
         <>
-            <span aria-hidden className={cn('absolute inset-0', baseLayer[variant])} />
-            <span
-                aria-hidden
-                className={cn(
-                    'absolute inset-0 z-0 origin-right scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:origin-left group-hover:scale-x-100 group-focus-visible:origin-left group-focus-visible:scale-x-100 max-lg:duration-300 max-lg:group-active:origin-left max-lg:group-active:scale-x-100',
-                    fillLayer[variant]
-                )}
-            />
-            <span data-btn-label={variant} className={cn('relative z-10 transition-colors duration-500', textColor[variant])}>{children}</span>
+            <span>{children}</span>
             {Icon && (
                 <Icon
                     aria-hidden
-                    className={cn(textColor[variant], 'relative z-10 size-4 transition-all duration-500', icon === 'arrow' && 'group-hover:rotate-45')}
+                    className={cn('size-4 transition-transform duration-300', icon === 'arrow' && 'group-hover:translate-x-0.5 group-hover:-translate-y-0.5')}
                 />
             )}
         </>
@@ -126,13 +105,7 @@ export const ButtonLink: FC<ButtonLinkProps> = ({
             </TransitionLink>
         )
 
-    if (!magnetic) return link
-
-    return (
-        <Magnetic strength={0.22}>
-            {link}
-        </Magnetic>
-    )
+    return link
 }
 
 interface ArrowLinkProps {
@@ -146,17 +119,16 @@ export const ArrowLink: FC<ArrowLinkProps> = ({ href, children, className, curso
     const external = isExternal(href)
 
     const content = (
-        <> <span className='relative pb-1'>
-                <RollText text={children} />
-                <span aria-hidden className='absolute bottom-0 left-0 h-px w-full origin-right scale-x-0 bg-current transition-transform duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:origin-left group-hover:scale-x-100' />
+        <>
+            <span className='relative pb-0.5'>
+                {children}
+                <span aria-hidden className='absolute bottom-0 left-0 h-px w-full origin-left scale-x-100 bg-current opacity-30 transition-opacity duration-300 group-hover:opacity-100' />
             </span>
-            <span aria-hidden className='flex size-8 items-center justify-center border border-current/25 transition-colors duration-500 group-hover:border-ignition group-hover:bg-ignition group-hover:text-void'>
-                <ArrowUpRight className='size-3.5 transition-transform duration-500 group-hover:rotate-45' />
-            </span>
+            <ArrowUpRight aria-hidden className='size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5' />
         </>
     )
 
-    const classes = cn('group inline-flex items-center gap-3 font-mono text-[12px] font-semibold uppercase tracking-[0.14em]', className)
+    const classes = cn('group inline-flex items-center gap-2 text-[15px] font-medium', className)
 
     if (external) {
         const opensTab = /^https?:/.test(href)
