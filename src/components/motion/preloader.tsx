@@ -168,7 +168,7 @@ export const Preloader: FC = (): ReactNode => {
                                 'transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
                                 ignited ? 'rotate-0' : '-rotate-[120deg]'
                             )}
-                            className='h-auto w-[clamp(6.5rem,20vw,13rem)] text-void'
+                            className='h-auto w-[clamp(6.5rem,20vw,13rem)] text-ink'
                         />
                     </motion.div>
 

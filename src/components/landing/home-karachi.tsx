@@ -54,7 +54,7 @@ export const HomeKarachi: FC = (): ReactNode => {
     const glowScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.6, 1.1, 0.8])
     const orbitScale = useTransform(scrollYProgress, [0, 0.5, 1], [0.94, 1.02, 0.96])
     return (
-        <section ref={ref} id='karachi' className='relative overflow-hidden py-24 md:py-36'>
+        <section ref={ref} id='karachi' className='relative overflow-hidden py-28 md:py-48'>
             <motion.div
                 aria-hidden
                 className='pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 justify-center will-change-transform'

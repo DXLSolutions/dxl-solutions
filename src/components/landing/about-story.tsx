@@ -24,7 +24,7 @@ const [LATITUDE, LONGITUDE] = siteConfig.coordinates.split(', ')
  */
 export const AboutStory: FC = (): ReactNode => {
     return (
-        <section id='who-we-are' className='relative py-24 md:py-36'>
+        <section id='who-we-are' className='relative py-28 md:py-48'>
             <div className='shell grid gap-16 lg:grid-cols-12'>
                 <div className='lg:col-span-7'>
                     <Reveal y={16}>

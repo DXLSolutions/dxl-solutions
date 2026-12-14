@@ -21,8 +21,8 @@ interface CardTheme {
 const THEMES: CardTheme[] = [
     { card: 'bg-graphite text-bone', muted: 'text-bone/65', chip: 'border-bone/15 text-bone/85', index: 'text-ignition', link: 'text-bone' },
     { card: 'bg-bone text-void', muted: 'text-void/70', chip: 'border-void/15 text-void/85', index: 'text-void', link: 'text-void' },
-    { card: 'bg-ignition text-void', muted: 'text-void/75', chip: 'border-void/25 text-void', index: 'text-void', link: 'text-void' },
-    { card: 'bg-[#141414] text-bone ring-1 ring-inset ring-bone/10', muted: 'text-bone/65', chip: 'border-bone/15 text-bone/85', index: 'text-ignition', link: 'text-bone' }
+    { card: 'on-ignition bg-ignition text-void', muted: 'text-void/75', chip: 'border-void/25 text-void', index: 'text-void', link: 'text-void' },
+    { card: 'theme-dark bg-[#141414] text-bone ring-1 ring-inset ring-bone/10', muted: 'text-bone/65', chip: 'border-bone/15 text-bone/85', index: 'text-ignition', link: 'text-bone' }
 ]
 
 interface StackCardProps {
@@ -113,7 +113,7 @@ export const ServicesStack: FC = (): ReactNode => {
     const { scrollYProgress } = useScroll({ target: container, offset: ['start start', 'end end'] })
 
     return (
-        <section id='services' className='relative pt-24 md:pt-36'>
+        <section id='services' className='relative pt-28 md:pt-48'>
             <div className='shell'>
                 <SectionHeading
                     scramble

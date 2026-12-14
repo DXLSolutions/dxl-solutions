@@ -42,7 +42,7 @@ export const FaqList: FC<FaqListProps> = ({ faqs, className }): ReactNode => {
                                     aria-hidden
                                     className={cn(
                                         'flex size-10 shrink-0 items-center justify-center border transition-colors duration-500',
-                                        isOpen ? 'border-ignition bg-ignition text-void' : 'border-border text-bone group-hover:border-ignition'
+                                        isOpen ? 'border-ignition bg-ignition text-ink' : 'border-border text-bone group-hover:border-ignition'
                                     )}
                                 >
                                     <Plus className={cn('size-4 transition-transform duration-500', isOpen && 'rotate-45')} />

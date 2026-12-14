@@ -39,7 +39,7 @@ export const CtaSection: FC<CtaSectionProps> = ({
 
     return (
         <section ref={ref} id='start' className='relative'>
-            <motion.div className='relative overflow-hidden bg-ignition text-void' style={{ clipPath }}>
+            <motion.div className='on-ignition relative overflow-hidden bg-ignition text-void' style={{ clipPath }}>
                 <div aria-hidden className='blueprint-grid-dark pointer-events-none absolute inset-0' />
 
                 <motion.div
@@ -57,7 +57,7 @@ export const CtaSection: FC<CtaSectionProps> = ({
                     <SLTag className='h-auto w-36 text-void lg:w-48' />
                 </motion.div>
 
-                <div className='shell relative py-24 md:py-36'>
+                <div className='shell relative py-28 md:py-48'>
                     <Reveal y={16}>
                         <p className='flex items-center gap-3 font-mono text-[11px] font-semibold uppercase tracking-[0.24em] text-void/75'>
                             <Asterisk className='size-3.5 animate-spin-slow' />

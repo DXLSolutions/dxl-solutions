@@ -7,7 +7,6 @@ import { RollText } from '@/components/motion/roll-text'
 import { TransitionLink } from '@/components/motion/page-transition'
 import { Asterisk, LogoLockup, SLTag } from '@/components/generals/logo'
 import { services } from '@/constants/services'
-import { missionLines } from '@/constants/company'
 
 import {
     motion,
@@ -124,8 +123,7 @@ export const Footer: FC = (): ReactNode => {
     const lenis = useSmoothScroll()
 
     return (
-        <footer className='relative overflow-hidden border-t border-border bg-void pt-20 md:pt-28'>
-            <div aria-hidden className='pointer-events-none absolute -left-40 top-10 size-[34rem] rounded-full bg-ignition/10 blur-[140px]' />
+        <footer className='relative overflow-hidden border-t border-border bg-void pt-28 md:pt-40'>
 
             <div className='shell relative'>
                 <div className='grid gap-14 lg:grid-cols-12'>
@@ -186,32 +184,16 @@ export const Footer: FC = (): ReactNode => {
                         </div>
                     </nav>
                 </div>
-
-                <ol className='mt-20 grid gap-6 border-t border-border pt-8 sm:grid-cols-3'>
-                    {missionLines.map(line => (
-                        <li key={line.index} className='font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-ash'>
-                            <span className='text-ignition'>
-                                {line.index}
-                            </span>
-                            {' / '}
-                            <span className='text-bone'>
-                                {line.title}
-                            </span>
-                            {' — '}
-                            {line.text}
-                        </li>
-                    ))}
-                </ol>
             </div>
-            <div className='mt-16 md:mt-24'>
+            <div className='mt-24 md:mt-36'>
                 <FooterWordmark />
             </div>
 
-            <div className='shell mt-6 flex flex-col gap-4 border-t border-border py-6 font-mono text-[11px] uppercase tracking-[0.18em] text-ash sm:flex-row sm:items-center sm:justify-between'>
+            <div className='shell mt-10 flex flex-col gap-4 border-t border-border py-8 font-mono text-[11px] uppercase tracking-[0.18em] text-ash sm:flex-row sm:items-center sm:justify-between'>
                 <div className='group/tag flex items-center gap-3'>
                     <SLTag
                         tone='ignition'
-                        letters='fill-void'
+                        letters='fill-ink'
                         asteriskClassName='animate-[spin_6s_linear_infinite]'
                         className='h-6 w-auto shrink-0'
                     />

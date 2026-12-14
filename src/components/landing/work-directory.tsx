@@ -35,7 +35,7 @@ export const WorkDirectory: FC = (): ReactNode => {
                             onClick={() => setFilter(tab.key)}
                             className={cn(
                                 'group flex items-center gap-2.5 border px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-300',
-                                on ? 'border-ignition bg-ignition text-void' : 'border-border text-bone/75 hover:border-bone/40 hover:text-bone'
+                                on ? 'border-ignition bg-ignition text-ink' : 'border-border text-bone/75 hover:border-bone/40 hover:text-bone'
                             )}
                         >
                             {tab.label}

@@ -31,8 +31,8 @@ import {
 const SHOWCASE_TONES: Record<ServiceSlug, string> = {
     web: 'bg-graphite',
     apps: 'bg-bone',
-    marketing: 'bg-ignition',
-    brand: 'bg-[#141414] ring-1 ring-inset ring-bone/10'
+    marketing: 'on-ignition bg-ignition',
+    brand: 'theme-dark bg-[#141414] ring-1 ring-inset ring-bone/10'
 }
 
 interface ServiceSectionProps {
@@ -65,7 +65,7 @@ export const ServiceShowcase: FC<ServiceSectionProps> = ({ service }): ReactNode
 
 export const ServiceCapabilities: FC<ServiceSectionProps> = ({ service }): ReactNode => {
     return (
-        <section id='what-we-do' className='relative py-24 md:py-32'>
+        <section id='what-we-do' className='relative py-28 md:py-44'>
             <div className='shell'>
                 <SectionHeading
                     index='01'
@@ -149,7 +149,7 @@ export const ServiceStack: FC<ServiceSectionProps> = ({ service }): ReactNode =>
     const tools = service.stack.flatMap(group => group.tools)
 
     return (
-        <section id='stack' className='relative py-24 md:py-32'>
+        <section id='stack' className='relative py-28 md:py-44'>
             <div className='shell'>
                 <SectionHeading
                     index='04'
@@ -196,7 +196,7 @@ export const OtherServices: FC<ServiceSectionProps> = ({ service }): ReactNode =
     const others = services.filter(item => item.slug !== service.slug)
 
     return (
-        <section id='other-services' className='relative py-24 md:py-32'>
+        <section id='other-services' className='relative py-28 md:py-44'>
             <div className='shell'>
                 <Reveal y={16}>
                     <SectionLabel label="Other disciplines" />

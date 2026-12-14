@@ -45,7 +45,7 @@ const fillLayer: Record<ButtonVariant, string> = {
 }
 
 const textColor: Record<ButtonVariant, string> = {
-    'primary': 'text-void',
+    'primary': 'text-ink',
     'light': 'text-void',
     'dark': 'text-bone group-hover:text-void',
     'outline': 'text-bone group-hover:text-void',

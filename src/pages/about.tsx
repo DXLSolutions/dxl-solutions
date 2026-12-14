@@ -46,7 +46,7 @@ const About: FC = (): ReactNode => {
                 title="Projects with a clear end, or a team on call every month."
             />
 
-            <section id='how-we-start' className='relative py-24 md:py-36'>
+            <section id='how-we-start' className='relative py-28 md:py-48'>
                 <div className='shell'>
                     <SectionHeading
                         scramble

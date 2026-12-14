@@ -114,7 +114,7 @@ const ServicePage: FC<ServicePageProps> = ({ slug }): ReactNode => {
 
                 <ServiceDeliverables service={service} />
 
-                <section id='process' className='relative py-24 md:py-32'>
+                <section id='process' className='relative py-28 md:py-44'>
                     <div className='shell'>
                         <SectionHeading
                             index='03'
@@ -128,7 +128,7 @@ const ServicePage: FC<ServicePageProps> = ({ slug }): ReactNode => {
 
                 <ServiceStack service={service} />
 
-                <section id='faq' className='relative py-24 md:py-32'>
+                <section id='faq' className='relative py-28 md:py-44'>
                     <div className='shell grid gap-14 lg:grid-cols-12'>
                         <div className='lg:col-span-4'>
                             <div className='lg:sticky lg:top-32'>

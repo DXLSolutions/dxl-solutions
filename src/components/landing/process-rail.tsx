@@ -159,7 +159,7 @@ const HorizontalProcess: FC<Required<Omit<ProcessRailProps, 'intro'>> & { intro?
                         )
                     })}
 
-                    <article className='relative flex h-[44svh] min-h-[330px] w-[clamp(320px,28vw,420px)] shrink-0 flex-col justify-between overflow-hidden bg-ignition p-8 text-void xl:p-10'>
+                    <article className='relative flex h-[44svh] min-h-[330px] w-[clamp(320px,28vw,420px)] shrink-0 flex-col justify-between overflow-hidden bg-ignition p-8 text-void xl:p-10 on-ignition'>
                         <XMarkOutline aria-hidden className='pointer-events-none absolute -right-16 -top-16 w-72 text-void/25' />
                         <p className='relative font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-void/75'>
                             Stay in orbit
@@ -211,7 +211,7 @@ const VerticalProcess: FC<Required<Omit<ProcessRailProps, 'intro'>> & { intro?: 
     const scaleY = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
 
     return (
-        <div className='py-24 md:py-32 lg:hidden'>
+        <div className='py-28 md:py-44 lg:hidden'>
             <div className='shell'>
                 <SectionHeading index={index} label={label} title={title} intro={intro} />
 

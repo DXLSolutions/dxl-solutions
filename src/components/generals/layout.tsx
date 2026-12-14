@@ -10,7 +10,7 @@ export const Layout: FC<LayoutProps> = ({ children }): ReactNode => {
         <div className='relative flex min-h-screen flex-col overflow-x-clip'>
             <a
                 href='#main'
-                className='fixed left-4 top-4 z-[130] -translate-y-24 bg-ignition px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-void transition-transform focus:translate-y-0'
+                className='fixed left-4 top-4 z-[130] -translate-y-24 bg-ignition px-4 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink transition-transform focus:translate-y-0'
             >
                 Skip to content
             </a>

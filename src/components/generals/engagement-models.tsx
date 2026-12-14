@@ -22,7 +22,7 @@ export const EngagementModels: FC<EngagementModelsProps> = ({
     scramble = false
 }): ReactNode => {
     return (
-        <section id='engagement' className='relative py-24 md:py-36'>
+        <section id='engagement' className='relative py-28 md:py-48'>
             <div className='shell'>
                 <SectionHeading index={index} label="Engagement" title={title} intro={intro} scramble={scramble} />
 

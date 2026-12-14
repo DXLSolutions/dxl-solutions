@@ -104,7 +104,7 @@ export const AboutFounder: FC = (): ReactNode => {
             id='founder'
             onPointerMove={handleMove}
             onPointerLeave={handleLeave}
-            className='relative overflow-hidden bg-[linear-gradient(to_bottom,var(--void),#000_16%,#000_84%,var(--void))] py-24 md:py-40'
+            className='theme-dark relative overflow-hidden py-28 md:py-52'
         >
             <div aria-hidden className='blueprint-grid edge-fade-radial pointer-events-none absolute inset-0 opacity-70' />
 

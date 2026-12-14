@@ -21,7 +21,7 @@ const ServerError: FC = (): ReactNode => {
 
                 <div className='shell relative'>
                     <div aria-hidden className='mb-10 w-24 -rotate-6 md:w-32'>
-                        <SLTag tone='ignition' letters='fill-void' asteriskClassName='animate-spin-slow' className='h-auto w-full' />
+                        <SLTag tone='ignition' letters='fill-ink' asteriskClassName='animate-spin-slow' className='h-auto w-full' />
                     </div>
 
                     <p className='flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.24em] text-ash'>
