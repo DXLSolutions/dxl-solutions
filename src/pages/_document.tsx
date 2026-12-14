@@ -26,6 +26,7 @@ const Document: FC = (): ReactNode => {
                 <meta name='theme-color' content='#0e0e0e' media='(prefers-color-scheme: dark)' />
                 <meta name='theme-color' content='#f4eee5' media='(prefers-color-scheme: light)' />
                 <meta name='color-scheme' content='dark light' />
+                <meta name='google-site-verification' content='SH1Mq5DHYEV4TJ7dEeyqxWOZpff-U4zrvnR1ouPIH3Q' />
                 <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
             </Head>
 
