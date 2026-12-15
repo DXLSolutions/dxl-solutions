@@ -111,7 +111,7 @@ export const caseStudies: CaseStudy[] = [
 /* The featured studies, described the same way for the index. */
 const featured: Record<string, { context: string, disciplines: Discipline[], year: string, thumb: string }> = {
     'dxl-academy': { context: "Brand, website and launch for a trading institute in Karachi.", disciplines: ['web', 'brand'], year: '2026', thumb: '/images/work/dxl-academy/desktop-home.png' },
-    'kartz': { context: "A custom Shopify theme and an instalment (EMI) app for an electronics store in Karachi.", disciplines: ['web', 'apps'], year: '2026', thumb: '/images/work/kartz/desktop-home.png' },
+    'kartz': { context: "A custom Shopify theme and Kartz Installment, an EMI app, for an electronics store in Karachi.", disciplines: ['web', 'apps'], year: '2026', thumb: '/images/work/kartz/desktop-home.png' },
     'lanka-coffee': { context: "Website and Shopify store for Sri Lankan specialty coffee in the Netherlands.", disciplines: ['web'], year: '2026', thumb: '/images/work/lanka-coffee/desktop-home.png' },
     'mandarin-kitchen': { context: "Identity, menus, glass and launch campaign for a pan Asian kitchen.", disciplines: ['brand', 'social'], year: '2026', thumb: '/images/work/mandarin-kitchen/meow.png' },
     'axelerate': { context: "An English and Arabic website for a Dubai BIM consultancy.", disciplines: ['web'], year: '2026', thumb: '/images/work/axelerate/desktop-home.png' },

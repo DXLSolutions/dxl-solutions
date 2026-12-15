@@ -125,9 +125,9 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
         gallery: {
             heading: "A Shopify store with instalments built in.",
             accents: { instalments: 'text-ignition' },
-            intro: "Pages captured from the live store, including the plan based EMI from the custom Shopify app we built for Kartz.",
+            intro: "Pages captured from the live store, including the plan based EMI from Kartz Installment, the unlisted Shopify app we built for the store.",
             tiles: [
-                { kind: 'browser', label: "Instalment app", caption: "Plan based EMI on every product page", shots: [{ src: `${KARTZ}/desktop-plan.png`, alt: "The Kartz instalment plans: 3 months at Rs 28,000, 6 months at Rs 15,750, 9 and 12 months, with the plan summary", path: '/products/xiaomi-redmi-note-15-pro-8gb-256gb' }] },
+                { kind: 'browser', label: "Kartz Installment", caption: "Plan based EMI on every product page", shots: [{ src: `${KARTZ}/desktop-plan.png`, alt: "The Kartz instalment plans: 3 months at Rs 28,000, 6 months at Rs 15,750, 9 and 12 months, with the plan summary", path: '/products/xiaomi-redmi-note-15-pro-8gb-256gb' }] },
                 { kind: 'phone', label: "Mobile", caption: "Pick a plan with one thumb", shots: [{ src: `${KARTZ}/mobile-plan.png`, alt: "The instalment plan picker on a phone, with 6 months marked popular" }] },
                 {
                     kind: 'phones',
