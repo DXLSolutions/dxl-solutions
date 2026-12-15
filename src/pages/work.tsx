@@ -16,7 +16,7 @@ const Work: FC = (): ReactNode => {
         <Layout>
             <Seo
                 title="Work"
-                description="Client work from DXL Solutions: websites for DXL Academy, Lanka Coffee and Axelerate Engineering, the PGBX gold and silver app, brand identities for Mandarin Kitchen, Breakout Pakistan, Burger Cult and Concrete Chilli, and event campaigns such as Archives."
+                description="Client work from DXL Solutions: websites for DXL Academy, Kartz.pk (a Shopify store with its own instalment app), Lanka Coffee and Axelerate Engineering, the PGBX gold and silver app, brand identities for Mandarin Kitchen, Breakout Pakistan, Burger Cult and Concrete Chilli, and event campaigns such as Archives."
             />
 
             <PageHero
