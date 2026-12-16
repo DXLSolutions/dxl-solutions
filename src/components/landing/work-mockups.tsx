@@ -368,6 +368,7 @@ const liveMockup = (domain: string, src: string, background: string, chrome: str
 }
 
 const DxlAcademyMockup = liveMockup('dxl.academy', '/images/work/dxl-academy/desktop-home.png', '#0b0d14', '#12151f')
+const KartzMockup = liveMockup('kartzpk.com', '/images/work/kartz/desktop-home.png', '#0e0f14', '#16171b')
 const LankaCoffeeMockup = liveMockup('lanka-coffee.com', '/images/work/lanka-coffee/desktop-home.png', '#140e0b', '#1e1512')
 
 /* A brand project shows one of its own pieces instead of a website. */
@@ -404,6 +405,7 @@ const MandarinKitchenMockup = brandMockup('/images/work/mandarin-kitchen/billboa
 
 const MOCKUPS: Record<WorkStudySlug, FC<MockupProps>> = {
     'dxl-academy': DxlAcademyMockup,
+    kartz: KartzMockup,
     'lanka-coffee': LankaCoffeeMockup,
     'mandarin-kitchen': MandarinKitchenMockup,
     axelerate: AxelerateMockup,

@@ -77,6 +77,7 @@ export type Service = {
 
 export type WorkStudySlug =
     | 'dxl-academy'
+    | 'kartz'
     | 'lanka-coffee'
     | 'mandarin-kitchen'
     | 'axelerate'

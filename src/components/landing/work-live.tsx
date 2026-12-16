@@ -66,6 +66,7 @@ type Showcase = {
 }
 
 const DXL = '/images/work/dxl-academy'
+const KARTZ = '/images/work/kartz'
 const LANKA = '/images/work/lanka-coffee'
 const MANDARIN = '/images/work/mandarin-kitchen'
 const AXE = '/images/work/axelerate'
@@ -102,6 +103,43 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
                 { kind: 'phone', label: "Mobile", caption: "Built thumb first", shots: [{ src: `${DXL}/mobile-home.png`, alt: "The DXL Academy homepage on a phone" }] },
                 { kind: 'cutout', label: "Brand moment", caption: "The Vertex mark, held out", shots: [{ src: `${DXL}/hologram.webp`, alt: "A DXL member holding out the glowing Vertex mark" }] },
                 { kind: 'photo', label: "The space", caption: "Trading desks in Karachi", shots: [{ src: `${DXL}/desk-academy.webp`, alt: "Students working at DXL trading desks with market charts on screen" }] }
+            ]
+        }
+    },
+    kartz: {
+        theme: { glow: '255 192 0', ice: '#ffe08a', deep: '#0e0f14', tile: '#14151b' },
+        stage: {
+            main: { src: `${KARTZ}/desktop-home.png`, alt: "The Kartz.pk homepage: On the move, with phones, electronics and home appliances at the best cash prices" },
+            left: { src: `${KARTZ}/desktop-instalments.png`, alt: "The Easy instalments collection with filters and 298 products", path: '/collections/easy-instalments' },
+            right: { src: `${KARTZ}/desktop-plan.png`, alt: "A product page with the instalment plans open: 3, 6, 9 or 12 months with 30% on delivery", path: '/products/xiaomi-redmi-note-15-pro-8gb-256gb' },
+            phoneBack: { src: `${KARTZ}/mobile-plan.png`, alt: "The instalment plan picker on a phone" },
+            phoneFront: { src: `${KARTZ}/mobile-home.png`, alt: "The Kartz.pk homepage on a phone" }
+        },
+        factsTitle: "The store we launched",
+        facts: [
+            { value: '298', unit: 'products', label: "Available on easy instalments" },
+            { value: '15', unit: 'brands', label: "From Haier and Dawlance to Xiaomi and TCL" },
+            { value: '04', unit: 'plans', label: "3, 6, 9 or 12 months" },
+            { value: '30%', unit: 'upfront', label: "On delivery, the rest monthly" }
+        ],
+        gallery: {
+            heading: "A Shopify store with instalments built in.",
+            accents: { instalments: 'text-ignition' },
+            intro: "Pages captured from the live store, including the plan based EMI from Kartz Installment, the unlisted Shopify app we built for the store.",
+            tiles: [
+                { kind: 'browser', label: "Kartz Installment", caption: "Plan based EMI on every product page", shots: [{ src: `${KARTZ}/desktop-plan.png`, alt: "The Kartz instalment plans: 3 months at Rs 28,000, 6 months at Rs 15,750, 9 and 12 months, with the plan summary", path: '/products/xiaomi-redmi-note-15-pro-8gb-256gb' }] },
+                { kind: 'phone', label: "Mobile", caption: "Pick a plan with one thumb", shots: [{ src: `${KARTZ}/mobile-plan.png`, alt: "The instalment plan picker on a phone, with 6 months marked popular" }] },
+                {
+                    kind: 'phones',
+                    label: "Mobile store",
+                    caption: "Home, product and plans",
+                    shots: [
+                        { src: `${KARTZ}/mobile-home.png`, alt: "The Kartz.pk homepage on a phone" },
+                        { src: `${KARTZ}/mobile-product.png`, alt: "A Kartz.pk product page on a phone" },
+                        { src: `${KARTZ}/mobile-plan.png`, alt: "The Kartz.pk instalment plans on a phone" }
+                    ]
+                },
+                { kind: 'browser', label: "The promise", caption: "Check & Pay, Kar lo bargain, sealed phones", shots: [{ src: `${KARTZ}/desktop-promise.png`, alt: "The Kartz promise: Check & Pay, Kar lo bargain, factory-sealed phones and after-sales support" }] }
             ]
         }
     },

@@ -45,8 +45,47 @@ export const liveProjects: WorkStudy[] = [
         }
     },
     {
-        slug: 'lanka-coffee',
+        slug: 'kartz',
         index: '02',
+        name: "Kartz.pk",
+        sector: "Consumer electronics / Shopify store",
+        location: "Karachi, Pakistan",
+        brief: "A custom Shopify theme and Kartz Installment, our own unlisted Shopify app, for a Karachi store selling phones, LED TVs and home appliances, with plan based EMI built in.",
+        challenge: "Most Karachi shoppers buy phones, ACs and fridges in cash at a market, or on instalments arranged by hand over the phone. Kartz needed a store that felt as bold as a high street shop, sold almost 300 products from fifteen brands with Check & Pay at the door, and let customers apply for monthly instalments on any product without leaving the page.",
+        approach: [
+            "A custom Shopify theme in signal yellow, ink black and red, with a heavy italic display face and a hero that reads On the move",
+            "Filters by brand, category, capacity, screen size, RAM and storage, plus compare, wishlist and a WhatsApp first contact path",
+            "Kartz Installment, an unlisted Shopify app built only for this store: plan based EMI over 3, 6, 9 or 12 months with 30% on delivery, the markup, total and every due date shown before applying",
+            "A private dashboard where the Kartz team reviews and approves applications, while customers follow theirs with a KZA- ID on the Track your order page"
+        ],
+        scope: ["Custom Shopify theme", "Shopify app development", "Instalment (EMI) plans", "Admin dashboard", "Store setup and catalogue", "SEO content"],
+        services: ['web', 'apps'],
+        photo: {
+            src: '/images/work/kartz/desktop-home.png',
+            alt: "The Kartz.pk homepage in yellow with the headline On the move and an LED TV",
+            position: '50% 30%'
+        },
+        cover: {
+            desktop: '/images/work/kartz/desktop-home.png',
+            mobile: '/images/work/kartz/mobile-home.png',
+            domain: 'kartzpk.com'
+        },
+        palette: [
+            { name: "Signal yellow", hex: '#FFC000' },
+            { name: "Ink", hex: '#0E0F14' },
+            { name: "Bargain red", hex: '#FB1414' },
+            { name: "Cream", hex: '#F4EEE5' }
+        ],
+        live: {
+            client: "Kartz.pk",
+            year: '2026',
+            url: 'https://kartzpk.com/',
+            domain: 'kartzpk.com'
+        }
+    },
+    {
+        slug: 'lanka-coffee',
+        index: '03',
         name: "Lanka Coffee",
         sector: "Specialty coffee / E-commerce",
         location: "Gouda, Netherlands",
@@ -80,7 +119,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'mandarin-kitchen',
-        index: '03',
+        index: '04',
         name: "Mandarin Kitchen",
         sector: "Brand identity / Chinese takeout",
         location: "Karachi, Pakistan",
@@ -112,7 +151,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'axelerate',
-        index: '04',
+        index: '05',
         name: "Axelerate Engineering",
         sector: "Engineering / BIM consultancy",
         location: "Dubai, UAE",
@@ -146,7 +185,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'breakout',
-        index: '05',
+        index: '06',
         name: "Breakout Pakistan",
         sector: "Brand identity / Clothing",
         location: "Pakistan",
@@ -178,7 +217,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'pgbx',
-        index: '06',
+        index: '07',
         name: "PGBX",
         sector: "Fintech / Gold and silver app",
         location: "Pakistan",
