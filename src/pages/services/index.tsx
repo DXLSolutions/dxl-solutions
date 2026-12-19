@@ -15,13 +15,13 @@ const Services: FC = (): ReactNode => {
         <Layout>
             <Seo
                 title="Services"
-                description="Websites and web apps, mobile apps, marketing and social, branding and design. Four disciplines from one senior team at DXL Solutions in Karachi."
+                description="Websites and web apps, mobile apps, ecommerce, AI and automation, branding and design, and marketing. IT solutions from one senior team at DXL Solutions in Karachi."
             />
 
             <PageHero
                 label="Services"
-                title="Everything a growing company needs to look, work and sell better."
-                intro="Four disciplines in one place. Hire us for one, or bring us all four so your brand, your product and your marketing pull in the same direction."
+                title="Everything a growing company needs to build, automate and sell better."
+                intro="Six services in one place: web, mobile, ecommerce, AI, brand and marketing. Hire us for one, or bring us several so your product, your store and your brand pull in the same direction."
                 accents={{ sell: 'text-ignition' }}
             >
                 <ButtonLink href='/contact' size='lg' magnetic>
@@ -37,7 +37,7 @@ const Services: FC = (): ReactNode => {
             <ProcessRail
                 steps={processSteps}
                 index='02'
-                intro="The same four stages for every discipline, with a live link to the work every week."
+                intro="The same four stages for every service, with a live link to the work every week."
             />
 
             <EngagementModels />

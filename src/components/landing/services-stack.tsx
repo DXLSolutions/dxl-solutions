@@ -119,8 +119,8 @@ export const ServicesStack: FC = (): ReactNode => {
                     scramble
                     index='01'
                     label="Services"
-                    title="Four disciplines. One team that talks to itself."
-                    intro="Brand, product and growth usually live with three different suppliers. We keep them together, so the thinking behind your identity carries through to your app and your next campaign."
+                    title="Six services. One team that talks to itself."
+                    intro="Websites, apps, online stores, AI and brand usually sit with different suppliers. We keep them together, so the thinking behind your identity carries through to your product, your store and your next campaign."
                 />
             </div>
 
