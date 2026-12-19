@@ -5,14 +5,13 @@ const nextConfig: NextConfig = {
     poweredByHeader: false,
     agentRules: false,
     devIndicators: false,
-    typescript: {
-        ignoreBuildErrors: true
-    },
     productionBrowserSourceMaps: false,
+    images: {
+        formats: ['image/avif', 'image/webp'],
+        minimumCacheTTL: 31536000
+    },
     experimental: {
-        optimizePackageImports: ['lucide-react'],
-        cpus: 1,
-        workerThreads: false
+        optimizePackageImports: ['lucide-react', 'motion/react']
     }
 }
 
