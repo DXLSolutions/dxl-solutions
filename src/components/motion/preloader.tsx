@@ -18,6 +18,11 @@ type Phase = 'loading' | 'ignite' | 'exit' | 'done'
 
 const SESSION_KEY = 'dxl-launch-seen'
 
+/* First visit of a session: about 2.1s from the first count to the page being revealed. It was about 3.5s. */
+const COUNT_SECONDS = 1
+const IGNITE_MS = 300
+const EXIT_SECONDS = 0.8
+
 const readSeen = (): boolean => {
     try {
         return window.sessionStorage.getItem(SESSION_KEY) === '1'
@@ -53,7 +58,7 @@ export const Preloader: FC = (): ReactNode => {
             return
         }
  const controls = animate(0, 100, {
-            duration: 1.7,
+            duration: COUNT_SECONDS,
             ease: EASE_SOFT,
             onUpdate: value => setCount(Math.round(value)),
             onComplete: () => setPhase('ignite')
@@ -65,7 +70,7 @@ export const Preloader: FC = (): ReactNode => {
     useEffect(() => {
         if (phase !== 'ignite') return
 
-        const id = window.setTimeout(() => setPhase('exit'), 700)
+        const id = window.setTimeout(() => setPhase('exit'), IGNITE_MS)
 
         return () => window.clearTimeout(id)
     }, [phase])
@@ -95,7 +100,7 @@ export const Preloader: FC = (): ReactNode => {
             className='preloader-failsafe fixed inset-0 z-[100] touch-none overflow-hidden bg-void text-bone'
             initial={{ y: '0%' }}
             animate={phase === 'exit' ? { y: '-100%' } : { y: '0%' }}
-            transition={{ duration: fast ? 0.7 : 1.05, ease: EASE_IN_OUT, delay: fast ? 0.05 : 0 }}
+            transition={{ duration: fast ? 0.6 : EXIT_SECONDS, ease: EASE_IN_OUT, delay: fast ? 0.05 : 0 }}
             onAnimationComplete={() => {
                 if (phase === 'exit') setPhase('done')
             }}
