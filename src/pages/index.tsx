@@ -40,6 +40,7 @@ const Home: FC = (): ReactNode => {
             <Seo />
 
             <Head>
+                <meta name="facebook-domain-verification" content="r4jqd1ivgoxtnwt77ougvekr9v2341" />
                 <script
                     type='application/ld+json'
                     dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
