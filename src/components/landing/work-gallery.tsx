@@ -71,6 +71,7 @@ export const WorkGallery: FC = (): ReactNode => {
     const distance = useMotionValue(0)
     const [focus, setFocus] = useState<number[]>(() => evenly(allWork.length, 0.86))
     const [swipeFocus, setSwipeFocus] = useState<number[]>(() => evenly(allWork.length, 0.84))
+    const [reach, setReach] = useState(Number.POSITIVE_INFINITY)
     const [current, setCurrent] = useState(0)
     const { scrollYProgress } = useScroll({ target: wrapRef, offset: ['start start', 'end end'] })
     const { scrollXProgress: swipeProgress } = useScroll({ container: trackRef })
@@ -109,6 +110,7 @@ export const WorkGallery: FC = (): ReactNode => {
                 const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-swipe-card]'))
 
                 if (span > 0 && cards.length) {
+                    setReach((track.clientWidth * 1.1) / span)
                     setSwipeFocus(cards.map(card => Math.min(1, Math.max(0, (card.offsetLeft - inset) / span))))
                 }
             }
@@ -130,6 +132,8 @@ export const WorkGallery: FC = (): ReactNode => {
             distance.set(span)
 
             if (span > 0 && cards.length) {
+                /* Half the screen plus half a card, with a tenth of a card to spare for the tilt and skew. */
+                setReach((window.innerWidth / 2 + cards[0].offsetWidth * 0.6) / span)
                 setFocus(cards.map(card => {
                     const centre = card.offsetLeft + card.offsetWidth / 2
 
@@ -281,6 +285,7 @@ export const WorkGallery: FC = (): ReactNode => {
                                 progress={desktop ? scrollYProgress : swipeProgress}
                                 focus={(desktop ? focus : swipeFocus)[allWork.indexOf(study)] ?? 0}
                                 range={range}
+                                reach={reach}
                                 desktop={desktop}
                             />
                         ))}

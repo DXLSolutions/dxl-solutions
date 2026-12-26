@@ -4,7 +4,7 @@ import type { MotionValue } from 'motion/react'
 import type { WorkStudy } from '@/types'
 
 import Image from 'next/image'
-import { useEffect, useRef, useState } from 'react'
+import { memo, useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { EASE_IN_OUT } from '@/lib/motion'
 import { Tilt } from '@/components/motion/tilt'
@@ -29,6 +29,8 @@ interface GalleryPanelProps {
     progress: MotionValue<number>
     focus: number
     range: number
+    /* How far from focus, in track progress, a panel is certain to be off screen. */
+    reach: number
     desktop: boolean
 }
 
@@ -57,14 +59,21 @@ export const accentOf = (study: WorkStudy): string => {
  * track moves: the photo drifting inside its frame, and a floating
  * screen in front. The project in focus opens to full colour and full size, its name rises out of
  * a mask; the ones beside it close in, desaturate and turn toward the middle.
+ *
+ * Panels off screen cost nothing: their distance stops at `reach`, so no style is written until they
+ * come back, their artwork is not painted, and memo keeps a project change from rendering them again.
  */
-export const GalleryPanel: FC<GalleryPanelProps> = ({ study, progress, focus, range, desktop }): ReactNode => {
+const Panel: FC<GalleryPanelProps> = ({ study, progress, focus, range, reach, desktop }): ReactNode => {
     const ref = useRef<HTMLElement>(null)
     const reduce = useReducedMotion()
     const inView = useInView(ref, { margin: '0px -15% 0px -15%', amount: 0.6 })
     const focusValue = useMotionValue(focus)
-    const delta = useTransform([progress, focusValue], ([value, target]) => (value as number) - (target as number))
     const r = Math.max(range, 0.0001)
+    /* Never shorter than the distance at which the curtain opens (1.35 ranges, below). */
+    const limit = Math.max(reach, r * 1.4)
+    const delta = useTransform([progress, focusValue], ([value, target]) => {
+        return Math.min(limit, Math.max(-limit, (value as number) - (target as number)))
+    })
     const k = reduce ? 0 : 1
     const accent = accentOf(study)
 
@@ -136,7 +145,7 @@ export const GalleryPanel: FC<GalleryPanelProps> = ({ study, progress, focus, ra
                 data-cursor='View project'
                 className='group relative block'
             >
-                <Tilt className='relative z-10' max={desktop ? 4 : 0} glare={desktop}>
+                <Tilt className='relative z-10 group-data-[offscreen]/view:invisible' max={desktop ? 4 : 0} glare={desktop}>
                     <div className='chamfer relative aspect-[3/2] [--chamfer:22px]'>
                         <motion.div className='absolute inset-0 overflow-hidden bg-graphite' style={{ clipPath }}>
                             <motion.div
@@ -263,3 +272,5 @@ export const GalleryPanel: FC<GalleryPanelProps> = ({ study, progress, focus, ra
         </motion.article>
     )
 }
+
+export const GalleryPanel = memo(Panel)
