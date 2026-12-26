@@ -25,6 +25,9 @@ const THEMES: CardTheme[] = [
     { card: 'theme-dark bg-[#141414] text-bone ring-1 ring-inset ring-bone/10', muted: 'text-bone/65', chip: 'border-bone/15 text-bone/85', index: 'text-ignition', link: 'text-bone' }
 ]
 
+/* How far down the last card settles. Shared between the cards, so adding services never pushes one off a phone screen. */
+const STACK_OFFSET = 78
+
 interface StackCardProps {
     service: Service
     index: number
@@ -45,7 +48,7 @@ const StackCard: FC<StackCardProps> = ({ service, index, total, progress }): Rea
                     'chamfer relative flex h-[min(82svh,700px)] max-md:h-[min(90svh,780px)] w-full max-w-[1344px] origin-top flex-col overflow-hidden [--chamfer:24px] md:h-[min(74svh,660px)] md:[--chamfer:32px] will-change-transform',
                     theme.card
                 )}
-                style={{ scale, top: `calc(${index * 26}px - 2svh)` }}
+                style={{ scale, top: `calc(${index * STACK_OFFSET / Math.max(total - 1, 1)}px - 2svh)` }}
             >
                 <div className='flex h-full flex-col gap-8 p-6 max-md:gap-5 max-md:p-5 md:grid md:grid-cols-12 md:gap-10 md:p-10 lg:p-14'>
                      <div className='flex flex-col md:col-span-6'>
@@ -119,8 +122,8 @@ export const ServicesStack: FC = (): ReactNode => {
                     scramble
                     index='01'
                     label="Services"
-                    title="Four disciplines. One team that talks to itself."
-                    intro="Brand, product and growth usually live with three different suppliers. We keep them together, so the thinking behind your identity carries through to your app and your next campaign."
+                    title="Six services. One team that talks to itself."
+                    intro="Websites, apps, online stores, AI and brand usually sit with different suppliers. We keep them together, so the thinking behind your identity carries through to your product, your store and your next campaign."
                 />
             </div>
 

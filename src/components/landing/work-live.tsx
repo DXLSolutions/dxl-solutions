@@ -861,7 +861,7 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({ study, variant = 0 }): Rea
                         <SplitReveal
                             as='h2'
                             text={study.name}
-                            className='mt-7 text-[clamp(3.2rem,9vw,9rem)] font-semibold leading-[0.88] tracking-[-0.055em]'
+                            className='mt-7 text-[clamp(3.2rem,9vw,9rem)] max-[399px]:text-[12.8vw] font-semibold leading-[0.88] tracking-[-0.055em]'
                         />
 
                         <Reveal delay={0.1}>
@@ -885,7 +885,7 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({ study, variant = 0 }): Rea
 
             <ShowcaseStage domain={domain} showcase={showcase} variant={variant} />
 
-            <div className='shell relative mt-20 grid gap-14 md:mt-28 lg:grid-cols-12 lg:gap-16'>
+            <div className='shell relative mt-20 grid grid-cols-1 gap-14 md:mt-28 lg:grid-cols-12 lg:gap-16'>
                 <div className='lg:col-span-6'>
                     <Reveal blur>
                         <p className='border-l-2 border-ignition pl-5 text-xl leading-snug text-bone md:text-2xl'>
@@ -1009,7 +1009,7 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({ study, variant = 0 }): Rea
                         <Stagger interval={0.08} className='mt-4 grid grid-cols-2 gap-px bg-border'>
                             {showcase.facts.map(item => (
                                 <StaggerItem key={item.unit} y={20} className='group bg-void p-5 md:p-6'>
-                                    <p className='flex items-baseline gap-2'>
+                                    <p className='flex flex-wrap items-baseline gap-2'>
                                         <span /* DXL CHANGE: naya font (sirf ye ek line) */ className='font-heading text-[clamp(2.4rem,4vw,3.4rem)] font-semibold leading-none tracking-[-0.05em] text-bone transition-colors duration-500 group-hover:text-ignition'>
                                             {item.value}
                                         </span>

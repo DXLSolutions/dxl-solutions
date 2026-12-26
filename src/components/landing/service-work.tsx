@@ -122,6 +122,88 @@ const SocialWork: FC = (): ReactNode => (
     </div>
 )
 
+/* Ecommerce: the Kartz store, a desktop storefront with the mobile product page and instalment screen beside it. */
+const StoreWork: FC = (): ReactNode => (
+    <div className='relative h-full w-full'>
+        <motion.div
+            className='absolute left-0 top-[4%] w-[78%] overflow-hidden border border-bone/15 bg-void shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]'
+            style={{ height: '70%' }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.3 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        >
+            <div className='flex items-center gap-2 border-b border-bone/10 px-3 py-2'>
+                <span className='size-1.5 bg-ignition' />
+                <span className='size-1.5 bg-bone/30' />
+                <span className='size-1.5 bg-bone/30' />
+                <span className='ml-2 truncate font-mono text-[9px] text-bone/50'>kartzpk.com</span>
+            </div>
+            <div className='relative h-full'>
+                <Image src='/images/work/kartz/desktop-home.png' alt='' fill sizes='(min-width: 768px) 40vw, 80vw' className='object-cover object-top' />
+            </div>
+        </motion.div>
+
+        {['/images/work/kartz/mobile-product.png', '/images/work/kartz/mobile-plan.png'].map((src, index) => (
+            <motion.div
+                key={src}
+                className='absolute aspect-[375/812] h-[62%] overflow-hidden rounded-[18px] border-[4px] border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]'
+                style={{ right: `${index * 14}%`, bottom: `${index * 8}%`, zIndex: 2 + index }}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.9, delay: 0.2 + index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+            >
+                <Image src={src} alt='' fill sizes='200px' className='object-cover object-top' />
+            </motion.div>
+        ))}
+        <span className='absolute bottom-0 left-0 z-10 bg-void px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-bone'>
+            Kartz, online store
+        </span>
+    </div>
+)
+
+/* AI: an illustrative assistant conversation feeding an automated workflow. Sample wording, not client work. */
+const CHAT: { from: 'user' | 'ai', text: string }[] = [
+    { from: 'user', text: "Where is my order?" },
+    { from: 'ai', text: "It left our warehouse today and arrives Thursday." },
+    { from: 'user', text: "Can I change the address?" },
+    { from: 'ai', text: "Done. I have updated it and told the courier." }
+]
+
+const FLOW: string[] = ["Message", "Assistant", "Your systems"]
+
+const AiWork: FC = (): ReactNode => (
+    <div className='relative flex h-full w-full flex-col justify-between gap-4 p-4 md:p-6'>
+        <div className='flex flex-col gap-2.5'>
+            {CHAT.map((line, index) => (
+                <motion.p
+                    key={line.text}
+                    className={cn(
+                        'max-w-[78%] px-3.5 py-2 text-[12px] leading-snug md:text-sm',
+                        line.from === 'user' ? 'self-start bg-bone/10 text-bone' : 'self-end bg-ignition text-void'
+                    )}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.3 }}
+                    transition={{ duration: 0.6, delay: index * 0.35, ease: [0.16, 1, 0.3, 1] }}
+                >
+                    {line.text}
+                </motion.p>
+            ))}
+        </div>
+
+        <div className='flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-bone/70 md:text-[10px]'>
+            {FLOW.map((step, index) => (
+                <span key={step} className='flex items-center gap-2'>
+                    <span className='border border-bone/25 px-2.5 py-1.5'>{step}</span>
+                    {index < FLOW.length - 1 && <span aria-hidden className='h-px w-4 bg-ignition md:w-8' />}
+                </span>
+            ))}
+        </div>
+    </div>
+)
+
 /* Brand identity: a wall of identities, one large and four around it. */
 const MARKS: (Tile & { area: string })[] = [
     { src: '/images/work/mandarin-kitchen/meow.png', name: "Mandarin Kitchen", area: 'col-span-2 row-span-2' },
@@ -159,6 +241,8 @@ export const ServiceWork: FC<ServiceWorkProps> = ({ slug, className }): ReactNod
         <div className={cn('overflow-hidden', className)}>
             {slug === 'web' && <WebWork />}
             {slug === 'apps' && <AppsWork />}
+            {slug === 'ecommerce' && <StoreWork />}
+            {slug === 'ai' && <AiWork />}
             {slug === 'marketing' && <SocialWork />}
             {slug === 'brand' && <BrandWork />}
         </div>

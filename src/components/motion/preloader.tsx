@@ -116,7 +116,7 @@ export const Preloader: FC = (): ReactNode => {
             </div>
             <div className='shell absolute inset-x-0 top-1/2 -translate-y-1/2'>
                 <p className='max-w-sm font-mono text-xs uppercase leading-relaxed tracking-[0.2em] text-bone/70'>
-                    A design and development studio for brands that intend to go further.
+                    IT solutions: web, apps, ecommerce, AI and brand.
                 </p>
             </div>
 
@@ -183,4 +183,4 @@ export const Preloader: FC = (): ReactNode => {
             </motion.div>
         </motion.div>
     )
-}
+}

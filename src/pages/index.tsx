@@ -28,6 +28,7 @@ const organizationSchema = {
     'email': siteConfig.email,
     'telephone': siteConfig.whatsappDisplay,
     'areaServed': ["United Kingdom", "The Gulf", "United States", "Pakistan"],
+    'knowsAbout': ["Web development", "Mobile app development", "Ecommerce", "Artificial intelligence", "Workflow automation", "Branding", "Digital marketing"],
     'address': {
         '@type': 'PostalAddress',
         'addressLocality': "Karachi",
