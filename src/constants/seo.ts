@@ -3,6 +3,7 @@ import type { PageSeo } from '@/types'
 /*
  * Search title and keywords for each page. Every keyword has to be backed by words that are really on
  * the page; `npm run check:seo` fails when one is not. A page without an entry uses its own title.
+ * The Ecommerce and AI entries are for the pages added in PR #12 and do nothing until those exist.
  */
 export const pageSeo: Record<string, PageSeo> = {
     '/': {
@@ -16,11 +17,19 @@ export const pageSeo: Record<string, PageSeo> = {
     },
     '/services/web': {
         title: "Website and web app development - DXL Solutions",
-        keywords: ["marketing websites", "web apps", "customer portals", "online stores", "Shopify", "headless storefronts", "CMS", "technical SEO", "Core Web Vitals", "Next.js"]
+        keywords: ["marketing websites", "web apps", "customer portals", "internal tools", "integrations", "CMS", "technical SEO", "Core Web Vitals", "Next.js"]
     },
     '/services/apps': {
         title: "iOS and Android app development - DXL Solutions",
         keywords: ["mobile apps", "iOS apps", "Android apps", "React Native", "Expo", "Swift", "Kotlin", "app design", "backend and APIs", "App Store release"]
+    },
+    '/services/ecommerce': {
+        title: "Ecommerce and Shopify stores - DXL Solutions",
+        keywords: ["ecommerce", "online stores", "Shopify", "headless storefronts", "WooCommerce", "store migration", "checkout", "payments and instalments", "cash on delivery"]
+    },
+    '/services/ai': {
+        title: "AI assistants and workflow automation - DXL Solutions",
+        keywords: ["AI and automation", "AI assistants", "chatbots", "workflow automation", "document processing", "WhatsApp", "CRM", "n8n"]
     },
     '/services/marketing': {
         title: "Social media, paid media and SEO - DXL Solutions",
