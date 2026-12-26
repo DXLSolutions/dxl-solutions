@@ -11,13 +11,20 @@ import { EngagementModels } from '@/components/generals/engagement-models'
 import { AboutFounder } from '@/components/landing/about-founder'
 import { AboutStory } from '@/components/landing/about-story'
 import { AboutPrinciples, PrinciplesTape } from '@/components/landing/about-principles'
+import { FaqList } from '@/components/generals/faq-list'
+import { Reveal } from '@/components/motion/reveal'
 import { projectStart } from '@/constants/company'
+import { companyFaqs } from '@/constants/faqs'
+import { faqSchema } from '@/lib/schema'
+
+const ABOUT_SCHEMA = [faqSchema('/about', companyFaqs)]
 
 const About: FC = (): ReactNode => {
     return (
         <Layout>
             <Seo
                 title="About"
+                schema={ABOUT_SCHEMA}
                 description="DXL Solutions is the creative and technology team of DXL, based in Karachi and working with companies in the UK, the Gulf, the US and Pakistan."
             />
 
@@ -57,6 +64,21 @@ const About: FC = (): ReactNode => {
                     />
 
                     <StepsGrid steps={projectStart} columns={3} className='mt-16 md:mt-24' />
+                </div>
+            </section>
+
+            <section id='faq' className='relative pb-28 md:pb-48'>
+                <div className='shell'>
+                    <SectionHeading
+                        scramble
+                        index='06'
+                        label="FAQ"
+                        title="Common questions about us."
+                    />
+
+                    <Reveal className='mt-16 md:mt-24'>
+                        <FaqList faqs={companyFaqs} />
+                    </Reveal>
                 </div>
             </section>
 
