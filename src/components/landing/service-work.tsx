@@ -137,7 +137,7 @@ const StoreWork: FC = (): ReactNode => (
                 <span className='size-1.5 bg-ignition' />
                 <span className='size-1.5 bg-bone/30' />
                 <span className='size-1.5 bg-bone/30' />
-                <span className='ml-2 truncate font-mono text-[9px] text-bone/50'>kartz.pk</span>
+                <span className='ml-2 truncate font-mono text-[9px] text-bone/50'>kartzpk.com</span>
             </div>
             <div className='relative h-full'>
                 <Image src='/images/work/kartz/desktop-home.png' alt='' fill sizes='(min-width: 768px) 40vw, 80vw' className='object-cover object-top' />
