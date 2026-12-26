@@ -88,7 +88,7 @@ export const liveProjects: WorkStudy[] = [
         name: "Kartz.pk",
         sector: "Consumer electronics / Shopify store",
         location: "Karachi, Pakistan",
-        brief: "A custom Shopify theme and Kartz Installment, our own unlisted Shopify app, for a Karachi store selling phones, LED TVs and home appliances, with plan based EMI built in.",
+        brief: "We developed a custom Shopify theme and Kartz Installment, our own unlisted Shopify app, for a Karachi-based store selling mobile phones, LED TVs, and home appliances, featuring built-in, plan-based EMI functionality.",
         challenge: "Most Karachi shoppers buy phones, ACs and fridges in cash at a market, or on instalments arranged by hand over the phone. Kartz needed a store that felt as bold as a high street shop, sold almost 300 products from fifteen brands with Check & Pay at the door, and let customers apply for monthly instalments on any product without leaving the page.",
         approach: [
             "A custom Shopify theme in signal yellow, ink black and red, with a heavy italic display face and a hero that reads On the move",
