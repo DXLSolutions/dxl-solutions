@@ -18,6 +18,8 @@ import {
 const PREVIEW_TONES: Record<ServiceSlug, string> = {
     web: 'bg-graphite',
     apps: 'bg-bone',
+    ecommerce: 'bg-graphite',
+    ai: 'theme-dark bg-[#141414] ring-1 ring-inset ring-bone/10',
     marketing: 'on-ignition bg-ignition',
     brand: 'theme-dark bg-[#141414] ring-1 ring-inset ring-bone/10'
 }

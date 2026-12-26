@@ -35,7 +35,7 @@ export type NavItem = {
     href: string
 }
 
-export type ServiceSlug = 'web' | 'apps' | 'marketing' | 'brand'
+export type ServiceSlug = 'web' | 'apps' | 'ecommerce' | 'ai' | 'brand' | 'marketing'
 
 export type Capability = {
     title: string

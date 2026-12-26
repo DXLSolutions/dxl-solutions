@@ -10,7 +10,7 @@ import { SectionLabel } from '@/components/generals/section-heading'
 import { Asterisk } from '@/components/generals/logo'
 import { missionLines } from '@/constants/company'
 
-const STATEMENT = "A design and development studio for brands that intend to go further. We built DXL's own brand, platforms and marketing in house. Now the same senior team builds for you."
+const STATEMENT = "IT solutions for companies that intend to go further. We built DXL's own brand, platforms and marketing in house. Now the same senior team builds web, apps, ecommerce, AI and brand for you."
 
 export const HomeManifesto: FC = (): ReactNode => {
     const railRef = useRef<HTMLDivElement>(null)

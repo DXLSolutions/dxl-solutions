@@ -59,7 +59,7 @@ export const liveProjects: WorkStudy[] = [
             "A private dashboard where the Kartz team reviews and approves applications, while customers follow theirs with a KZA- ID on the Track your order page"
         ],
         scope: ["Custom Shopify theme", "Shopify app development", "Instalment (EMI) plans", "Admin dashboard", "Store setup and catalogue", "SEO content"],
-        services: ['web', 'apps'],
+        services: ['ecommerce', 'web', 'apps'],
         photo: {
             src: '/images/work/kartz/desktop-home.png',
             alt: "The Kartz.pk homepage in yellow with the headline On the move and an LED TV",
@@ -98,7 +98,7 @@ export const liveProjects: WorkStudy[] = [
             "Separate paths for business, office coffee and green beans, plus mission and impact pages and the Lanka Academy journal"
         ],
         scope: ["Website design and build", "Shopify integration", "Dutch and English", "Art direction", "SEO content"],
-        services: ['web', 'marketing'],
+        services: ['web', 'ecommerce', 'marketing'],
         photo: {
             src: '/images/work/lanka-coffee/farmer.jpg',
             alt: "A coffee picker with a basket of red cherries in the misty Sri Lankan hills",

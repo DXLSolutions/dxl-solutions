@@ -18,7 +18,7 @@ import {
     useTransform
 } from 'motion/react'
 
-const HEADLINE = "We build brands,\nproducts and growth\nfor ambitious companies."
+const HEADLINE = "IT solutions to build,\nautomate and grow\nambitious companies."
 
 /* Fixed positions so the server and the browser render the same sparks. */
 const EMBERS = [
@@ -177,8 +177,8 @@ export const HomeHero: FC = (): ReactNode => {
                     delay={0.2}
                     interval={0.07}
                     accents={{
-                        products: 'type-outline [--outline-width:2px]',
-                        growth: SHEEN_TEXT
+                        automate: 'type-outline [--outline-width:2px]',
+                        grow: SHEEN_TEXT
                     }}
                     className='mt-8 text-[clamp(3rem,8.6vw,9.6rem)] font-semibold leading-[0.9] tracking-[-0.055em]'
                 />
@@ -188,7 +188,7 @@ export const HomeHero: FC = (): ReactNode => {
                 <div className='grid gap-10 border-t border-border pt-8 lg:grid-cols-12 lg:items-end'>
                     <div className='lg:col-span-5'>
                         <motion.p className='max-w-xl text-lg leading-relaxed text-bone/70 md:text-xl' {...enter(0.75)}>
-                            DXL Solutions is one senior team for strategy, design, engineering and marketing. We build websites, mobile apps, brands and campaigns for companies in the UK, the Gulf, the US and Pakistan.
+                            DXL Solutions is an IT agency in Karachi. One senior team builds your website, mobile app, ecommerce store, AI assistants and automations, and brand, for companies in the UK, the Gulf, the US and Pakistan.
                         </motion.p>
                          <motion.div className='mt-8 flex flex-wrap gap-3' {...enter(0.9)}>
                             <ButtonLink href='/contact' size='lg' magnetic>

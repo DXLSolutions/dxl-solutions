@@ -11,14 +11,14 @@ export const capabilities: string[] = [
     "Web apps",
     "iOS apps",
     "Android apps",
+    "Ecommerce stores",
+    "AI assistants",
+    "Workflow automation",
     "Brand identity",
     "Design systems",
-    "Social content",
-    "Paid media",
     "SEO",
-    "Online stores",
-    "Packaging",
-    "Email journeys"
+    "Paid media",
+    "Social content"
 ]
 
 export const missionLines: { index: string, title: string, text: string }[] = [
@@ -36,7 +36,7 @@ export const processSteps: ProcessStep[] = [
 
 export const reasons: Reason[] = [
     { title: "Senior people on your project", text: "The people on the first call are the people doing the work. No handoff to a junior team once the contract is signed." },
-    { title: "One team for brand, product and growth", text: "Designers, engineers and marketers work side by side, so nothing gets lost between disciplines or suppliers." },
+    { title: "One IT partner instead of five suppliers", text: "Web, apps, ecommerce, AI and brand come from the same team, so your website, your store and your automations all fit together." },
     { title: "A Karachi team with an international standard", text: "The same standard of work whether you are in London, Dubai or down the road in Clifton." },
     { title: "Comfortable across time zones", text: "Our working hours overlap fully with the Gulf and most of the UK day. US clients get clear async updates, with overlap where it matters." }
 ]
@@ -49,7 +49,7 @@ export const karachiPoints: string[] = [
 ]
 export const principles: Reason[] = [
     { title: "Senior from start to finish", text: "Experienced people lead the work and do the work, and you always know who is responsible." },
-    { title: "One team, one plan", text: "Brand, product and marketing decisions are made together, so nothing falls between disciplines or vendors." },
+    { title: "One team, one plan", text: "Web, app, AI, brand and marketing decisions are made together, so nothing falls between disciplines or vendors." },
     { title: "Clarity over volume", text: "Fewer, stronger ideas explained simply. Clear scopes, realistic timelines and reports without jargon." },
     { title: "Built for you to own", text: "You own the code, the files, the accounts and the data. Everything is documented, so there is no lock in." },
     { title: "Craft in the details", text: "We care about accessibility, performance and the small interactions people notice without knowing why." },
@@ -90,8 +90,10 @@ export const cityClocks: CityClock[] = [
 export const serviceOptions: string[] = [
     "Websites and web apps",
     "Mobile apps",
-    "Marketing and social",
+    "Ecommerce",
+    "AI and automation",
     "Branding and design",
+    "Marketing and social",
     "Not sure yet"
 ]
 
@@ -111,4 +113,4 @@ export const founder: Founder = {
         alt: "The founder of DXL Solutions holding a glowing orange DXL X mark above his open hand",
         position: '58% 30%'
     }
-}
+}
