@@ -15,7 +15,7 @@ const Services: FC = (): ReactNode => {
         <Layout>
             <Seo
                 title="Services"
-                description="Websites and web apps, mobile apps, ecommerce, AI and automation, branding and design, and marketing. IT solutions from one senior team at DXL Solutions in Karachi."
+                description="Websites and web apps, mobile apps, ecommerce, AI and automation, branding and design, and marketing. IT solutions from one senior team in Karachi."
             />
 
             <PageHero
