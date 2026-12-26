@@ -204,9 +204,9 @@ export const OtherServices: FC<ServiceSectionProps> = ({ service }): ReactNode =
                     <SectionLabel label="Other disciplines" />
                 </Reveal>
 
-                <Stagger interval={0.1} className='mt-10 grid gap-4 md:grid-cols-3'>
-                    {others.map(item => (
-                        <StaggerItem key={item.slug} className='h-full'>
+                <Stagger interval={0.1} className='mt-10 grid gap-4 md:grid-cols-6'>
+                    {others.map((item, index) => (
+                        <StaggerItem key={item.slug} className={cn('h-full', index < 3 ? 'md:col-span-2' : 'md:col-span-3')}>
                             <TransitionLink
                                 href={`/services/${item.slug}`}
                                 data-cursor='Explore'
@@ -215,7 +215,7 @@ export const OtherServices: FC<ServiceSectionProps> = ({ service }): ReactNode =
                                 <span aria-hidden className='absolute inset-0 origin-bottom scale-y-0 bg-ignition transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] group-hover:scale-y-100' />
 
                                 <span className='relative flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.2em] text-ash transition-colors duration-500 group-hover:text-void/70'>
-                                    {item.index} / 04
+                                    {item.index} / {String(services.length).padStart(2, '0')}
                                     <ArrowUpRight className='size-5 text-bone transition-all duration-500 group-hover:rotate-45 group-hover:text-void' />
                                 </span>
 
