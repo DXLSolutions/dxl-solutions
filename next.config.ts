@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
     productionBrowserSourceMaps: false,
     images: {
         formats: ['image/avif', 'image/webp'],
-        minimumCacheTTL: 31536000
+        /* 30 days. Browsers keep images this long too, so a replaced image needs a new file name to show at once. */
+        minimumCacheTTL: 2592000
     },
     experimental: {
         optimizePackageImports: ['lucide-react', 'motion/react']
