@@ -171,35 +171,46 @@ const CHAT: { from: 'user' | 'ai', text: string }[] = [
     { from: 'ai', text: "Done. I have updated it and told the courier." }
 ]
 
-const FLOW: string[] = ["Message", "Assistant", "Your systems"]
+const FLOW: string[] = ["Message", "Assistant", "Systems"]
 
+/* Sized from the container's smaller side, so the conversation fits both the wide service frame and the home card. */
 const AiWork: FC = (): ReactNode => (
-    <div className='relative flex h-full w-full flex-col justify-between gap-4 p-4 md:p-6'>
-        <div className='flex flex-col gap-2.5'>
-            {CHAT.map((line, index) => (
-                <motion.p
-                    key={line.text}
-                    className={cn(
-                        'max-w-[78%] px-3.5 py-2 text-[12px] leading-snug md:text-sm',
-                        line.from === 'user' ? 'self-start bg-bone/10 text-bone' : 'self-end bg-ignition text-void'
-                    )}
-                    initial={{ opacity: 0, y: 14 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.6, delay: index * 0.35, ease: [0.16, 1, 0.3, 1] }}
-                >
-                    {line.text}
-                </motion.p>
-            ))}
-        </div>
-
-        <div className='flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.16em] text-bone/70 md:text-[10px]'>
-            {FLOW.map((step, index) => (
-                <span key={step} className='flex items-center gap-2'>
-                    <span className='border border-bone/25 px-2.5 py-1.5'>{step}</span>
-                    {index < FLOW.length - 1 && <span aria-hidden className='h-px w-4 bg-ignition md:w-8' />}
+    <div className='flex h-full w-full items-center justify-center [container-type:size]'>
+        <div className='flex w-[min(86cqw,150cqmin)] flex-col gap-[3cqmin] border border-bone/15 bg-void/60 p-[3.6cqmin]'>
+            <div className='flex items-center justify-between border-b border-bone/10 pb-[2.4cqmin] font-mono text-[max(9px,1.9cqmin)] uppercase tracking-[0.16em] text-bone/60'>
+                <span className='flex items-center gap-[1.2cqmin]'>
+                    <span aria-hidden className='size-[1.4cqmin] rounded-full bg-ignition' />
+                    Support assistant
                 </span>
-            ))}
+                <span>Online</span>
+            </div>
+
+            <div className='flex flex-col gap-[2cqmin]'>
+                {CHAT.map((line, index) => (
+                    <motion.p
+                        key={line.text}
+                        className={cn(
+                            'max-w-[74%] px-[2.4cqmin] py-[1.6cqmin] text-[max(11px,2.6cqmin)] leading-snug',
+                            line.from === 'user' ? 'self-start bg-bone/10 text-bone' : 'self-end bg-ignition text-void'
+                        )}
+                        initial={{ opacity: 0, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, amount: 0.3 }}
+                        transition={{ duration: 0.6, delay: index * 0.35, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                        {line.text}
+                    </motion.p>
+                ))}
+            </div>
+
+            <div className='flex items-center gap-[1.4cqmin] border-t border-bone/10 pt-[2.4cqmin] font-mono text-[max(9px,1.8cqmin)] uppercase tracking-[0.1em] text-bone/70'>
+                {FLOW.map((step, index) => (
+                    <span key={step} className='flex items-center gap-[1.4cqmin]'>
+                        <span className='whitespace-nowrap border border-bone/25 px-[1.8cqmin] py-[1cqmin]'>{step}</span>
+                        {index < FLOW.length - 1 && <span aria-hidden className='h-px w-[3cqmin] bg-ignition' />}
+                    </span>
+                ))}
+            </div>
         </div>
     </div>
 )

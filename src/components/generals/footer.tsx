@@ -131,7 +131,7 @@ export const Footer: FC = (): ReactNode => {
                         <LogoLockup className='h-auto w-32 text-bone md:w-36' />
 
                         <p className='mt-8 max-w-sm text-lg leading-relaxed text-bone/70'>
-                            Brand, product and growth for companies in the UK, the Gulf, the US and Pakistan.
+                            Web, apps, ecommerce, AI and brand solutions for companies in the UK, the Gulf, the US and Pakistan.
                         </p>
 
                         <p className='mt-4 font-mono text-[11px] uppercase tracking-[0.2em] text-ash'>
