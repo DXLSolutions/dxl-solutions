@@ -861,7 +861,7 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({ study, variant = 0 }): Rea
                         <SplitReveal
                             as='h2'
                             text={study.name}
-                            className='mt-7 text-[clamp(3.2rem,9vw,9rem)] font-semibold leading-[0.88] tracking-[-0.055em]'
+                            className='mt-7 text-[clamp(3.2rem,9vw,9rem)] max-[399px]:text-[12.8vw] font-semibold leading-[0.88] tracking-[-0.055em]'
                         />
 
                         <Reveal delay={0.1}>
