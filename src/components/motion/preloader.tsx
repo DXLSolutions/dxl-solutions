@@ -18,6 +18,16 @@ type Phase = 'loading' | 'ignite' | 'exit' | 'done'
 
 const SESSION_KEY = 'dxl-launch-seen'
 
+/* First visit of a session: about 2.1s from the first count to the page being revealed. It was about 3.5s. */
+const COUNT_SECONDS = 0.9
+const IGNITE_MS = 400
+const EXIT_SECONDS = 0.8
+
+/* The ignition panel and everything in it settle within IGNITE_MS, so the full state is seen before the exit. */
+const PANEL_SECONDS = 0.35
+const LOGO = { duration: 0.35, delay: 0.05 }
+const WORDMARK = { duration: 0.3, delay: 0.1 }
+
 const readSeen = (): boolean => {
     try {
         return window.sessionStorage.getItem(SESSION_KEY) === '1'
@@ -53,7 +63,7 @@ export const Preloader: FC = (): ReactNode => {
             return
         }
  const controls = animate(0, 100, {
-            duration: 1.7,
+            duration: COUNT_SECONDS,
             ease: EASE_SOFT,
             onUpdate: value => setCount(Math.round(value)),
             onComplete: () => setPhase('ignite')
@@ -65,7 +75,7 @@ export const Preloader: FC = (): ReactNode => {
     useEffect(() => {
         if (phase !== 'ignite') return
 
-        const id = window.setTimeout(() => setPhase('exit'), 700)
+        const id = window.setTimeout(() => setPhase('exit'), IGNITE_MS)
 
         return () => window.clearTimeout(id)
     }, [phase])
@@ -95,7 +105,7 @@ export const Preloader: FC = (): ReactNode => {
             className='preloader-failsafe fixed inset-0 z-[100] touch-none overflow-hidden bg-void text-bone'
             initial={{ y: '0%' }}
             animate={phase === 'exit' ? { y: '-100%' } : { y: '0%' }}
-            transition={{ duration: fast ? 0.7 : 1.05, ease: EASE_IN_OUT, delay: fast ? 0.05 : 0 }}
+            transition={{ duration: fast ? 0.7 : EXIT_SECONDS, ease: EASE_IN_OUT, delay: fast ? 0.05 : 0 }}
             onAnimationComplete={() => {
                 if (phase === 'exit') setPhase('done')
             }}
@@ -155,17 +165,17 @@ export const Preloader: FC = (): ReactNode => {
                 className='absolute inset-0 flex items-center justify-center bg-ignition'
                 initial={{ clipPath: 'inset(100% 0% 0% 0%)' }}
                 animate={{ clipPath: ignited ? 'inset(0% 0% 0% 0%)' : 'inset(100% 0% 0% 0%)' }}
-                transition={{ duration: 0.65, ease: EASE_IN_OUT }}
+                transition={{ duration: PANEL_SECONDS, ease: EASE_IN_OUT }}
             >
                 <div className='flex flex-col items-center gap-[clamp(1.25rem,3vw,2.5rem)]'>
                     <motion.div
                         initial={{ opacity: 0, scale: 0.7, rotate: -8 }}
                         animate={ignited ? { opacity: 1, scale: 1, rotate: 0 } : { opacity: 0, scale: 0.7, rotate: -8 }}
-                        transition={{ duration: 0.8, delay: 0.1, ease: EASE_OUT }}
+                        transition={{ ...LOGO, ease: EASE_OUT }}
                     ><SLTag
                             letters='fill-ignition'
                             asteriskClassName={cn(
-                                'transition-transform duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
+                                'transition-transform duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]',
                                 ignited ? 'rotate-0' : '-rotate-[120deg]'
                             )}
                             className='h-auto w-[clamp(6.5rem,20vw,13rem)] text-ink'
@@ -175,7 +185,7 @@ export const Preloader: FC = (): ReactNode => {
                     <motion.div
                         initial={{ opacity: 0, y: 40 }}
                         animate={ignited ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-                        transition={{ duration: 0.7, delay: 0.22, ease: EASE_OUT }}
+                        transition={{ ...WORDMARK, ease: EASE_OUT }}
                     >
                         <SolutionsWordmark className='text-[clamp(2.2rem,9vw,8rem)] tracking-[-0.04em] text-bone' />
                     </motion.div>
