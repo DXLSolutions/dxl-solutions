@@ -285,7 +285,7 @@ export const WorkGallery: FC = (): ReactNode => {
                             />
                         ))}
 
-                        <div className='flex shrink-0 flex-col items-start justify-center gap-8 border-l border-border pl-6 max-lg:w-[84vw] max-lg:max-w-[520px] max-lg:snap-start lg:w-[min(34vw,460px)] lg:pl-12'>
+                        <div data-pausable className='flex shrink-0 flex-col items-start justify-center gap-8 border-l border-border pl-6 max-lg:w-[84vw] max-lg:max-w-[520px] max-lg:snap-start lg:w-[min(34vw,460px)] lg:pl-12'>
                             <Asterisk className='size-12 animate-spin-slow text-ignition' />
                             <SplitReveal
                                 as='h3'

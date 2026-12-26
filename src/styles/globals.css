@@ -749,6 +749,44 @@
     }
 }
 
+/* The social feed columns in the services stack, drifting past each other. */
+@theme {
+    --animate-feed-up: feed-up 16s ease-in-out infinite both;
+    --animate-feed-down: feed-down 16s ease-in-out infinite both;
+
+    @keyframes feed-up {
+        0%,
+        100% {
+            transform: translateY(0%);
+        }
+        50% {
+            transform: translateY(-18%);
+        }
+    }
+
+    @keyframes feed-down {
+        0%,
+        100% {
+            transform: translateY(-18%);
+        }
+        50% {
+            transform: translateY(0%);
+        }
+    }
+}
+
+/*
+ * Looping animations stop while their section is off screen and carry on from the same point when it
+ * returns. Without this every ember, ping and spinner on the page restyles on every frame of a scroll.
+ * `data-offscreen` is set by useOffscreen (src/hooks/use-offscreen.ts).
+ */
+[data-offscreen],
+[data-offscreen] *,
+[data-offscreen] *::before,
+[data-offscreen] *::after {
+    animation-play-state: paused !important;
+}
+
 /* Touch screens (below lg): a tap fills a button the way a hover does on desktop, so the label flips colour with it. */
 @media (max-width: 1023.98px) {
     .group:active > [data-btn-label='outline'],

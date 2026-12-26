@@ -105,11 +105,10 @@ const POSTS: Tile[][] = [
 const SocialWork: FC = (): ReactNode => (
     <div className='relative grid h-full w-full grid-cols-3 gap-2 overflow-hidden md:gap-3'>
         {POSTS.map((column, index) => (
-            <motion.div
+            <div
                 key={index}
-                className='flex flex-col gap-2 md:gap-3'
-                animate={{ y: index % 2 ? ['-18%', '0%', '-18%'] : ['0%', '-18%', '0%'] }}
-                transition={{ duration: 16 + index * 3, repeat: Infinity, ease: 'easeInOut' }}
+                className={cn('flex flex-col gap-2 md:gap-3', index % 2 ? 'animate-feed-down' : 'animate-feed-up')}
+                style={{ animationDuration: `${16 + index * 3}s` }}
             >
                 {column.map(post => (
                     <div key={post.src} className='relative aspect-[4/5] shrink-0 overflow-hidden bg-void'>
@@ -117,7 +116,7 @@ const SocialWork: FC = (): ReactNode => (
                         <Label name={post.name} />
                     </div>
                 ))}
-            </motion.div>
+            </div>
         ))}
     </div>
 )

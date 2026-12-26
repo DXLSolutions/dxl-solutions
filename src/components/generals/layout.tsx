@@ -4,8 +4,11 @@ import type { LayoutProps } from '@/types'
 
 import { Header } from '@/components/generals/header'
 import { Footer } from '@/components/generals/footer'
+import { useOffscreen } from '@/hooks/use-offscreen'
 
 export const Layout: FC<LayoutProps> = ({ children }): ReactNode => {
+    useOffscreen('#main > *, footer, [data-pausable]')
+
     return (
         <div className='relative flex min-h-screen flex-col overflow-x-clip'>
             <a

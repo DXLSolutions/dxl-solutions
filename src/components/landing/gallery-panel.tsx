@@ -123,6 +123,7 @@ export const GalleryPanel: FC<GalleryPanelProps> = ({ study, progress, focus, ra
             ref={ref}
             data-gallery-card={desktop ? '' : undefined}
             data-swipe-card={desktop ? undefined : ''}
+            data-pausable
             data-view={inView ? 'on' : 'off'}
             className={cn(
                 'group/view relative shrink-0',
