@@ -5,14 +5,14 @@ const nextConfig: NextConfig = {
     poweredByHeader: false,
     agentRules: false,
     devIndicators: false,
-    typescript: {
-        ignoreBuildErrors: true
-    },
     productionBrowserSourceMaps: false,
+    images: {
+        formats: ['image/avif', 'image/webp'],
+        /* 30 days. Browsers keep images this long too, so a replaced image needs a new file name to show at once. */
+        minimumCacheTTL: 2592000
+    },
     experimental: {
-        optimizePackageImports: ['lucide-react'],
-        cpus: 1,
-        workerThreads: false
+        optimizePackageImports: ['lucide-react', 'motion/react']
     }
 }
 
