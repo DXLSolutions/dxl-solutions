@@ -14,6 +14,7 @@ import { HomeWhy } from '@/components/landing/home-why'
 import { HomeKarachi } from '@/components/landing/home-karachi'
 import { processSteps } from '@/constants/company'
 import { siteConfig } from '@/constants/site'
+import { useSkipSections } from '@/hooks/use-skip-sections'
 
 const organizationSchema = {
     '@context': 'https://schema.org',
@@ -35,6 +36,9 @@ const organizationSchema = {
 }
 
 const Home: FC = (): ReactNode => {
+    /* Selected work is left out: it pins and measures its own track while scrolling. */
+    useSkipSections('#main > :not(#work), footer')
+
     return (
         <Layout>
             <Seo />

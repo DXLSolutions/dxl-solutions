@@ -787,6 +787,12 @@
     animation-play-state: paused !important;
 }
 
+/* Sections far off screen are not rendered. Their measured height holds their place (useSkipSections). */
+[data-skip][data-offscreen] {
+    content-visibility: auto;
+    contain-intrinsic-height: var(--skip-height);
+}
+
 /* Touch screens (below lg): a tap fills a button the way a hover does on desktop, so the label flips colour with it. */
 @media (max-width: 1023.98px) {
     .group:active > [data-btn-label='outline'],
