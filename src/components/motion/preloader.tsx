@@ -100,7 +100,7 @@ export const Preloader: FC = (): ReactNode => {
             className='preloader-failsafe fixed inset-0 z-[100] touch-none overflow-hidden bg-void text-bone'
             initial={{ y: '0%' }}
             animate={phase === 'exit' ? { y: '-100%' } : { y: '0%' }}
-            transition={{ duration: fast ? 0.6 : EXIT_SECONDS, ease: EASE_IN_OUT, delay: fast ? 0.05 : 0 }}
+            transition={{ duration: fast ? 0.7 : EXIT_SECONDS, ease: EASE_IN_OUT, delay: fast ? 0.05 : 0 }}
             onAnimationComplete={() => {
                 if (phase === 'exit') setPhase('done')
             }}
