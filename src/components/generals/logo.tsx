@@ -169,6 +169,8 @@ style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
 const SL_TAG = 'M282 0H2264V981.8L1982 1264H0V282.2Z'
 const SL_S = 'M383.1 1121.7L380.6 1122.8L338.3 1122.8L294.8 1117.2C214.5 1101.9 149.8 1053.2 134.7 969.8C133 960.2 133 950.2 130.2 941L130.2 930.4L247.4 930.4C247.7 971.5 270.7 1000.7 309.2 1012.9C378.2 1034.8 474.7 1012.4 468.2 923.6C461.7 835.1 362.7 832 297.3 811.3C214.8 785.3 155.8 728.3 146.1 639.2C133.9 526.7 197.6 443.6 308.5 425.7C433.8 405.4 569.2 458.7 574.9 601.3C574.9 603 575.4 610.3 573.3 610.3L459.2 610.3C458.5 610.3 457.8 608.6 457.6 607.7C456.7 602.4 457.2 595.2 456.1 589.1C439.3 500.1 270.8 500.4 262.3 593C252.3 702.1 353.2 703.4 430.1 727.1C504.1 749.9 562.5 797 579.6 875.6C609.6 1013.1 519.3 1116.2 383 1121.7Z'
 const SL_ASTERISK = 'M953.2 431.8H1074.7V675.9L1287.1 546.3L1347.9 652.6L1138.1 777.8L1348.4 907.9L1285.6 1015L1074.6 877.7V1122H953.2V878.8L742.4 1015L680.7 909L888.7 777.8L681.1 653.7L742 546L953.2 674.8Z'
+/* Bounding box of SL_ASTERISK on the tag's grid, so the spinning asterisk can be its own element. */
+const SL_ASTERISK_BOX = { x: 680.7, y: 431.8, width: 667.7, height: 690.2 }
 const SL_L = 'M1473.9 431.8H1590.2V1005.5H1879.6V1113.3H1473.9Z'
 
 export type SLTagTone = 'ignition' | 'bone' | 'graphite'
@@ -193,6 +195,41 @@ title?: string
 * the letters instead, which also lets `asteriskClassName` turn the asterisk (60 degrees is a full step).
 */
 export const SLTag: FC<SLTagProps> = ({ className, tone, letters, asteriskClassName, title = 'DXL Solutions' }): ReactNode => {
+/*
+* A moving asterisk is drawn as a separate svg over the tag. The browser can turn a whole svg on the
+* GPU, while turning a path inside one makes it lay the logo out again on every frame.
+*/
+if (letters && asteriskClassName) {
+return (
+<span
+role='img'
+aria-label={title}
+className={cn('relative block aspect-[2264/1264]', tone && SL_TONES[tone], className)}
+>
+<svg aria-hidden viewBox='0 0 2264 1264' className='absolute inset-0 size-full'>
+<path d={SL_TAG} fill='currentColor' />
+<g className={letters}>
+<path d={SL_S} />
+<path d={SL_L} />
+</g>
+</svg>
+<svg
+aria-hidden
+viewBox={`${SL_ASTERISK_BOX.x} ${SL_ASTERISK_BOX.y} ${SL_ASTERISK_BOX.width} ${SL_ASTERISK_BOX.height}`}
+className={cn('absolute overflow-visible', letters, asteriskClassName)}
+style={{
+left: `${SL_ASTERISK_BOX.x / 22.64}%`,
+top: `${SL_ASTERISK_BOX.y / 12.64}%`,
+width: `${SL_ASTERISK_BOX.width / 22.64}%`,
+height: `${SL_ASTERISK_BOX.height / 12.64}%`
+}}
+>
+<path d={SL_ASTERISK} />
+</svg>
+</span>
+)
+}
+
 return (
 <svg
 viewBox='0 0 2264 1264'
@@ -206,11 +243,7 @@ className={cn('aspect-[2264/1264]', tone && SL_TONES[tone], className)}
 <path d={SL_TAG} fill='currentColor' />
 <g className={letters}>
 <path d={SL_S} />
-<path
-d={SL_ASTERISK}
-className={asteriskClassName}
-style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-/>
+<path d={SL_ASTERISK} />
 <path d={SL_L} />
 </g>
 </>
