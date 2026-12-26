@@ -1,25 +1,18 @@
 import type { PageSeo } from '@/types'
 
-import { getService } from '@/constants/services'
-
-/* True once the Ecommerce and AI services are on the site (PR #12), so the copy is right whichever PR merges first. */
-export const hasEcommerceAndAi = Boolean(getService('ecommerce') && getService('ai'))
-
 /*
  * Search title and keywords for each page. Every keyword has to be backed by words that are really on
  * the page; `npm run check:seo` fails when one is not. A page without an entry uses its own title.
  */
 export const pageSeo: Record<string, PageSeo> = {
     '/': {
-        title: hasEcommerceAndAi ? "DXL Solutions: IT solutions agency in Karachi" : "DXL Solutions: websites, apps and branding in Karachi",
-        description: hasEcommerceAndAi
-            ? "An IT solutions agency in Karachi building websites, mobile apps, online stores, AI and brands for companies in the UK, the Gulf, the US and Pakistan."
-            : "A senior team in Karachi building websites, mobile apps and brands, with marketing to grow them, for companies in the UK, the Gulf, the US and Pakistan.",
-        keywords: ["DXL Solutions", ...(hasEcommerceAndAi ? ["IT solutions", "ecommerce", "AI and automation"] : []), "websites and web apps", "mobile apps", "iOS and Android apps", "branding and design", "marketing and social", "Karachi", "Pakistan", "UK", "Gulf"]
+        title: "DXL Solutions: IT solutions agency in Karachi",
+        description: "An IT solutions agency in Karachi building websites, mobile apps, online stores, AI and brands for companies in the UK, the Gulf, the US and Pakistan.",
+        keywords: ["DXL Solutions", "IT solutions", "ecommerce", "AI and automation", "websites and web apps", "mobile apps", "iOS and Android apps", "branding and design", "marketing and social", "Karachi", "Pakistan", "UK", "Gulf"]
     },
     '/services': {
-        title: hasEcommerceAndAi ? "Web, app, ecommerce, AI and brand services - DXL Solutions" : "Web, app, branding and marketing services - DXL Solutions",
-        keywords: [...(hasEcommerceAndAi ? ["IT solutions", "ecommerce", "AI and automation"] : ["web services"]), "websites and web apps", "mobile apps", "branding and design", "marketing and social", "paid media", "monthly retainers", "fixed scope projects", "Karachi"]
+        title: "Web, app, ecommerce, AI and brand services - DXL Solutions",
+        keywords: ["IT solutions", "ecommerce", "AI and automation", "websites and web apps", "mobile apps", "branding and design", "marketing and social", "paid media", "monthly retainers", "fixed scope projects", "Karachi"]
     },
     '/services/web': {
         title: "Website and web app development - DXL Solutions",
