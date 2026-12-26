@@ -10,8 +10,9 @@ export const organizationId = `${siteConfig.url}/#organization`
 
 const websiteId = `${siteConfig.url}/#website`
 
+/* A plain Organization: a ProfessionalService needs its address, which only the home page schema carries. */
 export const organizationRef: SchemaNode = {
-    '@type': 'ProfessionalService',
+    '@type': 'Organization',
     '@id': organizationId,
     'name': siteConfig.name,
     'url': absoluteUrl('/')

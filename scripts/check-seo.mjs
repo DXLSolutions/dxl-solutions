@@ -90,6 +90,7 @@ const checkPage = async (url, origin) => {
             for (const key of ['@id', 'url', 'item', 'image', 'logo']) {
                 if (typeof node[key] === 'string' && !node[key].startsWith('https://')) fail(`schema ${key} is not a full address: ${node[key]}`)
             }
+            if (node['@type'] === 'ProfessionalService' && !node.address) fail('schema has a ProfessionalService without an address')
             /* An answer in the schema has to be readable on the page. */
             if (node['@type'] === 'Question' && !(text.includes(normalise(node.name)) && text.includes(normalise(node.acceptedAnswer.text)))) fail(`FAQ is not on the page: ${node.name}`)
         })
