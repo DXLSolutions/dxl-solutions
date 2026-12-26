@@ -10,13 +10,16 @@ import { WorkCases } from '@/components/landing/work-cases'
 import { LiveShowcase } from '@/components/landing/work-live'
 import { ProjectInterlude } from '@/components/landing/work-interlude'
 import { liveProjects } from '@/constants/work'
+import { workSchema } from '@/lib/schema'
+
+const WORK_SCHEMA = [workSchema(liveProjects)]
 
 const Work: FC = (): ReactNode => {
     return (
         <Layout>
             <Seo
                 title="Work"
-                description="Client work from DXL Solutions: websites for DXL Academy, Kartz.pk (a Shopify store with its own instalment app, Kartz Installment), Lanka Coffee and Axelerate Engineering, the PGBX gold and silver app, brand identities for Mandarin Kitchen, Breakout Pakistan, Burger Cult and Concrete Chilli, and event campaigns such as Archives."
+                schema={WORK_SCHEMA}
             />
 
             <PageHero

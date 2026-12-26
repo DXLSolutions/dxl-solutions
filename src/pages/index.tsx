@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from 'react'
 
 import Head from 'next/head'
+import { absoluteUrl, organizationId } from '@/lib/schema'
 import { Seo } from '@/components/generals/seo'
 import { Layout } from '@/components/generals/layout'
 import { CtaSection } from '@/components/generals/cta-section'
@@ -18,6 +19,10 @@ import { siteConfig } from '@/constants/site'
 const organizationSchema = {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': organizationId,
+    'url': absoluteUrl('/'),
+    'logo': absoluteUrl('/favicon-180.png'),
+    'image': absoluteUrl('/images/og-image.png'),
     'name': siteConfig.name,
     'description': siteConfig.description,
     'email': siteConfig.email,
@@ -26,7 +31,18 @@ const organizationSchema = {
     'address': {
         '@type': 'PostalAddress',
         'addressLocality': "Karachi",
+        'addressRegion': 'Sindh',
         'addressCountry': 'PK'
+    },
+    'geo': { '@type': 'GeoCoordinates', ...siteConfig.geo },
+    'knowsLanguage': ['en', 'ur'],
+    'contactPoint': {
+        '@type': 'ContactPoint',
+        'contactType': 'sales',
+        'email': siteConfig.email,
+        'telephone': siteConfig.whatsappDisplay,
+        'availableLanguage': ['en', 'ur'],
+        'url': absoluteUrl('/contact')
     },
     'parentOrganization': {
         '@type': 'Organization',

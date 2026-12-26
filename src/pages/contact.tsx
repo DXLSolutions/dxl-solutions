@@ -123,7 +123,6 @@ const Contact: FC = (): ReactNode => {
         <Layout>
             <Seo
                 title="Start a project"
-                description="Tell DXL Solutions what you are building. Send a project brief, email info@dxl.global or message us on WhatsApp. Every project is scoped and quoted after a short call."
             />
 
             <PageHero

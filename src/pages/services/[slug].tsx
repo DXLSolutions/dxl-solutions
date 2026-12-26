@@ -1,8 +1,7 @@
 import type { FC, ReactNode } from 'react'
 import type { GetStaticPaths, GetStaticProps } from 'next'
-import type { Service, ServiceSlug } from '@/types'
+import type { SchemaNode, Service, ServiceSlug } from '@/types'
 
-import Head from 'next/head'
 import { Fragment } from 'react'
 import { Seo } from '@/components/generals/seo'
 import { Layout } from '@/components/generals/layout'
@@ -15,6 +14,7 @@ import { Reveal } from '@/components/motion/reveal'
 import { SplitReveal } from '@/components/motion/split-reveal'
 import { getService, serviceSlugs } from '@/constants/services'
 import { siteConfig } from '@/constants/site'
+import { absoluteUrl, faqSchema, organizationRef } from '@/lib/schema'
 
 import {
     OtherServices,
@@ -48,25 +48,30 @@ export const getStaticProps: GetStaticProps<ServicePageProps> = async ({ params 
 
     return { props: { slug: service.slug } }
 }
-const buildSchema = (service: Service) => {
+
+const buildSchema = (service: Service): SchemaNode[] => {
+    const path = `/services/${service.slug}`
+
     return [
         {
-            '@context': 'https://schema.org',
             '@type': 'Service',
+            '@id': `${absoluteUrl(path)}#service`,
+            'url': absoluteUrl(path),
             'name': service.title,
+            'serviceType': service.title,
             'description': service.metaDescription,
-            'provider': { '@type': 'ProfessionalService', 'name': siteConfig.name, 'email': siteConfig.email },
-            'areaServed': ["United Kingdom", "The Gulf", "United States", "Pakistan"]
+            'provider': { ...organizationRef, 'email': siteConfig.email },
+            'areaServed': ["United Kingdom", "The Gulf", "United States", "Pakistan"],
+            'hasOfferCatalog': {
+                '@type': 'OfferCatalog',
+                'name': service.title,
+                'itemListElement': service.capabilities.map(capability => ({
+                    '@type': 'Offer',
+                    'itemOffered': { '@type': 'Service', 'name': capability.title, 'description': capability.text }
+                }))
+            }
         },
-        {
-            '@context': 'https://schema.org',
-            '@type': 'FAQPage',
-            'mainEntity': service.faqs.map(faq => ({
-                '@type': 'Question',
-                'name': faq.question,
-                'acceptedAnswer': { '@type': 'Answer', 'text': faq.answer }
-            }))
-        }
+        faqSchema(path, service.faqs)
     ]
 }
 
@@ -75,14 +80,7 @@ const ServicePage: FC<ServicePageProps> = ({ slug }): ReactNode => {
 
     return (
         <Layout>
-            <Seo title={service.title} description={service.metaDescription} />
-
-            <Head>
-                <script
-                    type='application/ld+json'
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSchema(service)) }}
-                />
-            </Head>
+            <Seo title={service.title} description={service.metaDescription} schema={buildSchema(service)} />
 
             <Fragment key={service.slug}>
                 <PageHero

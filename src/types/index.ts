@@ -14,6 +14,7 @@ export type SiteConfig = {
     whatsappMessage: string
     location: string
     coordinates: string
+    geo: { latitude: number, longitude: number }
     links?: {
         twitter?: string
         github?: string
@@ -28,6 +29,16 @@ export type SeoProps = {
     title?: string
     description?: string
     ogImage?: string
+    /* Extra schema.org nodes for this page, added to the ones every page gets. */
+    schema?: SchemaNode[]
+}
+
+export type SchemaNode = Record<string, unknown>
+
+export type PageSeo = {
+    title: string
+    description?: string
+    keywords: string[]
 }
 
 export type NavItem = {

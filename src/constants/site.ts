@@ -13,7 +13,8 @@ export const siteConfig: SiteConfig = {
     whatsappDisplay: '+92 333 997 0011',
     whatsappMessage: "Hello DXL Solutions, I would like to discuss a project.",
     location: "Karachi, Pakistan",
-    coordinates: "24.86° N, 67.01° E"
+    coordinates: "24.86° N, 67.01° E",
+    geo: { latitude: 24.86, longitude: 67.01 }
 }
 
 export const whatsappLink = `https://wa.me/${siteConfig.whatsappNumber}?text=${encodeURIComponent(siteConfig.whatsappMessage)}`
