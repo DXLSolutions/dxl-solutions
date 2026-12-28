@@ -72,7 +72,7 @@ export const PageHero: FC<PageHeroProps> = ({
                     as='h1'
                     text={title}
                     play={ready}
-                    delay={0.1}
+                    delay={0}
                     accents={accents}
                     className={cn('mt-8 max-w-[17ch] text-[clamp(2.7rem,7vw,7.2rem)] font-semibold leading-[0.93] tracking-[-0.05em]', titleClassName)}
                 />
@@ -84,7 +84,7 @@ export const PageHero: FC<PageHeroProps> = ({
                                 className='text-lg leading-relaxed text-bone/70 md:text-xl lg:col-span-6'
                                 initial={{ opacity: 0, y: 24 }}
                                 animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                                transition={{ duration: 1, delay: 0.55, ease: EASE_OUT }}
+                                transition={{ duration: 0.7, delay: 0.2, ease: EASE_OUT }}
                             >
                                 {intro}
                             </motion.p>
@@ -95,7 +95,7 @@ export const PageHero: FC<PageHeroProps> = ({
                                 className='flex flex-wrap gap-3 lg:col-span-6 lg:justify-end'
                                 initial={{ opacity: 0, y: 24 }}
                                 animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                                transition={{ duration: 1, delay: 0.7, ease: EASE_OUT }}
+                                transition={{ duration: 0.7, delay: 0.25, ease: EASE_OUT }}
                             >
                                 {children}
                             </motion.div>
@@ -107,7 +107,7 @@ export const PageHero: FC<PageHeroProps> = ({
                         className='mt-14'
                         initial={{ opacity: 0, y: 24 }}
                         animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-                        transition={{ duration: 1, delay: 0.85, ease: EASE_OUT }}
+                        transition={{ duration: 0.7, delay: 0.3, ease: EASE_OUT }}
                     >
                         {footer}
                     </motion.div>
@@ -123,4 +123,4 @@ export const PageHero: FC<PageHeroProps> = ({
             />
         </section>
     )
-}
+}

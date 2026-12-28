@@ -10,6 +10,9 @@ import {
 /* Runs before first paint so a saved day or night choice never flashes the other theme. Without a saved choice the system setting decides. */
 const THEME_SCRIPT = "try{var t=localStorage.getItem('dxl-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}"
 
+/* Also before first paint: a visitor who has seen the intro this session goes straight to the page. */
+const INTRO_SCRIPT = "try{if(sessionStorage.getItem('dxl-launch-seen')==='1')document.documentElement.setAttribute('data-intro-seen','')}catch(e){}"
+
 const Document: FC = (): ReactNode => {
     return (
         <Html lang='en' suppressHydrationWarning>
@@ -28,6 +31,7 @@ const Document: FC = (): ReactNode => {
                 <meta name='color-scheme' content='dark light' />
                 <meta name='google-site-verification' content='SH1Mq5DHYEV4TJ7dEeyqxWOZpff-U4zrvnR1ouPIH3Q' />
                 <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+                <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
             </Head>
 
             <body className='min-h-full flex flex-col'>
