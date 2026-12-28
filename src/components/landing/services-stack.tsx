@@ -3,8 +3,9 @@ import type { MotionValue } from "motion/react";
 import type { Service } from "@/types";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { ArrowLink } from "@/components/generals/button-link";
 import { SectionHeading } from "@/components/generals/section-heading";
 import { ServiceWork } from "@/components/landing/service-work";
@@ -169,7 +170,7 @@ const StackCard: FC<StackCardProps> = ({
 
 export const ServicesStack: FC = (): ReactNode => {
   const container = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: container,
     offset: ["start start", "end end"],
   });

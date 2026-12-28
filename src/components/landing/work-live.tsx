@@ -23,7 +23,7 @@ import { XMarkOutline } from "@/components/generals/logo";
 import { BrowserFrame, PhoneFrame } from "@/components/landing/device-frames";
 import { PaletteStrip } from "@/components/landing/work-study";
 import { getService } from "@/constants/services";
-import { projectLabel } from "@/constants/work";
+import { projectLabel, workGlow } from "@/constants/work";
 
 interface LiveShowcaseProps {
   study: WorkStudy;
@@ -97,7 +97,7 @@ const PGBX = "/images/work/pgbx";
 const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   "dxl-academy": {
     theme: {
-      glow: "39 86 200",
+      glow: workGlow["dxl-academy"],
       ice: "#a9beeb",
       deep: "#05060b",
       tile: "#070910",
@@ -193,7 +193,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   },
   kartz: {
     theme: {
-      glow: "255 192 0",
+      glow: workGlow.kartz,
       ice: "#ffe08a",
       deep: "#0e0f14",
       tile: "#14151b",
@@ -302,7 +302,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   },
   "lanka-coffee": {
     theme: {
-      glow: "196 122 76",
+      glow: workGlow["lanka-coffee"],
       ice: "#e9cfb3",
       deep: "#0e0907",
       tile: "#130d0a",
@@ -412,7 +412,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
     stageLabel: "Brand identity / Karachi",
     stageNote: "Glass, print and outdoor",
     theme: {
-      glow: "224 30 34",
+      glow: workGlow["mandarin-kitchen"],
       ice: "#f3c9c4",
       deep: "#0d0505",
       tile: "#140707",
@@ -522,7 +522,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   },
   axelerate: {
     theme: {
-      glow: "201 162 72",
+      glow: workGlow.axelerate,
       ice: "#ecd492",
       deep: "#070604",
       tile: "#0d0b07",
@@ -618,7 +618,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
     stageLabel: "Brand identity / Two drops",
     stageNote: "Flight 24 and Café Sol",
     theme: {
-      glow: "226 208 64",
+      glow: workGlow.breakout,
       ice: "#f3e98a",
       deep: "#0b0a05",
       tile: "#12110a",
@@ -733,7 +733,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
     stageLabel: "Customer app / Pakistan",
     stageNote: "Browsing as a guest",
     theme: {
-      glow: "28 140 84",
+      glow: workGlow.pgbx,
       ice: "#f4d58a",
       deep: "#03120a",
       tile: "#061a10",
@@ -1881,11 +1881,6 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({
       />
     </section>
   );
-};
-
-/* The client colour a live project's showcase glows with, as an "r g b" triple, for other sections to reuse. */
-export const getShowcaseGlow = (slug: WorkStudySlug): string | null => {
-  return SHOWCASES[slug]?.theme.glow ?? null;
 };
 
 /* What the scroll interlude before a live project shows: its colours, whether it is a site, brand or app, and the stage's main screen as the cover. */

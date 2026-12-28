@@ -94,7 +94,7 @@ export const PhoneFrame: FC<PhoneFrameProps> = ({
 
         <div className="relative flex size-full flex-col overflow-hidden rounded-[11.6cqw] bg-[#070910]">
           <div className="relative flex h-[12cqw] shrink-0 items-center justify-between px-[8cqw] text-[3.6cqw] font-semibold text-white">
-            <span>9:41</span>
+            <span aria-hidden>9:41</span>
             <span
               aria-hidden
               className="absolute left-1/2 top-[2.6cqw] h-[8cqw] w-[28cqw] -translate-x-1/2 rounded-full bg-black"

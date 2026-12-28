@@ -8,7 +8,11 @@ import { PhoneFrame } from "@/components/landing/device-frames";
 
 interface MockupProps {
   className?: string;
+  /* How wide the picture inside is shown. */
+  sizes?: string;
 }
+
+const MOCKUP_SIZES = "(min-width: 768px) 34vw, 72vw";
 
 const delay = (seconds: number): CSSProperties => ({
   animationDelay: `${seconds}s`,
@@ -431,7 +435,10 @@ const liveMockup = (
   background: string,
   chrome: string,
 ): FC<MockupProps> => {
-  const LiveMockup: FC<MockupProps> = ({ className }): ReactNode => {
+  const LiveMockup: FC<MockupProps> = ({
+    className,
+    sizes = MOCKUP_SIZES,
+  }): ReactNode => {
     return (
       <div
         className={cn(
@@ -460,7 +467,7 @@ const liveMockup = (
             src={src}
             alt=""
             fill
-            sizes="(min-width: 768px) 34vw, 72vw"
+            sizes={sizes}
             className="object-cover object-top"
           />
         </div>
@@ -492,7 +499,10 @@ const LankaCoffeeMockup = liveMockup(
 
 /* A brand project shows one of its own pieces instead of a website. */
 const brandMockup = (src: string, position: string): FC<MockupProps> => {
-  const BrandMockup: FC<MockupProps> = ({ className }): ReactNode => {
+  const BrandMockup: FC<MockupProps> = ({
+    className,
+    sizes = MOCKUP_SIZES,
+  }): ReactNode => {
     return (
       <div
         className={cn(
@@ -504,7 +514,7 @@ const brandMockup = (src: string, position: string): FC<MockupProps> => {
           src={src}
           alt=""
           fill
-          sizes="(min-width: 768px) 34vw, 72vw"
+          sizes={sizes}
           className="object-cover"
           style={{ objectPosition: position }}
         />
@@ -561,16 +571,15 @@ const MOCKUPS: Record<WorkStudySlug, FC<MockupProps>> = {
   pgbx: PgbxMockup,
 };
 
-interface StudyMockupProps {
+interface StudyMockupProps extends MockupProps {
   slug: WorkStudySlug;
-  className?: string;
 }
 
 export const StudyMockup: FC<StudyMockupProps> = ({
   slug,
-  className,
+  ...props
 }): ReactNode => {
   const Mockup = MOCKUPS[slug];
 
-  return <Mockup className={className} />;
+  return <Mockup {...props} />;
 };

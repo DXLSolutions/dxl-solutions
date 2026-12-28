@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from "react";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useTransform } from "motion/react";
 import { Tilt } from "@/components/motion/tilt";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { PointerGlow } from "@/components/motion/pointer-glow";
@@ -12,6 +12,7 @@ import { SectionLabel } from "@/components/generals/section-heading";
 import { Asterisk } from "@/components/generals/logo";
 import { Orbit } from "@/components/landing/orbit";
 import { formatTime, useNow } from "@/hooks/use-now";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { karachiPoints } from "@/constants/company";
 import { siteConfig } from "@/constants/site";
 
@@ -49,7 +50,7 @@ const LocalTime: FC = (): ReactNode => {
 
 export const HomeKarachi: FC = (): ReactNode => {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: ref,
     offset: ["start end", "end start"],
   });

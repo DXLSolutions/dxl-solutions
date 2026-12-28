@@ -1,6 +1,7 @@
 import type { FC, ReactNode } from "react";
 
 import { useRef } from "react";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { Stagger, StaggerItem } from "@/components/motion/reveal";
 import { PointerGlow } from "@/components/motion/pointer-glow";
 import { FocusProbe } from "@/components/motion/focus-probe";
@@ -8,22 +9,17 @@ import { SectionHeading } from "@/components/generals/section-heading";
 import { Asterisk } from "@/components/generals/logo";
 import { reasons } from "@/constants/company";
 
-import {
-  motion,
-  useMotionTemplate,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionTemplate, useTransform } from "motion/react";
 
 export const HomeWhy: FC = (): ReactNode => {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: ref,
     offset: ["start end", "end start"],
   });
   const rotate = useTransform(scrollYProgress, [0, 1], [-60, 200]);
   const y = useTransform(scrollYProgress, [0, 1], [120, -120]);
-  const { scrollYProgress: unfold } = useScroll({
+  const { scrollYProgress: unfold } = useSectionScroll({
     target: ref,
     offset: ["start end", "start 0.25"],
   });

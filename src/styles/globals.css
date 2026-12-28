@@ -829,6 +829,183 @@
   contain-intrinsic-height: var(--skip-height);
 }
 
+/*
+ * The home gallery (work-gallery.tsx). The browser ties these layers to the scroll by itself, on the
+ * thread that draws the screen, so the cards keep gliding even while scripts are busy.
+ *
+ * `--gallery` is the scroll they follow: the pinned section from lg up, the swiped track below it. `--at`
+ * is the point where a card is in the middle and `--step` the distance to the next card. A layer plays
+ * from `--reach` cards before the middle (0%) to as many after it (100%), so 50% is always the card in
+ * focus. Without --at and --step a layer runs along the whole section.
+ *
+ * Browsers without scroll timelines keep the keyframes paused and useGalleryScroll moves them.
+ */
+@property --reach {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 2;
+}
+
+@utility gallery-layer {
+  animation: var(--layer) 1s linear both paused;
+
+  @supports (animation-timeline: view()) {
+    --from: calc(var(--at, 50%) - var(--reach) * var(--step, 25%));
+    --to: calc(var(--at, 50%) + var(--reach) * var(--step, 25%));
+    animation-timeline: --gallery;
+    animation-range: var(--from) var(--to);
+    /* Also off screen, where other animations pause: a card that woke up late would jump. */
+    animation-play-state: running !important;
+
+    @media (width >= 64rem) {
+      animation-range: contain var(--from) contain var(--to);
+    }
+  }
+}
+
+@keyframes gallery-track {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+@keyframes gallery-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gallery-word {
+  from {
+    transform: translateX(4%);
+  }
+  to {
+    transform: translateX(-22%);
+  }
+}
+
+/* One card either side (--reach: 1). The card in focus opens to full size, the ones beside it shrink and turn toward the middle. */
+@keyframes gallery-card {
+  from {
+    transform: perspective(1800px) translateY(70px) scale(0.86) rotateY(16deg);
+  }
+  50% {
+    transform: perspective(1800px) translateY(0) scale(1) rotateY(0deg);
+  }
+  to {
+    transform: perspective(1800px) translateY(70px) scale(0.86) rotateY(-16deg);
+  }
+}
+
+@keyframes gallery-card-swipe {
+  from,
+  to {
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* The name and text hold still around the focus, so they can be read wherever the scroll comes to rest near it. */
+@keyframes gallery-name {
+  from,
+  20% {
+    transform: translateY(110%);
+  }
+  32%,
+  68% {
+    transform: translateY(0%);
+  }
+  80%,
+  to {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes gallery-text {
+  from,
+  to {
+    opacity: 0.35;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* Two cards either side: every layer inside a card has its own speed. The photo lags behind the frame, the screens run ahead. */
+@keyframes gallery-photo {
+  from {
+    transform: translateX(-12%) scale(1.16);
+  }
+  25% {
+    transform: translateX(-6%) scale(1.16);
+  }
+  50% {
+    transform: translateX(0%) scale(1.04);
+  }
+  75% {
+    transform: translateX(6%) scale(1.16);
+  }
+  to {
+    transform: translateX(12%) scale(1.16);
+  }
+}
+
+@keyframes gallery-side-phone {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(12%);
+  }
+}
+
+@keyframes gallery-browser {
+  from {
+    transform: translateX(18%);
+  }
+  to {
+    transform: translateX(-18%);
+  }
+}
+
+@keyframes gallery-phone {
+  from {
+    transform: translateX(110%);
+  }
+  to {
+    transform: translateX(-110%);
+  }
+}
+
+@keyframes gallery-shot {
+  from {
+    transform: translate3d(70%, 18%, 60px) rotate(10deg);
+  }
+  25% {
+    transform: translate3d(35%, 18%, 60px) rotate(10deg);
+  }
+  50% {
+    transform: translate3d(0%, 0%, 60px) rotate(-3deg);
+  }
+  75% {
+    transform: translate3d(-35%, 18%, 60px) rotate(-14deg);
+  }
+  to {
+    transform: translate3d(-70%, 18%, 60px) rotate(-14deg);
+  }
+}
+
 /* Touch screens (below lg): a tap fills a button the way a hover does on desktop, so the label flips colour with it. */
 @media (max-width: 1023.98px) {
   .group:active > [data-btn-label="outline"],

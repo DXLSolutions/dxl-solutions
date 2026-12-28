@@ -1,7 +1,8 @@
 import type { FC, ReactNode } from "react";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useTransform } from "motion/react";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { Asterisk } from "@/components/generals/logo";
 import { VelocityMarquee } from "@/components/motion/marquee";
 import { capabilities } from "@/constants/company";
@@ -20,7 +21,7 @@ const MISSION_WORDS = [
 /* Two crossed tapes: capabilities on ignition, the mission sequence on bone. Both react to scroll speed. */
 export const HomeTicker: FC = (): ReactNode => {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: ref,
     offset: ["start end", "end start"],
   });

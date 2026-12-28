@@ -1,18 +1,14 @@
 import type { FC, ReactNode } from "react";
 
 import { useRef } from "react";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { ButtonLink } from "@/components/generals/button-link";
 import { Asterisk, SLTag, SolutionsWordmark } from "@/components/generals/logo";
 import { whatsappLink } from "@/constants/site";
 
-import {
-  motion,
-  useMotionTemplate,
-  useScroll,
-  useTransform,
-} from "motion/react";
+import { motion, useMotionTemplate, useTransform } from "motion/react";
 
 interface CtaSectionProps {
   title?: string;
@@ -27,11 +23,11 @@ export const CtaSection: FC<CtaSectionProps> = ({
   label = "Ready for launch",
 }): ReactNode => {
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress: enter } = useScroll({
+  const { scrollYProgress: enter } = useSectionScroll({
     target: ref,
     offset: ["start end", "start 0.2"],
   });
-  const { scrollYProgress: pass } = useScroll({
+  const { scrollYProgress: pass } = useSectionScroll({
     target: ref,
     offset: ["start end", "end start"],
   });

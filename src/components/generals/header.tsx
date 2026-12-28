@@ -9,13 +9,9 @@ import { ButtonLink } from "@/components/generals/button-link";
 import { ThemeToggle } from "@/components/generals/theme-toggle";
 import { Asterisk, SLTag } from "@/components/generals/logo";
 import { formatTime, useNow } from "@/hooks/use-now";
+import { usePageScroll } from "@/hooks/use-section-scroll";
 
-import {
-  AnimatePresence,
-  motion,
-  useMotionValueEvent,
-  useScroll,
-} from "motion/react";
+import { AnimatePresence, motion, useMotionValueEvent } from "motion/react";
 
 import {
   TransitionLink,
@@ -33,7 +29,7 @@ const isActive = (pathname: string, href: string): boolean => {
 export const Header: FC = (): ReactNode => {
   const router = useRouter();
   const ready = usePageReady();
-  const { scrollY } = useScroll();
+  const { scrollY } = usePageScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);

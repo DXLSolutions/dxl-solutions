@@ -1,4 +1,4 @@
-import type { WorkStudy } from "@/types";
+import type { WorkStudy, WorkStudySlug } from "@/types";
 
 /*
  * Real, shipped client work. Screens in public/images/work/<slug>/ are captures of the live site and
@@ -314,6 +314,17 @@ export const liveProjects: WorkStudy[] = [
     },
   },
 ];
+
+/* The client colour each project glows with, as an "r g b" triple: on the home gallery and in its showcase on /work. */
+export const workGlow: Record<WorkStudySlug, string> = {
+  "dxl-academy": "39 86 200",
+  pgbx: "28 140 84",
+  kartz: "255 192 0",
+  "lanka-coffee": "196 122 76",
+  "mandarin-kitchen": "224 30 34",
+  axelerate: "201 162 72",
+  breakout: "226 208 64",
+};
 
 /* Everything the site lists. */
 export const allWork: WorkStudy[] = [...liveProjects];

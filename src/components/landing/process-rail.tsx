@@ -2,6 +2,7 @@ import type { FC, ReactNode } from "react";
 import type { ProcessStep } from "@/types";
 
 import { cn } from "@/lib/utils";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { Reveal } from "@/components/motion/reveal";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { ButtonLink } from "@/components/generals/button-link";
@@ -13,7 +14,6 @@ import {
   motion,
   useMotionValue,
   useMotionValueEvent,
-  useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
@@ -45,7 +45,7 @@ const HorizontalProcess: FC<
   const distance = useMotionValue(0);
   const [height, setHeight] = useState<number | null>(null);
   const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: sectionRef,
     offset: ["start start", "end end"],
   });
@@ -256,7 +256,7 @@ const VerticalProcess: FC<
   Required<Omit<ProcessRailProps, "intro">> & { intro?: string }
 > = ({ steps, index, label, title, intro }): ReactNode => {
   const listRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: listRef,
     offset: ["start 0.75", "end 0.55"],
   });

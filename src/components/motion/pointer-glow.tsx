@@ -3,7 +3,7 @@ import type { FC, ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
-import { motion, useMotionTemplate, useMotionValue } from "motion/react";
+import { motion, useMotionValue } from "motion/react";
 
 interface PointerGlowProps {
   className?: string;
@@ -14,6 +14,8 @@ interface PointerGlowProps {
 /*
  * A soft ignition light that follows the mouse across its parent. Drop it inside any
  * positioned element that carries the "group" class; it fades in on hover. Mouse only.
+ *
+ * The light is painted once and then only moved, so following the mouse repaints nothing.
  */
 export const PointerGlow: FC<PointerGlowProps> = ({
   className,
@@ -23,7 +25,8 @@ export const PointerGlow: FC<PointerGlowProps> = ({
   const ref = useRef<HTMLDivElement>(null);
   const x = useMotionValue(-600);
   const y = useMotionValue(-600);
-  const background = useMotionTemplate`radial-gradient(${size}px circle at ${x}px ${y}px, ${color}, transparent 70%)`;
+  /* The light fades out at 70% of `size`. */
+  const radius = size * 0.7;
 
   useEffect(() => {
     const parent = ref.current?.parentElement;
@@ -45,14 +48,26 @@ export const PointerGlow: FC<PointerGlowProps> = ({
   }, [x, y]);
 
   return (
-    <motion.div
+    <div
       ref={ref}
       aria-hidden
       className={cn(
-        "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100",
+        "pointer-events-none absolute inset-0 overflow-hidden opacity-0 transition-opacity duration-500 group-hover:opacity-100",
         className,
       )}
-      style={{ background }}
-    />
+    >
+      <motion.div
+        className="absolute rounded-full group-hover:will-change-transform"
+        style={{
+          x,
+          y,
+          left: -radius,
+          top: -radius,
+          width: radius * 2,
+          height: radius * 2,
+          background: `radial-gradient(closest-side, ${color}, transparent)`,
+        }}
+      />
+    </div>
   );
 };

@@ -1,224 +1,71 @@
 // DXL CHANGE: ArrowUpRight aur projectLabel ki 2 import lines yahan se hatayi (kuch add nahi hua)
 import type { CSSProperties, FC, ReactNode } from "react";
-import type { MotionValue } from "motion/react";
 import type { WorkStudy } from "@/types";
 
 import Image from "next/image";
-import { memo, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
-import { EASE_IN_OUT } from "@/lib/motion";
 import { Tilt } from "@/components/motion/tilt";
 import { RollText } from "@/components/motion/roll-text";
 import { PointerGlow } from "@/components/motion/pointer-glow";
 import { TransitionLink } from "@/components/motion/page-transition";
 import { StudyMockup } from "@/components/landing/work-mockups";
 import { BrowserFrame, PhoneFrame } from "@/components/landing/device-frames";
-import { getShowcaseGlow } from "@/components/landing/work-live";
+import { workGlow } from "@/constants/work";
 
-import {
-  motion,
-  useInView,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useTransform,
-} from "motion/react";
+/*
+ * How wide the pictures are shown: their share of the card, whose own width is the smallest of three
+ * limits (see the article's classes). `vw` alone would load far too big a file on a large monitor.
+ */
+const PHOTO_SIZES =
+  "(min-width: 1024px) min(67vw, 1020px, calc((100vh - 400px) * 2.18)), min(122vw, 757px)";
+const BROWSER_SIZES =
+  "(min-width: 1024px) min(33.2vw, 504px, calc((100vh - 400px) * 1.08)), min(60.5vw, 375px)";
+const SHOT_SIZES = "(min-width: 1024px) min(21vw, 314px), min(45vw, 235px)";
 
 interface GalleryPanelProps {
   study: WorkStudy;
-  progress: MotionValue<number>;
-  focus: number;
-  range: number;
-  /* How far from focus, in track progress, a panel is certain to be off screen. */
-  reach: number;
-  desktop: boolean;
+  /* The card's place on the track. */
+  index: number;
 }
-
-const toRgb = (hex: string): [number, number, number] => {
-  const value = hex.replace("#", "");
-  const full =
-    value.length === 3
-      ? value
-          .split("")
-          .map((char) => char + char)
-          .join("")
-      : value;
-  const number = Number.parseInt(full, 16);
-
-  return [(number >> 16) & 255, (number >> 8) & 255, number & 255];
-};
-
-/* The colour a project glows with: its showcase colour, else the most vivid swatch in its palette. */
-export const accentOf = (study: WorkStudy): string => {
-  const glow = getShowcaseGlow(study.slug);
-
-  if (glow) return glow;
-
-  const score = ([r, g, b]: [number, number, number]) =>
-    Math.max(r, g, b) - Math.min(r, g, b) + Math.max(r, g, b) * 0.4;
-  const best = study.palette
-    .map((swatch) => toRgb(swatch.hex))
-    .reduce((top, rgb) => (score(rgb) > score(top) ? rgb : top), [255, 56, 0]);
-
-  return best.join(" ");
-};
 
 /*
  * One project on the home gallery, built in layers that each travel at their own speed as the
  * track moves: the photo drifting inside its frame, and a floating
  * screen in front. The project in focus opens to full size and its name rises out of a mask; the
- * ones beside it shrink and turn toward the middle. Nothing here animates a filter or a clip path,
- * and the floating screen uses a box shadow: those repaint on every frame of the scroll.
+ * ones beside it shrink and turn toward the middle.
  *
- * Panels off screen cost nothing: their distance stops at `reach`, so no style is written until they
- * come back, their artwork is not painted, and memo keeps a project change from rendering them again.
+ * None of that is done here: each `gallery-layer` names its keyframes in globals.css and the browser
+ * plays them with the scroll. The card renders once and no script runs for it while the gallery moves.
  */
-const Panel: FC<GalleryPanelProps> = ({
+export const GalleryPanel: FC<GalleryPanelProps> = ({
   study,
-  progress,
-  focus,
-  range,
-  reach,
-  desktop,
+  index,
 }): ReactNode => {
-  const ref = useRef<HTMLElement>(null);
-  const reduce = useReducedMotion();
-  const inView = useInView(ref, { margin: "0px -15% 0px -15%", amount: 0.6 });
-  const focusValue = useMotionValue(focus);
-  const r = Math.max(range, 0.0001);
-  /* Never shorter than the distance at which the curtain opens (1.35 ranges, below). */
-  const limit = Math.max(reach, r * 1.4);
-  const delta = useTransform([progress, focusValue], ([value, target]) => {
-    return Math.min(
-      limit,
-      Math.max(-limit, (value as number) - (target as number)),
-    );
-  });
-  const k = reduce ? 0 : 1;
-  const accent = accentOf(study);
-
-  useEffect(() => {
-    focusValue.set(focus);
-  }, [focus, focusValue]);
-
-  /*
-   * The curtain opens once the panel nears focus, read from the track position itself. An in-view
-   * observer missed panels that were turning, scaling and sliding at the same time, leaving them blank.
-   */
-  const [revealed, setRevealed] = useState(false);
-  const revealIfNear = (value: number) => {
-    if (Math.abs(value) < r * 1.35) setRevealed(true);
-  };
-
-  useMotionValueEvent(delta, "change", revealIfNear);
-
-  useEffect(() => {
-    if (Math.abs(delta.get()) < r * 1.35) setRevealed(true);
-  }, [delta, focus, r]);
-
-  /* Layer speeds: the photo lags behind the frame, the floating screen runs ahead, the index drifts slowest. */
-  const imageX = useTransform(
-    delta,
-    [-2 * r, 2 * r],
-    [`${-12 * k}%`, `${12 * k}%`],
-  );
-  const imageScale = useTransform(
-    delta,
-    [-r, 0, r],
-    [1 + 0.16 * k, 1.04, 1 + 0.16 * k],
-  );
-  const shotX = useTransform(
-    delta,
-    [-2 * r, 2 * r],
-    [`${70 * k}%`, `${-70 * k}%`],
-  );
-  const shotY = useTransform(
-    delta,
-    [-r, 0, r],
-    [`${18 * k}%`, "0%", `${18 * k}%`],
-  );
-  const shotRotate = useTransform(delta, [-r, 0, r], [10 * k, -3 * k, -14 * k]);
-  const phoneX = useTransform(
-    delta,
-    [-2 * r, 2 * r],
-    [`${110 * k}%`, `${-110 * k}%`],
-  );
-  const browserX = useTransform(
-    delta,
-    [-2 * r, 2 * r],
-    [`${18 * k}%`, `${-18 * k}%`],
-  );
-
-  /* Focus: size, depth and turn away from the middle. */
-  const scale = useTransform(
-    delta,
-    [-r, 0, r],
-    desktop ? [0.86, 1, 0.86] : [0.92, 1, 0.92],
-  );
-  const lift = useTransform(
-    delta,
-    [-r, 0, r],
-    desktop ? [70 * k, 0, 70 * k] : [0, 0, 0],
-  );
-  const rotateY = useTransform(
-    delta,
-    [-r, 0, r],
-    desktop ? [16 * k, 0, -16 * k] : [0, 0, 0],
-  );
-  const fade = useTransform(
-    delta,
-    [-r, 0, r],
-    desktop ? [1, 1, 1] : [0.5, 1, 0.5],
-  );
-  const nameY = useTransform(
-    delta,
-    [-r * 0.55, 0, r * 0.55],
-    desktop && !reduce ? ["110%", "0%", "110%"] : ["0%", "0%", "0%"],
-  );
-  const textFade = useTransform(delta, [-r, 0, r], [0.35, 1, 0.35]);
-
-  const style = { "--accent": accent } as CSSProperties;
+  const nameId = `gallery-${study.slug}`;
+  /* useGalleryScroll measures the real positions. Until then the cards are taken to be evenly spread. */
+  const style = {
+    "--accent": workGlow[study.slug],
+    "--at": `var(--at-${index}, ${index * 15.5}%)`,
+    "--step": "var(--gallery-step, 15.5%)",
+  } as CSSProperties;
 
   return (
-    <motion.article
-      ref={ref}
-      data-gallery-card={desktop ? "" : undefined}
-      data-swipe-card={desktop ? undefined : ""}
-      data-pausable
-      data-view={inView ? "on" : "off"}
-      className={cn(
-        "group/view relative shrink-0",
-        desktop
-          ? "w-[min(46vw,700px,calc((100svh-400px)*1.5))]"
-          : "w-[84vw] max-w-130 snap-start",
-      )}
-      style={{
-        ...style,
-        scale,
-        y: lift,
-        rotateY,
-        opacity: fade,
-        transformPerspective: 1800,
-      }}
+    <article
+      data-gallery-card
+      className="group/view relative w-[84vw] max-w-130 shrink-0 snap-start motion-safe:gallery-layer [--layer:gallery-card-swipe] [--reach:1] lg:w-[min(46vw,700px,calc((100svh-400px)*1.5))] lg:max-w-none lg:[--layer:gallery-card]"
+      style={style}
     >
       <TransitionLink
         href={`/work#${study.slug}`}
+        aria-labelledby={nameId}
+        aria-describedby={`${nameId}-brief`}
         data-cursor="View project"
         className="group relative block"
       >
-        <Tilt
-          className="relative z-10 group-data-offscreen/view:invisible"
-          max={desktop ? 4 : 0}
-          glare={desktop}
-        >
+        <Tilt className="relative z-10" max={4}>
           <div className="chamfer relative aspect-3/2 [--chamfer:22px]">
-            <div className="absolute inset-0 overflow-hidden bg-graphite">
-              <motion.div
-                className="absolute inset-0 overflow-hidden"
-                initial={{ opacity: 0, x: -24 }}
-                animate={{ opacity: revealed ? 1 : 0, x: revealed ? 0 : -24 }}
-                transition={{ duration: reduce ? 0 : 0.55, ease: EASE_IN_OUT }}
-              >
+            {/* The artwork is lit for a dark stage, so it keeps its night colours in the light theme too. */}
+            <div className="theme-dark absolute inset-0 overflow-hidden bg-graphite">
+              <div aria-hidden className="absolute inset-0 overflow-hidden">
                 <div className="absolute inset-0">
                   {study.screens && (
                     <div className="absolute inset-0 bg-[radial-gradient(85%_75%_at_50%_0%,rgb(var(--accent)/0.6),#03120a_78%)]">
@@ -226,10 +73,7 @@ const Panel: FC<GalleryPanelProps> = ({
                         aria-hidden
                         className="blueprint-grid edge-fade-radial absolute inset-0 opacity-30"
                       />
-                      <motion.div
-                        className="absolute bottom-[-26%] left-[20%] w-[21%] will-change-transform"
-                        style={{ x: imageX }}
-                      >
+                      <div className="absolute bottom-[-26%] left-[20%] w-[21%] motion-safe:gallery-layer [--layer:gallery-side-phone]">
                         <div className="rotate-[-8deg] transition-[translate,rotate] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-x-3 group-hover:-rotate-12 max-lg:group-data-[view=on]/view:-translate-x-3">
                           <PhoneFrame
                             src={study.screens.left}
@@ -237,11 +81,8 @@ const Panel: FC<GalleryPanelProps> = ({
                             sizes="(min-width: 1024px) 10vw, 18vw"
                           />
                         </div>
-                      </motion.div>
-                      <motion.div
-                        className="absolute bottom-[-26%] right-[20%] w-[21%] will-change-transform"
-                        style={{ x: imageX }}
-                      >
+                      </div>
+                      <div className="absolute bottom-[-26%] right-[20%] w-[21%] motion-safe:gallery-layer [--layer:gallery-side-phone]">
                         <div className="rotate-[8deg] transition-[translate,rotate] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-3 group-hover:rotate-12 max-lg:group-data-[view=on]/view:translate-x-3">
                           <PhoneFrame
                             src={study.screens.right}
@@ -249,11 +90,8 @@ const Panel: FC<GalleryPanelProps> = ({
                             sizes="(min-width: 1024px) 10vw, 18vw"
                           />
                         </div>
-                      </motion.div>
-                      <motion.div
-                        className="absolute bottom-[-18%] left-1/2 w-[25%] -translate-x-1/2 will-change-transform"
-                        style={{ x: browserX }}
-                      >
+                      </div>
+                      <div className="absolute bottom-[-18%] left-1/2 w-[25%] -translate-x-1/2 motion-safe:gallery-layer [--layer:gallery-browser]">
                         <div className="transition-[translate] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-4 max-lg:group-data-[view=on]/view:-translate-y-4">
                           <PhoneFrame
                             src={study.screens.front}
@@ -261,7 +99,7 @@ const Panel: FC<GalleryPanelProps> = ({
                             sizes="(min-width: 1024px) 12vw, 22vw"
                           />
                         </div>
-                      </motion.div>
+                      </div>
                     </div>
                   )}
                   {!study.screens &&
@@ -271,24 +109,18 @@ const Panel: FC<GalleryPanelProps> = ({
                           aria-hidden
                           className="blueprint-grid edge-fade-radial absolute inset-0 opacity-30"
                         />
-                        <motion.div
-                          className="absolute left-[7%] top-[11%] w-[72%] will-change-transform"
-                          style={{ x: browserX }}
-                        >
+                        <div className="absolute left-[7%] top-[11%] w-[72%] motion-safe:gallery-layer [--layer:gallery-browser]">
                           <div className="transition-[translate,scale] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.03] max-lg:group-data-[view=on]/view:-translate-y-2">
                             <BrowserFrame
                               src={study.cover.desktop}
                               alt=""
                               domain={study.cover.domain}
                               aspect={study.cover.aspect}
-                              sizes="(min-width: 1024px) 34vw, 74vw"
+                              sizes={BROWSER_SIZES}
                             />
                           </div>
-                        </motion.div>
-                        <motion.div
-                          className="absolute bottom-[-20%] right-[8%] w-[21%] will-change-transform"
-                          style={{ x: phoneX }}
-                        >
+                        </div>
+                        <div className="absolute bottom-[-20%] right-[8%] w-[21%] motion-safe:gallery-layer [--layer:gallery-phone]">
                           <div className="rotate-[4deg] transition-[translate,rotate] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-5 group-hover:rotate-0 max-lg:group-data-[view=on]/view:-translate-y-5">
                             <PhoneFrame
                               src={study.cover.mobile}
@@ -296,24 +128,21 @@ const Panel: FC<GalleryPanelProps> = ({
                               sizes="(min-width: 1024px) 10vw, 22vw"
                             />
                           </div>
-                        </motion.div>
+                        </div>
                       </div>
                     ) : (
-                      <motion.div
-                        className="absolute inset-y-[-6%] inset-x-[-20%] will-change-transform"
-                        style={{ x: imageX, scale: imageScale }}
-                      >
+                      <div className="absolute inset-y-[-6%] inset-x-[-20%] motion-safe:gallery-layer [--layer:gallery-photo]">
                         <Image
                           src={study.photo.src}
                           alt={study.photo.alt}
                           fill
-                          sizes="(min-width: 1024px) 60vw, 100vw"
+                          sizes={PHOTO_SIZES}
                           className="object-cover transition-[scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                           style={{
                             objectPosition: study.photo.position ?? "50% 50%",
                           }}
                         />
-                      </motion.div>
+                      </div>
                     ))}
                 </div>
 
@@ -330,7 +159,7 @@ const Panel: FC<GalleryPanelProps> = ({
                   className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-linear-to-r from-transparent via-bone/15 to-transparent opacity-0 transition-[translate,opacity] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-[420%] group-hover:opacity-100"
                 />
                 <PointerGlow size={420} color="rgb(var(--accent) / 0.28)" />
-              </motion.div>
+              </div>
               {/* DXL CHANGE: yahan se "Live project" badge aur arrow button ke 2 blocks hataye (kuch add nahi hua) */}
               <span className="absolute bottom-4 left-4 z-20 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-bone/90">
                 <span
@@ -343,17 +172,12 @@ const Panel: FC<GalleryPanelProps> = ({
           </div>
 
           {study.screens?.mark && (
-            <motion.div
+            <div
               aria-hidden
-              className={cn(
-                "pointer-events-none absolute z-30 will-change-transform",
-                desktop
-                  ? "bottom-[-6%] right-[-3%] w-[17%]"
-                  : "bottom-[8%] right-[6%] w-[18%]",
-              )}
-              style={{ x: shotX, y: shotY, rotate: shotRotate, z: 60 }}
+              data-pausable
+              className="pointer-events-none absolute bottom-[8%] right-[6%] z-30 w-[18%] motion-safe:gallery-layer [--layer:gallery-shot] lg:bottom-[-6%] lg:right-[-3%] lg:w-[17%]"
             >
-              <div className="relative aspect-square rounded-full shadow-[0_30px_50px_-10px_rgb(0_0_0/0.7)] transition-[translate,rotate] duration-1100 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 group-hover:rotate-20 max-lg:group-data-[view=on]/view:-translate-y-3">
+              <div className="relative aspect-square rounded-full shadow-[0_30px_50px_-10px_rgb(0_0_0/0.7)] transition-[translate,rotate] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 group-hover:rotate-20 max-lg:group-data-[view=on]/view:-translate-y-3">
                 <span className="absolute inset-[-18%] animate-spin-slow rounded-full border border-dashed border-bone/25" />
                 <Image
                   src={study.screens.mark}
@@ -363,60 +187,54 @@ const Panel: FC<GalleryPanelProps> = ({
                   className="object-contain"
                 />
               </div>
-            </motion.div>
+            </div>
           )}
 
           {!study.cover && !study.screens && (
-            <motion.div
+            <div
               aria-hidden
-              className={cn(
-                "pointer-events-none absolute z-30 will-change-transform",
-                desktop
-                  ? "bottom-[-7%] right-[-5%] w-[40%]"
-                  : "bottom-[6%] right-[5%] w-[40%]",
-              )}
-              style={{ x: shotX, y: shotY, rotate: shotRotate, z: 60 }}
+              className="pointer-events-none absolute bottom-[6%] right-[5%] z-30 w-[40%] motion-safe:gallery-layer [--layer:gallery-shot] lg:bottom-[-7%] lg:right-[-5%]"
             >
-              <div className="shadow-[0_30px_50px_-10px_rgb(0_0_0/0.7)] transition-[translate] duration-1100 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 max-lg:group-data-[view=on]/view:-translate-y-3">
-                <div className="chamfer aspect-4/3 overflow-hidden ring-1 ring-bone/10 [--chamfer:12px]">
-                  <StudyMockup slug={study.slug} />
+              <div className="relative transition-[translate] duration-600 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 max-lg:group-data-[view=on]/view:-translate-y-3">
+                {/* Drawn from a slightly smaller box, so the shadow also fills the two cut corners. */}
+                <span className="absolute inset-1.5 shadow-[0_30px_50px_-4px_rgb(0_0_0/0.7)]" />
+                <div className="chamfer relative aspect-4/3 overflow-hidden ring-1 ring-bone/10 [--chamfer:12px]">
+                  <StudyMockup slug={study.slug} sizes={SHOT_SIZES} />
                 </div>
               </div>
-            </motion.div>
+            </div>
           )}
         </Tilt>
 
-        <div className={cn("relative", desktop ? "mt-10" : "mt-6")}>
-          <motion.p
-            className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ash"
-            style={{ opacity: textFade }}
-          >
+        <div className="@container relative mt-6 lg:mt-10">
+          <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-ash gallery-layer [--layer:gallery-text] [--reach:1]">
             <span
               aria-hidden
-              className="h-px w-8 bg-bone/20 transition-[width,background-color] duration-700 group-hover:w-14 group-hover:bg-ignition"
+              className="-mr-6 h-px w-14 origin-left scale-x-[0.571] bg-bone/20 transition-[scale,background-color] duration-700 group-hover:scale-x-100 group-hover:bg-ignition"
             />
-            <span>{study.location}</span>
-          </motion.p>
+            <span className="transition-[translate] duration-700 group-hover:translate-x-6">
+              {study.location}
+            </span>
+          </p>
 
-          <h3 className="mt-3 overflow-hidden pb-1 text-[clamp(1.9rem,3vw,3.2rem)] font-semibold leading-[1.02] tracking-[-0.045em]">
-            <motion.span
-              className="block transition-colors duration-300 group-hover:text-ignition max-lg:duration-700 max-lg:group-data-[view=on]/view:text-ignition"
-              style={{ y: nameY }}
-            >
+          {/* The name cannot wrap, so 8.2cqw keeps the longest one inside a narrow card. */}
+          <h3
+            id={nameId}
+            className="mt-3 overflow-hidden pb-1 text-[min(clamp(1.9rem,3vw,3.2rem),8.2cqw)] font-semibold leading-[1.02] tracking-[-0.045em]"
+          >
+            <span className="block transition-colors duration-300 group-hover:text-ignition max-lg:duration-700 max-lg:group-data-[view=on]/view:text-ignition lg:motion-safe:gallery-layer [--layer:gallery-name] [--reach:1]">
               <RollText text={study.name} />
-            </motion.span>
+            </span>
           </h3>
 
-          <motion.p
-            className="mt-2 line-clamp-2 max-w-lg leading-relaxed text-bone/60"
-            style={{ opacity: textFade }}
+          <p
+            id={`${nameId}-brief`}
+            className="mt-2 line-clamp-2 max-w-lg leading-relaxed text-bone/60 gallery-layer [--layer:gallery-text] [--reach:1]"
           >
             {study.brief}
-          </motion.p>
+          </p>
         </div>
       </TransitionLink>
-    </motion.article>
+    </article>
   );
 };
-
-export const GalleryPanel = memo(Panel);

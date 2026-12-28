@@ -2,8 +2,9 @@ import type { FC, ReactNode } from "react";
 import type { MotionValue } from "motion/react";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useTransform } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 
 interface ScrollHighlightProps {
   text: string;
@@ -48,7 +49,7 @@ export const ScrollHighlight: FC<ScrollHighlightProps> = ({
   accents = [],
 }): ReactNode => {
   const ref = useRef<HTMLParagraphElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: ref,
     offset: ["start 0.85", "end 0.45"],
   });

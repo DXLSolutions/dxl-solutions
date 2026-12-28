@@ -8,9 +8,10 @@ import { TransitionLink } from "@/components/motion/page-transition";
 import { Asterisk, LogoLockup, SLTag } from "@/components/generals/logo";
 import { services } from "@/constants/services";
 
-import { motion, stagger, useScroll, useTransform } from "motion/react";
+import { motion, stagger, useTransform } from "motion/react";
 
 import { scrollToTop } from "@/lib/scroll";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 
 import { emailLink, siteConfig, whatsappLink } from "@/constants/site";
 
@@ -64,7 +65,7 @@ const FooterAnchor: FC<FooterLink> = ({ label, href }): ReactNode => {
 
 const FooterWordmark: FC = (): ReactNode => {
   const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: ref,
     offset: ["start end", "end end"],
   });

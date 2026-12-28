@@ -7,10 +7,8 @@ import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { XMarkOutline } from "@/components/generals/logo";
 import { PhoneFrame } from "@/components/landing/device-frames";
-import {
-  getShowcaseGlow,
-  getShowcaseInterlude,
-} from "@/components/landing/work-live";
+import { getShowcaseInterlude } from "@/components/landing/work-live";
+import { workGlow } from "@/constants/work";
 
 import {
   motion,
@@ -674,7 +672,7 @@ export const ProjectInterlude: FC<ProjectInterludeProps> = ({
           "--to-ice": theme.ice,
           "--to-deep": theme.deep,
           "--to-tile": theme.tile,
-          "--from-glow": getShowcaseGlow(from.slug) ?? "255 56 0",
+          "--from-glow": workGlow[from.slug],
         } as CSSProperties
       }
     >

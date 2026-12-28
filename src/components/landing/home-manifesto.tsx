@@ -1,7 +1,8 @@
 import type { FC, ReactNode } from "react";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useTransform } from "motion/react";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { Reveal } from "@/components/motion/reveal";
 import { PointerGlow } from "@/components/motion/pointer-glow";
 import { FocusProbe } from "@/components/motion/focus-probe";
@@ -15,7 +16,7 @@ const STATEMENT =
 
 export const HomeManifesto: FC = (): ReactNode => {
   const railRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: railRef,
     offset: ["start 0.9", "end 0.6"],
   });

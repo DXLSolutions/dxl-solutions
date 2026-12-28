@@ -2,6 +2,7 @@ import type { CSSProperties, FC, PointerEvent, ReactNode } from "react";
 
 import { useRef } from "react";
 import { EASE_OUT, SHEEN_TEXT } from "@/lib/motion";
+import { useSectionScroll } from "@/hooks/use-section-scroll";
 import { SplitReveal } from "@/components/motion/split-reveal";
 import { usePageReady } from "@/components/motion/page-transition";
 import { ButtonLink } from "@/components/generals/button-link";
@@ -13,7 +14,6 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
-  useScroll,
   useSpring,
   useTransform,
 } from "motion/react";
@@ -42,7 +42,7 @@ const EMBERS = [
 export const HomeHero: FC = (): ReactNode => {
   const ready = usePageReady();
   const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
+  const { scrollYProgress } = useSectionScroll({
     target: ref,
     offset: ["start start", "end start"],
   });

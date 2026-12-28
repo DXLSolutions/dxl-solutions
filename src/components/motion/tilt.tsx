@@ -7,6 +7,7 @@ import {
   motion,
   useMotionTemplate,
   useMotionValue,
+  useReducedMotion,
   useSpring,
 } from "motion/react";
 
@@ -17,7 +18,7 @@ interface TiltProps {
   glare?: boolean;
 }
 
-/* 3D tilt toward the pointer with a soft light that follows it. Mouse only. */
+/* 3D tilt toward the pointer with a soft light that follows it. Mouse only, and only the light for visitors who prefer less motion. */
 export const Tilt: FC<TiltProps> = ({
   children,
   className,
@@ -25,6 +26,7 @@ export const Tilt: FC<TiltProps> = ({
   glare = true,
 }): ReactNode => {
   const ref = useRef<HTMLDivElement>(null);
+  const turn = useReducedMotion() ? 0 : max;
   const rotateX = useSpring(0, { stiffness: 150, damping: 18 });
   const rotateY = useSpring(0, { stiffness: 150, damping: 18 });
   const glareX = useMotionValue(50);
@@ -39,8 +41,8 @@ export const Tilt: FC<TiltProps> = ({
     const px = (event.clientX - rect.left) / rect.width;
     const py = (event.clientY - rect.top) / rect.height;
 
-    rotateY.set((px - 0.5) * max * 2);
-    rotateX.set(-(py - 0.5) * max * 2);
+    rotateY.set((px - 0.5) * turn * 2);
+    rotateX.set(-(py - 0.5) * turn * 2);
     glareX.set(px * 100);
     glareY.set(py * 100);
     glareOpacity.set(1);
