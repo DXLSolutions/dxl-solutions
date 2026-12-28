@@ -129,7 +129,7 @@ const StudyVisual: FC<StudyVisualProps> = ({ study, reversed }): ReactNode => {
     )
 }
 
-export const StudySection: FC<StudySectionProps> = ({ study, reversed = false }): ReactNode => {
+const StudySection: FC<StudySectionProps> = ({ study, reversed = false }): ReactNode => {
     const ref = useRef<HTMLElement>(null)
     const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
     const indexX = useTransform(scrollYProgress, [0, 1], reversed ? ['14%', '-14%'] : ['-14%', '14%'])
