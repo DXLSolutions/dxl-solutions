@@ -156,11 +156,15 @@ export const ContactForm: FC = (): ReactNode => {
         setStatus('submitting')
 
         try {
+            const controller = new AbortController()
+            const timeout = window.setTimeout(() => controller.abort(), 15_000)
             const response = await fetch('/api/inquiry', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ ...values, source: router.asPath })
+                body: JSON.stringify({ ...values, source: router.asPath }),
+                signal: controller.signal
             })
+            window.clearTimeout(timeout)
 
             const data = await response.json().catch(() => null) as { ok?: boolean, message?: string, fields?: Partial<Record<FieldName, string>> } | null
 

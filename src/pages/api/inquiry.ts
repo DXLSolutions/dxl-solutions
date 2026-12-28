@@ -35,6 +35,25 @@ const RATE_WINDOW = 10 * 60 * 1000
 const RATE_LIMIT = 5
 const submissions = new Map<string, number[]>()
 
+const isAllowedOrigin = (req: NextApiRequest): boolean => {
+    const origin = req.headers.origin
+    if (!origin) return true
+
+    const allowed = new Set<string>()
+    const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '')
+    if (configured) allowed.add(configured)
+
+    const host = req.headers.host
+    if (host) {
+        allowed.add(`https://${host}`)
+        if (process.env.NODE_ENV !== 'production') {
+            allowed.add(`http://${host}`)
+        }
+    }
+
+    return allowed.has(origin)
+}
+
 const clean = (value: unknown, max: number): string => {
     if (typeof value !== 'string') return ''
 
@@ -51,10 +70,18 @@ const escapeHtml = (value: string): string => {
 }
 
 const clientKey = (req: NextApiRequest): string => {
+    const vercelForwarded = req.headers['x-vercel-forwarded-for']
+    const cloudflare = req.headers['cf-connecting-ip']
+    const realIp = req.headers['x-real-ip']
     const forwarded = req.headers['x-forwarded-for']
-    const first = Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(',')[0]
+    const candidate = Array.isArray(vercelForwarded)
+        ? vercelForwarded[0]
+        : vercelForwarded
+            || (Array.isArray(cloudflare) ? cloudflare[0] : cloudflare)
+            || (Array.isArray(realIp) ? realIp[0] : realIp)
+            || (Array.isArray(forwarded) ? forwarded[0] : forwarded?.split(',')[0])
 
-    return first?.trim() || req.socket.remoteAddress || 'unknown'
+    return candidate?.trim() || req.socket.remoteAddress || 'unknown'
 }
 
 const isRateLimited = (key: string): boolean => {
@@ -113,9 +140,17 @@ const buildText = (inquiry: Inquiry): string => {
     return `New project brief from ${inquiry.name}\n\n${rows}\n\nProject:\n${inquiry.message}\n\nReply to this email to answer ${inquiry.name} directly.`
 }
 const handler = async (req: NextApiRequest, res: NextApiResponse<ResponseData>) => {
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin')
+
     if (req.method !== 'POST') {
         res.setHeader('Allow', 'POST')
         return res.status(405).json({ ok: false, message: "Method not allowed." })
+    }
+
+    if (!isAllowedOrigin(req)) {
+        return res.status(403).json({ ok: false, message: "This request could not be verified." })
     }
 
     const body = typeof req.body === 'object' && req.body !== null ? req.body as Record<string, unknown> : {}
