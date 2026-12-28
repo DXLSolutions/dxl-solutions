@@ -1,7 +1,7 @@
 import type { FC, ReactNode } from 'react'
 
 import { useRouter } from 'next/router'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { EASE_IN_OUT, EASE_OUT } from '@/lib/motion'
 import { RollText } from '@/components/motion/roll-text'
@@ -42,6 +42,7 @@ export const Header: FC = (): ReactNode => {
     const [hidden, setHidden] = useState(false)
     const [scrolled, setScrolled] = useState(false)
     const [menuOpen, setMenuOpen] = useState(false)
+    const menuButtonRef = useRef<HTMLButtonElement>(null)
     const pathname = router.pathname === '/services/[slug]' ? router.asPath.split(/[?#]/)[0] : router.pathname
 
     useMotionValueEvent(scrollY, 'change', latest => {
@@ -68,10 +69,15 @@ export const Header: FC = (): ReactNode => {
 
         root.style.overflow = 'hidden'
         window.addEventListener('keydown', close)
+        const frame = window.requestAnimationFrame(() => {
+            document.querySelector<HTMLAnchorElement>('#mobile-menu a')?.focus()
+        })
 
         return () => {
+            window.cancelAnimationFrame(frame)
             root.style.overflow = ''
             window.removeEventListener('keydown', close)
+            menuButtonRef.current?.focus()
         }
     }, [menuOpen])
 
@@ -143,6 +149,7 @@ export const Header: FC = (): ReactNode => {
                         </div>
 
                         <button
+                            ref={menuButtonRef}
                             type='button'
                             aria-expanded={menuOpen}
                             aria-controls='mobile-menu'

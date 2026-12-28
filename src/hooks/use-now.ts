@@ -48,7 +48,7 @@ export const formatOffset = (date: Date, timeZone: string): string => {
     return part ? part.value.replace('GMT', 'UTC') : ''
 }
 
-export const getHourIn = (date: Date, timeZone: string): number => {
+const getHourIn = (date: Date, timeZone: string): number => {
     const value = formatTime(date, timeZone).split(':')[0]
 
     return Number.parseInt(value, 10)

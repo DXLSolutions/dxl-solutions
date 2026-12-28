@@ -9,7 +9,7 @@ title?: string
 const ARM_ANGLES = [0, 90, 180, 270]
 
 /* The DXL "X": four arms pointing to the corners around a centre diamond. */
-export const XMark: FC<MarkProps> = ({ title, className, ...props }): ReactNode => {
+const XMark: FC<MarkProps> = ({ title, className, ...props }): ReactNode => {
 return (
 <svg
 viewBox='0 0 100 100'
@@ -173,7 +173,7 @@ const SL_ASTERISK = 'M953.2 431.8H1074.7V675.9L1287.1 546.3L1347.9 652.6L1138.1 
 const SL_ASTERISK_BOX = { x: 680.7, y: 431.8, width: 667.7, height: 690.2 }
 const SL_L = 'M1473.9 431.8H1590.2V1005.5H1879.6V1113.3H1473.9Z'
 
-export type SLTagTone = 'ignition' | 'bone' | 'graphite'
+type SLTagTone = 'ignition' | 'bone' | 'graphite'
 
 const SL_TONES: Record<SLTagTone, string> = {
 ignition: 'text-ignition',
@@ -254,6 +254,6 @@ className={cn('aspect-[2264/1264]', tone && SL_TONES[tone], className)}
 }
 
 /* Compact S*L monogram, kept for older imports: the official tag at text size. */
-export const MonogramTag: FC<{ className?: string }> = ({ className }): ReactNode => {
+const MonogramTag: FC<{ className?: string }> = ({ className }): ReactNode => {
 return <SLTag tone='ignition' className={cn('h-[1.1em] w-auto', className)} />
 }

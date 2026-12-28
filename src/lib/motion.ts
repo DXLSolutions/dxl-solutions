@@ -10,7 +10,7 @@ export const wrap = (min: number, max: number, value: number): number => {
     return ((((value - min) % range) + range) % range) + min
 }
 
-export const clamp = (value: number, min: number, max: number): number => {
+const clamp = (value: number, min: number, max: number): number => {
     return Math.min(Math.max(value, min), max)
 }
 

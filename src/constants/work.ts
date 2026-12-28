@@ -45,12 +45,50 @@ export const liveProjects: WorkStudy[] = [
         }
     },
     {
-        slug: 'kartz',
+        slug: 'pgbx',
         index: '02',
+        name: "PGBX",
+        sector: "Fintech / Gold and silver app",
+        location: "Pakistan",
+        brief: "A customer app for Pakistan Gold Bullion Exchange: live gold and silver rates, whole 999.0 bars held in a wallet, and collection at PGBX dealers.",
+        challenge: "Buying gold in Pakistan usually means a trip to the sarafa market, a rate read off a board and a receipt in tola, masha and ratti. PGBX needed an app that shows the day's price openly, sells whole bars in a Shariah compliant way, keeps them safe for the customer and hands them over at any of 250 dealers.",
+        approach: [
+            "A deep green and gold look built around a coin mark with the crescent and star, Shariah compliant from the first screen",
+            "Live gold and silver rates per tola and per gram, refreshed every 10 seconds and free to browse without an account",
+            "Log in with a one-time code by SMS or WhatsApp, then buy whole 999.0 bars and hold them in a wallet",
+            "A free jewellery worth calculator in grams, tola, masha and ratti, plus doorstep appraisal, gifting and collection at dealers"
+        ],
+         scope: ["Product design", "Mobile app design and build", "Live rates", "Wallet and checkout", "Services and calculators"],
+        services: ['apps'],
+        photo: {
+            src: '/images/work/pgbx/mobile-splash.png',
+            alt: "The PGBX splash screen with the gold coin mark on deep green: Pakistan Gold Bullion Exchange",
+            position: '50% 45%'
+        },
+        screens: {
+            left: '/images/work/pgbx/mobile-splash.png',
+            front: '/images/work/pgbx/mobile-rates.png',
+            right: '/images/work/pgbx/mobile-services.png',
+            mark: '/images/work/pgbx/coin.svg'
+        },
+        palette: [
+            { name: "Vault", hex: '#06281A' },
+            { name: "Bullion green", hex: '#0B4A2C' },
+            { name: "Gold", hex: '#C8962B' },
+            { name: "Paper", hex: '#F4F2EC' }
+        ],
+        live: {
+            client: "Pakistan Gold Bullion Exchange",
+            status: "In testing"
+        }
+    },
+    {
+        slug: 'kartz',
+        index: '03',
         name: "Kartz.pk",
         sector: "Consumer electronics / Shopify store",
         location: "Karachi, Pakistan",
-        brief: "A custom Shopify theme and Kartz Installment, our own unlisted Shopify app, for a Karachi store selling phones, LED TVs and home appliances, with plan based EMI built in.",
+        brief: "We developed a custom Shopify theme and Kartz Installment, our own unlisted Shopify app, for a Karachi-based store selling mobile phones, LED TVs, and home appliances, featuring built-in, plan-based EMI functionality.",
         challenge: "Most Karachi shoppers buy phones, ACs and fridges in cash at a market, or on instalments arranged by hand over the phone. Kartz needed a store that felt as bold as a high street shop, sold almost 300 products from fifteen brands with Check & Pay at the door, and let customers apply for monthly instalments on any product without leaving the page.",
         approach: [
             "A custom Shopify theme in signal yellow, ink black and red, with a heavy italic display face and a hero that reads On the move",
@@ -85,7 +123,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'lanka-coffee',
-        index: '03',
+        index: '04',
         name: "Lanka Coffee",
         sector: "Specialty coffee / E-commerce",
         location: "Gouda, Netherlands",
@@ -119,7 +157,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'mandarin-kitchen',
-        index: '04',
+        index: '05',
         name: "Mandarin Kitchen",
         sector: "Brand identity / Chinese takeout",
         location: "Karachi, Pakistan",
@@ -151,7 +189,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'axelerate',
-        index: '05',
+        index: '06',
         name: "Axelerate Engineering",
         sector: "Engineering / BIM consultancy",
         location: "Dubai, UAE",
@@ -185,7 +223,7 @@ export const liveProjects: WorkStudy[] = [
     },
     {
         slug: 'breakout',
-        index: '06',
+        index: '07',
         name: "Breakout Pakistan",
         sector: "Brand identity / Clothing",
         location: "Pakistan",
@@ -213,44 +251,6 @@ export const liveProjects: WorkStudy[] = [
         live: {
             client: "Breakout Pakistan",
             year: '2025'
-        }
-    },
-    {
-        slug: 'pgbx',
-        index: '07',
-        name: "PGBX",
-        sector: "Fintech / Gold and silver app",
-        location: "Pakistan",
-        brief: "A customer app for Pakistan Gold Bullion Exchange: live gold and silver rates, whole 999.0 bars held in a wallet, and collection at PGBX dealers.",
-        challenge: "Buying gold in Pakistan usually means a trip to the sarafa market, a rate read off a board and a receipt in tola, masha and ratti. PGBX needed an app that shows the day's price openly, sells whole bars in a Shariah compliant way, keeps them safe for the customer and hands them over at any of 250 dealers.",
-        approach: [
-            "A deep green and gold look built around a coin mark with the crescent and star, Shariah compliant from the first screen",
-            "Live gold and silver rates per tola and per gram, refreshed every 10 seconds and free to browse without an account",
-            "Log in with a one-time code by SMS or WhatsApp, then buy whole 999.0 bars and hold them in a wallet",
-            "A free jewellery worth calculator in grams, tola, masha and ratti, plus doorstep appraisal, gifting and collection at dealers"
-        ],
-         scope: ["Product design", "Mobile app design and build", "Live rates", "Wallet and checkout", "Services and calculators"],
-        services: ['apps'],
-        photo: {
-            src: '/images/work/pgbx/mobile-splash.png',
-            alt: "The PGBX splash screen with the gold coin mark on deep green: Pakistan Gold Bullion Exchange",
-            position: '50% 45%'
-        },
-        screens: {
-            left: '/images/work/pgbx/mobile-splash.png',
-            front: '/images/work/pgbx/mobile-rates.png',
-            right: '/images/work/pgbx/mobile-services.png',
-            mark: '/images/work/pgbx/coin.svg'
-        },
-        palette: [
-            { name: "Vault", hex: '#06281A' },
-            { name: "Bullion green", hex: '#0B4A2C' },
-            { name: "Gold", hex: '#C8962B' },
-            { name: "Paper", hex: '#F4F2EC' }
-        ],
-        live: {
-            client: "Pakistan Gold Bullion Exchange",
-            status: "In testing"
         }
     }
 ]

@@ -48,7 +48,7 @@ export type NavItem = {
 
 export type ServiceSlug = 'web' | 'apps' | 'ecommerce' | 'ai' | 'brand' | 'marketing'
 
-export type Capability = {
+type Capability = {
     title: string
     text: string
 }
@@ -58,7 +58,7 @@ export type ProcessStep = {
     text: string
 }
 
-export type StackGroup = {
+type StackGroup = {
     group: string
     tools: string[]
 }
@@ -126,7 +126,7 @@ export type WorkStudy = {
     live?: LiveDetails
 }
 /* Present only on real, shipped client work. Concept studies leave it out. */
-export type LiveDetails = {
+type LiveDetails = {
     client: string
     /* Leave year out when the client has not published one. */
     year?: string
@@ -162,7 +162,7 @@ export type CityClock = {
 /* The four ways the work page sorts projects. */
 export type Discipline = 'web' | 'apps' | 'brand' | 'social'
 
-export type CaseImage = {
+type CaseImage = {
     src: string
     width: number
     height: number
