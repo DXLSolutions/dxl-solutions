@@ -52,8 +52,6 @@ const isAllowedOrigin = (req: NextApiRequest): boolean => {
     const allowed = new Set<string>()
     const configured = process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, '')
     if (configured) allowed.add(configured)
-    allowed.add('http://localhost:3000')
-    allowed.add('http://127.0.0.1:3000')
 
     const host = req.headers.host
     if (host) {
