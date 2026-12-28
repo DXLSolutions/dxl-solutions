@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { EASE_IN_OUT, EASE_OUT } from '@/lib/motion'
 import { RollText } from '@/components/motion/roll-text'
-import { useSmoothScroll } from '@/components/motion/smooth-scroll'
 import { ButtonLink } from '@/components/generals/button-link'
 import { ThemeToggle } from '@/components/generals/theme-toggle'
 import { Asterisk, SLTag } from '@/components/generals/logo'
@@ -38,7 +37,6 @@ const isActive = (pathname: string, href: string): boolean => {
 
 export const Header: FC = (): ReactNode => {
     const router = useRouter()
-    const lenis = useSmoothScroll()
     const ready = usePageReady()
     const { scrollY } = useScroll()
     const [hidden, setHidden] = useState(false)
@@ -68,16 +66,14 @@ export const Header: FC = (): ReactNode => {
             if (event.key === 'Escape') setMenuOpen(false)
         }
 
-        lenis?.stop()
         root.style.overflow = 'hidden'
         window.addEventListener('keydown', close)
 
         return () => {
-            lenis?.start()
             root.style.overflow = ''
             window.removeEventListener('keydown', close)
         }
-    }, [menuOpen, lenis])
+    }, [menuOpen])
 
     const visible = ready && (!hidden || menuOpen)
 
@@ -88,7 +84,8 @@ export const Header: FC = (): ReactNode => {
                     'fixed inset-x-0 top-0 z-50 border-b transition-[background-color,border-color,backdrop-filter] duration-500',
                     scrolled && !menuOpen ? 'border-border bg-void/75 backdrop-blur-xl' : 'border-transparent bg-transparent'
                 )}
-                initial={{ y: '-100%' }}
+                /* Slides in after the intro only. Every page mounts its own header, so it must not replay on each click. */
+                initial={ready ? false : { y: '-100%' }}
                 animate={{ y: visible ? '0%' : '-100%' }}
                 transition={{ duration: 0.8, ease: EASE_OUT }}
             >
@@ -209,8 +206,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ open, pathname, onClose }): ReactNode
                     role='dialog'
                     aria-modal='true'
                     aria-label='Menu'
-                    data-lenis-prevent
-                    className='fixed inset-0 z-40 flex flex-col overflow-y-auto bg-void md:hidden'
+                    className='fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-void md:hidden'
                     initial={{ clipPath: 'inset(0% 0% 100% 0%)' }}
                     animate={{ clipPath: 'inset(0% 0% 0% 0%)' }}
                     exit={{ clipPath: 'inset(0% 0% 100% 0%)' }}

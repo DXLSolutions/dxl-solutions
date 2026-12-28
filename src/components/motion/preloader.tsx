@@ -5,7 +5,6 @@ import { useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import { EASE_IN_OUT, EASE_OUT, EASE_SOFT } from '@/lib/motion'
 import { useIntro } from '@/components/motion/intro'
-import { useSmoothScroll } from '@/components/motion/smooth-scroll'
 
 import {
     Asterisk,
@@ -48,18 +47,27 @@ const writeSeen = (): void => {
 
 export const Preloader: FC = (): ReactNode => {
     const { completeIntro } = useIntro()
-    const lenis = useSmoothScroll()
     const [phase, setPhase] = useState<Phase>('loading')
     const [count, setCount] = useState(0)
-    const [fast, setFast] = useState(false)
+
+    useEffect(() => {
+        if (phase !== 'loading' && phase !== 'ignite') return
+
+        const root = document.documentElement
+        const previousOverflow = root.style.overflow
+        root.style.overflow = 'hidden'
+
+        return () => {
+            root.style.overflow = previousOverflow
+        }
+    }, [phase])
 
     useEffect(() => {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
         if (reduce || readSeen()) {
-            setFast(true)
-            setCount(100)
-            setPhase('exit')
+            completeIntro()
+            setPhase('done')
             return
         }
  const controls = animate(0, 100, {
@@ -70,7 +78,7 @@ export const Preloader: FC = (): ReactNode => {
         })
 
         return () => controls.stop()
-    }, [])
+    }, [completeIntro])
 
     useEffect(() => {
         if (phase !== 'ignite') return
@@ -87,17 +95,10 @@ export const Preloader: FC = (): ReactNode => {
         completeIntro()
     }, [phase, completeIntro])
 
-    useEffect(() => {
-        if (!lenis) return
-
-        if (phase === 'loading' || phase === 'ignite') lenis.stop()
-        else lenis.start()
-    }, [lenis, phase])
-
     if (phase === 'done') return null
 
     const digits = String(count).padStart(3, '0')
-    const ignited = phase === 'ignite' || (phase === 'exit' && !fast)
+    const ignited = phase === 'ignite' || phase === 'exit'
 
     return (
         <motion.div
@@ -105,7 +106,7 @@ export const Preloader: FC = (): ReactNode => {
             className='preloader-failsafe fixed inset-0 z-[100] touch-none overflow-hidden bg-void text-bone'
             initial={{ y: '0%' }}
             animate={phase === 'exit' ? { y: '-100%' } : { y: '0%' }}
-            transition={{ duration: fast ? 0.7 : EXIT_SECONDS, ease: EASE_IN_OUT, delay: fast ? 0.05 : 0 }}
+            transition={{ duration: EXIT_SECONDS, ease: EASE_IN_OUT }}
             onAnimationComplete={() => {
                 if (phase === 'exit') setPhase('done')
             }}
@@ -193,4 +194,4 @@ export const Preloader: FC = (): ReactNode => {
             </motion.div>
         </motion.div>
     )
-}
+}

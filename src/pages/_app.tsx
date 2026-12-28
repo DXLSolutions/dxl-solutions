@@ -7,12 +7,11 @@ import Head from 'next/head'
 import localFont from 'next/font/local'
 import { MotionConfig } from 'motion/react'
 import { Archivo, JetBrains_Mono } from 'next/font/google'
+import { useScrollMemory } from '@/hooks/use-scroll-memory'
 import { Cursor } from '@/components/motion/cursor'
 import { IntroProvider } from '@/components/motion/intro'
 import { Preloader } from '@/components/motion/preloader'
 import { ScrollProgress } from '@/components/motion/scroll-progress'
-import { TransitionProvider } from '@/components/motion/page-transition'
-import { SmoothScrollProvider } from '@/components/motion/smooth-scroll'
 
 const sans = Archivo({
     subsets: ['latin'],
@@ -39,6 +38,8 @@ const heading = localFont({
 const fontVariables = `:root{--font-app-sans:${sans.style.fontFamily};--font-app-mono:${mono.style.fontFamily};--font-app-heading:${heading.style.fontFamily}}`
 
 const App: FC<AppProps> = ({ Component, pageProps }): ReactNode => {
+    useScrollMemory()
+
     return (
         <div className='h-full font-sans'>
             <Head>
@@ -47,21 +48,17 @@ const App: FC<AppProps> = ({ Component, pageProps }): ReactNode => {
             </Head>
 
             <MotionConfig reducedMotion='user'>
-                <SmoothScrollProvider>
-                    <IntroProvider>
-                        <TransitionProvider>
-                            <Component {...pageProps} />
+                <IntroProvider>
+                    <Component {...pageProps} />
 
-                            <Preloader />
-                            <ScrollProgress />
-                            <Cursor />
-                            <div aria-hidden className='grain-overlay' />
-                        </TransitionProvider>
-                    </IntroProvider>
-                </SmoothScrollProvider>
+                    <Preloader />
+                    <ScrollProgress />
+                    <Cursor />
+                    <div aria-hidden className='grain-overlay' />
+                </IntroProvider>
             </MotionConfig>
         </div>
     )
 }
 
-export default App
+export default App
