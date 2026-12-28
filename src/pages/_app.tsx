@@ -7,6 +7,7 @@ import Head from 'next/head'
 import localFont from 'next/font/local'
 import { MotionConfig } from 'motion/react'
 import { Archivo, JetBrains_Mono } from 'next/font/google'
+import { useScrollMemory } from '@/hooks/use-scroll-memory'
 import { Cursor } from '@/components/motion/cursor'
 import { IntroProvider } from '@/components/motion/intro'
 import { Preloader } from '@/components/motion/preloader'
@@ -37,6 +38,8 @@ const heading = localFont({
 const fontVariables = `:root{--font-app-sans:${sans.style.fontFamily};--font-app-mono:${mono.style.fontFamily};--font-app-heading:${heading.style.fontFamily}}`
 
 const App: FC<AppProps> = ({ Component, pageProps }): ReactNode => {
+    useScrollMemory()
+
     return (
         <div className='h-full font-sans'>
             <Head>
