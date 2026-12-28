@@ -51,6 +51,18 @@ export const Preloader: FC = (): ReactNode => {
     const [count, setCount] = useState(0)
 
     useEffect(() => {
+        if (phase !== 'loading' && phase !== 'ignite') return
+
+        const root = document.documentElement
+        const previousOverflow = root.style.overflow
+        root.style.overflow = 'hidden'
+
+        return () => {
+            root.style.overflow = previousOverflow
+        }
+    }, [phase])
+
+    useEffect(() => {
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
         if (reduce || readSeen()) {
