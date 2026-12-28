@@ -8,7 +8,7 @@ import { useMediaQuery } from '@/hooks/use-media-query'
 import { SplitReveal } from '@/components/motion/split-reveal'
 import { ButtonLink } from '@/components/generals/button-link'
 import { Asterisk } from '@/components/generals/logo'
-import { scrollToTarget, useSmoothScroll } from '@/components/motion/smooth-scroll'
+import { scrollToTop } from '@/lib/scroll'
 import { GalleryPanel, accentOf } from '@/components/landing/gallery-panel'
 import { allWork } from '@/constants/work'
 
@@ -64,7 +64,6 @@ const RollingCounter: FC<{ value: number, total: number }> = ({ value, total }):
  */
 export const WorkGallery: FC = (): ReactNode => {
     const desktop = useMediaQuery('(min-width: 1024px)')
-    const lenis = useSmoothScroll()
     const reduce = useReducedMotion()
     const wrapRef = useRef<HTMLDivElement>(null)
     const trackRef = useRef<HTMLDivElement>(null)
@@ -195,7 +194,7 @@ export const WorkGallery: FC = (): ReactNode => {
         const top = wrap.getBoundingClientRect().top + window.scrollY
         const span = wrap.offsetHeight - window.innerHeight
 
-        scrollToTarget(lenis, top + (focus[index] ?? 0) * span)
+        scrollToTop(top + (focus[index] ?? 0) * span)
     }
 
     return (
@@ -274,7 +273,6 @@ export const WorkGallery: FC = (): ReactNode => {
                     <div aria-hidden className='pointer-events-none absolute inset-y-0 right-0 z-20 hidden w-[5vw] bg-linear-to-l from-void to-transparent lg:block' />
                     <motion.div
                         ref={trackRef}
-                        data-lenis-prevent-touch
                         className='no-scrollbar shell relative flex max-lg:snap-x max-lg:snap-mandatory max-lg:gap-4 max-lg:overflow-x-auto max-lg:scroll-pl-[clamp(1.25rem,4vw,3rem)] max-lg:pb-2 max-lg:pt-2 lg:w-max lg:max-w-none lg:flex-row lg:items-center lg:gap-[7vw] lg:pb-4 lg:pl-[calc(50vw-min(23vw,350px,calc((100svh-400px)*0.75)))] lg:pr-[10vw] lg:pt-[6vh] will-change-transform'
                         style={desktop ? { x, skewX } : undefined}
                     >

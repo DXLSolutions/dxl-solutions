@@ -11,8 +11,6 @@ import { Cursor } from '@/components/motion/cursor'
 import { IntroProvider } from '@/components/motion/intro'
 import { Preloader } from '@/components/motion/preloader'
 import { ScrollProgress } from '@/components/motion/scroll-progress'
-import { TransitionProvider } from '@/components/motion/page-transition'
-import { SmoothScrollProvider } from '@/components/motion/smooth-scroll'
 
 const sans = Archivo({
     subsets: ['latin'],
@@ -47,21 +45,17 @@ const App: FC<AppProps> = ({ Component, pageProps }): ReactNode => {
             </Head>
 
             <MotionConfig reducedMotion='user'>
-                <SmoothScrollProvider>
-                    <IntroProvider>
-                        <TransitionProvider>
-                            <Component {...pageProps} />
+                <IntroProvider>
+                    <Component {...pageProps} />
 
-                            <Preloader />
-                            <ScrollProgress />
-                            <Cursor />
-                            <div aria-hidden className='grain-overlay' />
-                        </TransitionProvider>
-                    </IntroProvider>
-                </SmoothScrollProvider>
+                    <Preloader />
+                    <ScrollProgress />
+                    <Cursor />
+                    <div aria-hidden className='grain-overlay' />
+                </IntroProvider>
             </MotionConfig>
         </div>
     )
 }
 
-export default App
+export default App

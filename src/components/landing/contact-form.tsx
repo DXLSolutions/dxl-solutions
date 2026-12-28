@@ -400,7 +400,6 @@ export const ContactForm: FC = (): ReactNode => {
                                     onChange={update('message')}
                                     aria-invalid={Boolean(errors.message)}
                                     aria-describedby={errors.message ? 'brief-message-error' : undefined}
-                                    data-lenis-prevent
                                     className={cn(inputClasses, 'resize-none text-lg leading-relaxed md:text-xl')}
                                 />
                             </FieldShell>

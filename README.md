@@ -1,6 +1,6 @@
 # DXL Solutions
 
-Marketing site for DXL Solutions, served at solutions.dxl.global. Next.js 16 (pages router), React 19, Tailwind 4, Motion, Lenis.
+Marketing site for DXL Solutions, served at solutions.dxl.global. Next.js 16 (pages router), React 19, Tailwind 4, Motion.
 
     npm ci
     npm run dev      # local

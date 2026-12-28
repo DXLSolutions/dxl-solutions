@@ -15,10 +15,7 @@ import {
     useTransform
 } from 'motion/react'
 
-import {
-    scrollToTarget,
-    useSmoothScroll
-} from '@/components/motion/smooth-scroll'
+import { scrollToTop } from '@/lib/scroll'
 
 import {
     emailLink,
@@ -120,7 +117,6 @@ const FooterWordmark: FC = (): ReactNode => {
 }
 
 export const Footer: FC = (): ReactNode => {
-    const lenis = useSmoothScroll()
 
     return (
         <footer className='relative overflow-hidden border-t border-border bg-void pt-28 md:pt-40'>
@@ -208,7 +204,7 @@ export const Footer: FC = (): ReactNode => {
 
                 <button
                     type='button'
-                    onClick={() => scrollToTarget(lenis, 0)}
+                    onClick={() => scrollToTop(0)}
                     className='group inline-flex items-center gap-3 self-start text-bone sm:self-auto'
                 >
                     <RollText text="Back to top" />
@@ -219,4 +215,4 @@ export const Footer: FC = (): ReactNode => {
             </div>
         </footer>
     )
-}
+}
