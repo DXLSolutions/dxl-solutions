@@ -157,7 +157,7 @@ export const ContactForm: FC = (): ReactNode => {
 
         try {
             const controller = new AbortController()
-            const timeout = window.setTimeout(() => controller.abort(), 15_000)
+            const timeout = window.setTimeout(() => controller.abort(), 45_000)
             const response = await fetch('/api/inquiry', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -179,8 +179,13 @@ export const ContactForm: FC = (): ReactNode => {
             setValues(INITIAL_VALUES)
             setStatus('success')
         }
-        catch {
-            setServerMessage(`We could not reach the server. Please try again, or email us at ${siteConfig.email}.`)
+        catch (error) {
+            if (error instanceof DOMException && error.name === 'AbortError') {
+                setServerMessage(`This is taking longer than usual. Your brief may already have reached us, so please wait before sending it again. For help, email ${siteConfig.email}.`)
+            }
+            else {
+                setServerMessage(`We could not reach the server. Please try again, or email us at ${siteConfig.email}.`)
+            }
             setStatus('error')
         }
     }
