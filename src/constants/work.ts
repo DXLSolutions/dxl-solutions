@@ -132,6 +132,7 @@ export const liveProjects: WorkStudy[] = [
       desktop: "/images/work/kartz/desktop-home.webp",
       mobile: "/images/work/kartz/mobile-home.webp",
       domain: "kartzpk.com",
+      aspect: "1439/762",
     },
     palette: [
       { name: "Signal yellow", hex: "#FFC000" },

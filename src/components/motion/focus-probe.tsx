@@ -1,7 +1,7 @@
-import type { FC, ReactNode } from 'react'
+import type { FC, ReactNode } from "react";
 
-import { useEffect, useRef } from 'react'
-import { useInView } from 'motion/react'
+import { useEffect, useRef } from "react";
+import { useInView } from "motion/react";
 
 /*
  * Touch screens have no hover. Drop this inside a positioned element that carries `group/focus`:
@@ -9,12 +9,21 @@ import { useInView } from 'motion/react'
  * hover styles can be mirrored with `max-lg:group-data-[focus=on]/focus:` and desktop stays as it is.
  */
 export const FocusProbe: FC = (): ReactNode => {
-    const ref = useRef<HTMLSpanElement>(null)
-    const focused = useInView(ref, { margin: '-42% 0px -42% 0px' })
+  const ref = useRef<HTMLSpanElement>(null);
+  const focused = useInView(ref, { margin: "-42% 0px -42% 0px" });
 
-    useEffect(() => {
-        ref.current?.parentElement?.setAttribute('data-focus', focused ? 'on' : 'off')
-    }, [focused])
+  useEffect(() => {
+    ref.current?.parentElement?.setAttribute(
+      "data-focus",
+      focused ? "on" : "off",
+    );
+  }, [focused]);
 
-    return <span ref={ref} aria-hidden className='pointer-events-none absolute inset-0' />
-}
+  return (
+    <span
+      ref={ref}
+      aria-hidden
+      className="pointer-events-none absolute inset-0"
+    />
+  );
+};

@@ -107,7 +107,7 @@ const NabzMockup: FC<MockupProps> = ({ className }): ReactNode => {
     {
       token: "03",
       name: "Checked in",
-      tone: "bg-[#0b1f33]/[0.06] text-[#0b1f33]",
+      tone: "bg-[#0b1f33]/6 text-[#0b1f33]",
     },
     { token: "04", name: "On the way", tone: "bg-[#e5484d]/15 text-[#e5484d]" },
   ];
@@ -330,7 +330,7 @@ const NoorMockup: FC<MockupProps> = ({ className }): ReactNode => {
     >
       <div
         aria-hidden
-        className="absolute -right-[12cqw] -top-[16cqw] size-[52cqw] rounded-full [background-image:repeating-conic-gradient(rgba(255,184,0,0.16)_0deg_5deg,transparent_5deg_15deg)] animate-spin-slow"
+        className="absolute right-[-12cqw] top-[-16cqw] size-[52cqw] rounded-full bg-[repeating-conic-gradient(rgba(255,184,0,0.16)_0deg_5deg,transparent_5deg_15deg)] animate-spin-slow"
       />
       <div
         aria-hidden
@@ -449,7 +449,7 @@ const liveMockup = (
             <span className="size-[1.5cqw] rounded-full bg-white/15" />
             <span className="size-[1.5cqw] rounded-full bg-white/15" />
           </span>
-          <span className="mx-auto flex items-center gap-[1cqw] rounded-full bg-white/[0.06] px-[4cqw] py-[0.8cqw] text-[1.9cqw] leading-none text-white/60">
+          <span className="mx-auto flex items-center gap-[1cqw] rounded-full bg-white/6 px-[4cqw] py-[0.8cqw] text-[1.9cqw] leading-none text-white/60">
             <Lock aria-hidden className="size-[1.7cqw]" />
             {domain}
           </span>
