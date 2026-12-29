@@ -105,7 +105,7 @@ export const Cursor: FC = (): ReactNode => {
       <span
         className={cn(
           SHAPE,
-          "flex size-23 items-center justify-center whitespace-nowrap bg-ignition font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-void",
+          "flex size-23 items-center justify-center bg-ignition px-3 text-center leading-snug font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-void",
           shape !== "label" && "scale-[0.11] opacity-0",
         )}
       >

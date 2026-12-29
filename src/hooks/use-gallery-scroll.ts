@@ -3,8 +3,8 @@ import type { MotionValue } from "motion/react";
 
 import { useEffect, useRef } from "react";
 import { scrollToTop } from "@/lib/scroll";
-import { useSectionScroll } from "@/hooks/use-section-scroll";
-import { useMotionValue, useMotionValueEvent } from "motion/react";
+import { afterFrame } from "@/lib/after-frame";
+import { useMotionValue } from "motion/react";
 
 /* The same line as Tailwind's lg: the gallery pins from here up and is a swiped carousel below it. */
 const PINNED = "(min-width: 64rem)";
@@ -52,10 +52,6 @@ export const useGalleryScroll = (): GalleryScroll => {
   const rest = useRef(0);
   const current = useMotionValue(0);
   const swipeProgress = useMotionValue(0);
-  const { scrollYProgress } = useSectionScroll({
-    target: wrapRef,
-    offset: ["start start", "end end"],
-  });
 
   /* The card nearest the middle is in focus. A jump names its project at once and skips the ones it passes. */
   const follow = (value: number) => {
@@ -106,13 +102,6 @@ export const useGalleryScroll = (): GalleryScroll => {
       follow(position());
     }, REST_MS);
   };
-
-  useMotionValueEvent(scrollYProgress, "change", (value) => {
-    if (!pinned.current) return;
-
-    holdHover();
-    follow(value);
-  });
 
   useEffect(() => {
     const wrap = wrapRef.current;
@@ -212,14 +201,48 @@ export const useGalleryScroll = (): GalleryScroll => {
       follow(value);
     };
 
+    /*
+     * Only while the pinned section is on screen. Browsers that need the script to move the layers get it
+     * inside the frame; the others only need the project in focus, which can wait until the frame is drawn.
+     */
+    const label = afterFrame(() => follow(position()));
+    const handleScroll = () => {
+      if (!pinned.current) return;
+
+      holdHover();
+      if (layers.current.length) follow(position());
+      else label.run();
+    };
+    const onScreen = new IntersectionObserver(
+      (entries) => {
+        follow(position());
+
+        if (entries[entries.length - 1].isIntersecting)
+          window.addEventListener("scroll", handleScroll);
+        else window.removeEventListener("scroll", handleScroll);
+      },
+      { rootMargin: "200px 0px" },
+    );
+
+    /* A finger or mouse on the track takes over from a jump. */
+    const handleGrab = () => {
+      jump.current = null;
+    };
+
     measure();
     near.observe(wrap);
+    onScreen.observe(wrap);
+    track.addEventListener("pointerdown", handleGrab);
     track.addEventListener("scroll", handleSwipe);
     window.addEventListener("resize", measure);
 
     return () => {
       near.disconnect();
       middle.disconnect();
+      onScreen.disconnect();
+      label.cancel();
+      window.removeEventListener("scroll", handleScroll);
+      track.removeEventListener("pointerdown", handleGrab);
       track.removeEventListener("scroll", handleSwipe);
       window.removeEventListener("resize", measure);
       window.clearTimeout(rest.current);

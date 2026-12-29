@@ -223,22 +223,18 @@ const handler = async (
       "Please tell us a little more about the project, at least 20 characters.";
 
   if (Object.keys(fields).length) {
-    return res
-      .status(400)
-      .json({
-        ok: false,
-        message: "Please check the highlighted fields.",
-        fields,
-      });
+    return res.status(400).json({
+      ok: false,
+      message: "Please check the highlighted fields.",
+      fields,
+    });
   }
 
   if (isRateLimited(clientKey(req))) {
-    return res
-      .status(429)
-      .json({
-        ok: false,
-        message: `You have sent several briefs in a short time. Please wait a few minutes, or email us at ${siteConfig.email}.`,
-      });
+    return res.status(429).json({
+      ok: false,
+      message: `You have sent several briefs in a short time. Please wait a few minutes, or email us at ${siteConfig.email}.`,
+    });
   }
 
   const sheetReady = isSheetConfigured();
@@ -248,12 +244,10 @@ const handler = async (
     console.error(
       "Project brief not accepted: neither GOOGLE_SHEET_WEBHOOK_URL nor the Gmail settings are filled in yet.",
     );
-    return res
-      .status(503)
-      .json({
-        ok: false,
-        message: `Our form is being set up. Please email us at ${siteConfig.email} and we will reply within one working day.`,
-      });
+    return res.status(503).json({
+      ok: false,
+      message: `Our form is being set up. Please email us at ${siteConfig.email} and we will reply within one working day.`,
+    });
   }
   const tasks: Promise<void>[] = [];
 
@@ -302,12 +296,10 @@ const handler = async (
   const results = await Promise.allSettled(tasks);
 
   if (!results.some((result) => result.status === "fulfilled")) {
-    return res
-      .status(500)
-      .json({
-        ok: false,
-        message: `We could not send your brief just now. Please try again, or email us at ${siteConfig.email}.`,
-      });
+    return res.status(500).json({
+      ok: false,
+      message: `We could not send your brief just now. Please try again, or email us at ${siteConfig.email}.`,
+    });
   }
 
   return res.status(200).json({ ok: true });

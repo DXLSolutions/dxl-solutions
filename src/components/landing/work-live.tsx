@@ -210,7 +210,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
         path: "/collections/easy-instalments",
       },
       right: {
-        src: `${KARTZ}/desktop-plan.webp`,
+        src: `${KARTZ}/desktop-plans.webp`,
         aspect: "1440/874",
         alt: "A refrigerator product page with the instalment plans open: 3, 6, 9 or 12 months with 30% on delivery",
       },
@@ -250,7 +250,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
           caption: "Plan based EMI on every product page",
           shots: [
             {
-              src: `${KARTZ}/desktop-plan.webp`,
+              src: `${KARTZ}/desktop-plans.webp`,
               aspect: "1440/874",
               alt: "The Kartz instalment plans on a refrigerator: 3 months at Rs 69,867, 6 months at Rs 39,300, 9 months at Rs 27,656 and 12 months at Rs 22,925",
             },

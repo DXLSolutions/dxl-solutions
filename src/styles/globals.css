@@ -890,12 +890,20 @@
   }
 }
 
+/*
+ * A layer that turns around at the focus slows down into it and speeds up out of it. At one even speed it
+ * would flip direction in a single frame there, which reads as a small jerk. The curve has to sit in the
+ * same block as the transform it leads away from; in a block of its own the browser ignores it.
+ */
+
 /* One card either side (--reach: 1). The card in focus opens to full size, the ones beside it shrink and turn toward the middle. */
 @keyframes gallery-card {
   from {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     transform: perspective(1800px) translateY(70px) scale(0.86) rotateY(16deg);
   }
   50% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     transform: perspective(1800px) translateY(0) scale(1) rotateY(0deg);
   }
   to {
@@ -906,10 +914,12 @@
 @keyframes gallery-card-swipe {
   from,
   to {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     transform: scale(0.92);
     opacity: 0.5;
   }
   50% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     transform: scale(1);
     opacity: 1;
   }
@@ -919,10 +929,12 @@
 @keyframes gallery-name {
   from,
   20% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     transform: translateY(110%);
   }
   32%,
   68% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
     transform: translateY(0%);
   }
   80%,
@@ -948,9 +960,11 @@
     transform: translateX(-12%) scale(1.16);
   }
   25% {
+    animation-timing-function: cubic-bezier(0.33, 0.33, 0.67, 1);
     transform: translateX(-6%) scale(1.16);
   }
   50% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.67);
     transform: translateX(0%) scale(1.04);
   }
   75% {
@@ -993,9 +1007,11 @@
     transform: translate3d(70%, 18%, 60px) rotate(10deg);
   }
   25% {
+    animation-timing-function: cubic-bezier(0.33, 0.33, 0.67, 1);
     transform: translate3d(35%, 18%, 60px) rotate(10deg);
   }
   50% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.67);
     transform: translate3d(0%, 0%, 60px) rotate(-3deg);
   }
   75% {

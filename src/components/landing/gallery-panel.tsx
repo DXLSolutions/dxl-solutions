@@ -217,13 +217,13 @@ export const GalleryPanel: FC<GalleryPanelProps> = ({
             </span>
           </p>
 
-          {/* The name cannot wrap, so 8.2cqw keeps the longest one inside a narrow card. */}
+          {/* The name cannot wrap, so 7.8cqw keeps the longest one inside a narrow card. */}
           <h3
             id={nameId}
-            className="mt-3 overflow-hidden pb-1 text-[min(clamp(1.9rem,3vw,3.2rem),8.2cqw)] font-semibold leading-[1.02] tracking-[-0.045em]"
+            className="mt-3 overflow-hidden pb-1 text-[min(clamp(1.9rem,3vw,3.2rem),7.8cqw)] font-semibold leading-[1.02] tracking-[-0.045em]"
           >
             <span className="block transition-colors duration-300 group-hover:text-ignition max-lg:duration-700 max-lg:group-data-[view=on]/view:text-ignition lg:motion-safe:gallery-layer [--layer:gallery-name] [--reach:1]">
-              <RollText text={study.name} />
+              <RollText text={study.name} snapBack />
             </span>
           </h3>
 

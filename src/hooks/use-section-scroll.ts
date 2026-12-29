@@ -2,6 +2,7 @@ import type { RefObject } from "react";
 import type { MotionValue } from "motion/react";
 
 import { useEffect } from "react";
+import { afterFrame } from "@/lib/after-frame";
 import { useMotionValue } from "motion/react";
 
 /*
@@ -100,12 +101,15 @@ export const usePageScroll = (): {
       );
     };
 
+    const later = afterFrame(read);
+
     read();
-    window.addEventListener("scroll", read);
+    window.addEventListener("scroll", later.run);
     window.addEventListener("resize", read);
 
     return () => {
-      window.removeEventListener("scroll", read);
+      later.cancel();
+      window.removeEventListener("scroll", later.run);
       window.removeEventListener("resize", read);
     };
   }, [scrollY, scrollYProgress]);
