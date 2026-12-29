@@ -196,4 +196,6 @@ export type DirectoryEntry = {
   disciplines: Discipline[];
   year: string;
   thumb: string;
+  /* Which part of a wide picture the small thumbnail keeps, when it is not the top middle. */
+  thumbPosition?: string;
 };

@@ -96,6 +96,7 @@ export const WorkDirectory: FC = (): ReactNode => {
                     fill
                     sizes="(min-width: 1024px) 136px, (min-width: 640px) 112px, 72px"
                     className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-110"
+                    style={{ objectPosition: entry.thumbPosition }}
                   />
                 </span>
 

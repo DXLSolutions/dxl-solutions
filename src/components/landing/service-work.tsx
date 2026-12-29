@@ -183,12 +183,20 @@ const SocialWork: FC = (): ReactNode => (
   </div>
 );
 
-/* Ecommerce: the Kartz store, a desktop storefront with the mobile product page and instalment screen beside it. */
+/* Ecommerce: the Kartz store, with the mobile product page and instalment screen in front. Aspect is each capture's own width over height. */
+const STORE_PHONES: { src: string; aspect: string }[] = [
+  { src: "/images/work/kartz/mobile-product.webp", aspect: "402/807" },
+  { src: "/images/work/kartz/mobile-plan.webp", aspect: "375/812" },
+];
+
+/*
+ * Every screen keeps the shape of its capture, so nothing is cut off. The sizes come from both sides
+ * of the container, which is wide on the service page and close to square on the home card.
+ */
 const StoreWork: FC = (): ReactNode => (
-  <div className="relative h-full w-full">
+  <div className="relative h-full w-full @container-size">
     <motion.div
-      className="absolute left-0 top-[4%] w-[78%] overflow-hidden border border-bone/15 bg-void shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]"
-      style={{ height: "70%" }}
+      className="absolute left-0 top-[2%] w-[min(96cqw,136cqh)] overflow-hidden border border-bone/15 bg-void shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)]"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.3 }}
@@ -202,26 +210,24 @@ const StoreWork: FC = (): ReactNode => (
           kartzpk.com
         </span>
       </div>
-      <div className="relative h-full">
+      <div className="relative aspect-1439/762">
         <Image
           src="/images/work/kartz/desktop-home.webp"
           alt=""
           fill
-          sizes="(min-width: 768px) 40vw, 80vw"
-          className="object-cover object-top"
+          sizes="(min-width: 768px) 55vw, 90vw"
+          className="object-cover"
         />
       </div>
     </motion.div>
 
-    {[
-      "/images/work/kartz/mobile-product.webp",
-      "/images/work/kartz/mobile-plan.webp",
-    ].map((src, index) => (
+    {STORE_PHONES.map(({ src, aspect }, index) => (
       <motion.div
         key={src}
-        className="absolute aspect-375/812 h-[62%] overflow-hidden rounded-[18px] border-4 border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]"
+        className="absolute box-content h-[min(52cqh,80cqw)] overflow-hidden rounded-[18px] border-4 border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]"
         style={{
-          right: `${index * 14}%`,
+          aspectRatio: aspect,
+          right: `min(${index * 28}cqh, ${index * 43}cqw)`,
           bottom: `${index * 8}%`,
           zIndex: 2 + index,
         }}
@@ -234,13 +240,7 @@ const StoreWork: FC = (): ReactNode => (
           ease: [0.16, 1, 0.3, 1],
         }}
       >
-        <Image
-          src={src}
-          alt=""
-          fill
-          sizes="200px"
-          className="object-cover object-top"
-        />
+        <Image src={src} alt="" fill sizes="200px" className="object-cover" />
       </motion.div>
     ))}
     <span className="absolute bottom-0 left-0 z-10 bg-void px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-bone">

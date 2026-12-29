@@ -284,7 +284,10 @@ export const caseStudies: CaseStudy[] = [
 /* The featured studies, described the same way for the index. */
 const featured: Record<
   string,
-  { context: string; disciplines: Discipline[]; year: string; thumb: string }
+  Pick<
+    DirectoryEntry,
+    "context" | "disciplines" | "year" | "thumb" | "thumbPosition"
+  >
 > = {
   "dxl-academy": {
     context: "Brand, website and launch for a trading institute in Karachi.",
@@ -298,6 +301,7 @@ const featured: Record<
     disciplines: ["web", "apps"],
     year: "2026",
     thumb: "/images/work/kartz/desktop-home.webp",
+    thumbPosition: "0% 0%",
   },
   "lanka-coffee": {
     context:

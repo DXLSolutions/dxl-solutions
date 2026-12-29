@@ -182,7 +182,12 @@ const CoverCard: FC<CoverCardProps> = ({
     return <PhoneFrame src={cover.src} alt={cover.alt} sizes="15rem" />;
 
   return (
-    <div className="chamfer relative aspect-16/10 overflow-hidden bg-(--to-tile) shadow-[0_60px_120px_-40px_rgb(0_0_0/0.9)] [--chamfer:22px] md:[--chamfer:30px]">
+    <div
+      className="chamfer relative overflow-hidden bg-(--to-tile) shadow-[0_60px_120px_-40px_rgb(0_0_0/0.9)] [--chamfer:22px] md:[--chamfer:30px]"
+      style={{
+        aspectRatio: (interlude.kind === "site" && cover.aspect) || "16/10",
+      }}
+    >
       <motion.div
         className="absolute inset-0 will-change-transform"
         style={imageStyle}
