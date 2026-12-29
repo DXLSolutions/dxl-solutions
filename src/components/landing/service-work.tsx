@@ -108,7 +108,7 @@ const AppsWork: FC = (): ReactNode => (
       return (
         <motion.div
           key={src}
-          className="absolute aspect-[375/812] h-[88%] overflow-hidden rounded-[22px] border-[5px] border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]"
+          className="absolute aspect-375/812 h-[88%] overflow-hidden rounded-[22px] border-[5px] border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]"
           style={{ zIndex: index === 1 ? 2 : 1 }}
           initial={{ opacity: 0, x: 0, rotate: 0 }}
           whileInView={{
@@ -166,7 +166,7 @@ const SocialWork: FC = (): ReactNode => (
         {column.map((post) => (
           <div
             key={post.src}
-            className="relative aspect-[4/5] shrink-0 overflow-hidden bg-void"
+            className="relative aspect-4/5 shrink-0 overflow-hidden bg-void"
           >
             <Image
               src={post.src}
@@ -219,7 +219,7 @@ const StoreWork: FC = (): ReactNode => (
     ].map((src, index) => (
       <motion.div
         key={src}
-        className="absolute aspect-[375/812] h-[62%] overflow-hidden rounded-[18px] border-[4px] border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]"
+        className="absolute aspect-375/812 h-[62%] overflow-hidden rounded-[18px] border-4 border-void bg-void shadow-[0_30px_60px_-25px_rgba(0,0,0,0.55)]"
         style={{
           right: `${index * 14}%`,
           bottom: `${index * 8}%`,
@@ -261,7 +261,7 @@ const FLOW: string[] = ["Message", "Assistant", "Systems"];
 
 /* Sized from the container's smaller side, so the conversation fits both the wide service frame and the home card. */
 const AiWork: FC = (): ReactNode => (
-  <div className="flex h-full w-full items-center justify-center [container-type:size]">
+  <div className="flex h-full w-full items-center justify-center @container-size">
     <div className="flex w-[min(86cqw,150cqmin)] flex-col gap-[3cqmin] border border-bone/15 bg-void/60 p-[3.6cqmin]">
       <div className="flex items-center justify-between border-b border-bone/10 pb-[2.4cqmin] font-mono text-[max(9px,1.9cqmin)] uppercase tracking-[0.16em] text-bone/60">
         <span className="flex items-center gap-[1.2cqmin]">
@@ -298,7 +298,7 @@ const AiWork: FC = (): ReactNode => (
         ))}
       </div>
 
-      <div className="flex items-center gap-[1.4cqmin] border-t border-bone/10 pt-[2.4cqmin] font-mono text-[max(9px,1.8cqmin)] uppercase tracking-[0.1em] text-bone/70">
+      <div className="flex items-center gap-[1.4cqmin] border-t border-bone/10 pt-[2.4cqmin] font-mono text-[max(9px,1.8cqmin)] uppercase tracking-widest text-bone/70">
         {FLOW.map((step, index) => (
           <span key={step} className="flex items-center gap-[1.4cqmin]">
             <span className="whitespace-nowrap border border-bone/25 px-[1.8cqmin] py-[1cqmin]">

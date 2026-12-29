@@ -1,5 +1,5 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
+@import "tailwindcss";
+@import "tw-animate-css";
 
 @theme inline {
   @keyframes accordion-down {
@@ -97,349 +97,357 @@
 }
 
 @theme inline {
-    --font-sans: var(--font-app-sans, ui-sans-serif, system-ui, sans-serif);
-    --font-mono: var(--font-app-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
-    --font-heading: var(--font-app-heading, var(--font-app-sans, ui-sans-serif, system-ui, sans-serif));
+  --font-sans: var(--font-app-sans, ui-sans-serif, system-ui, sans-serif);
+  --font-mono: var(
+    --font-app-mono,
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace
+  );
+  --font-heading: var(
+    --font-app-heading,
+    var(--font-app-sans, ui-sans-serif, system-ui, sans-serif)
+  );
 }
 
 @theme {
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-destructive: var(--destructive);
-    --color-border: var(--border);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
-    --color-void: var(--void);
-    --color-graphite: var(--graphite);
-    --color-ash: var(--ash);
-    --color-bone: var(--bone);
-    --color-ignition: var(--ignition);
-    --color-ink: var(--ink);
-    --color-paper: var(--paper);
+  --color-void: var(--void);
+  --color-graphite: var(--graphite);
+  --color-ash: var(--ash);
+  --color-bone: var(--bone);
+  --color-ignition: var(--ignition);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
 
-    --animate-blink: blink 1.2s steps(1, end) infinite;
-    --animate-spin-slow: spin-slow 22s linear infinite;
-    --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-    --animate-scan: scan 2.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
-    --animate-breathe: breathe 8s ease-in-out infinite;
-    --animate-float: float 6s ease-in-out infinite;
+  --animate-blink: blink 1.2s steps(1, end) infinite;
+  --animate-spin-slow: spin-slow 22s linear infinite;
+  --animate-ping-soft: ping-soft 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-scan: scan 2.4s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+  --animate-breathe: breathe 8s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
 
-    @keyframes blink {
-        0%,
-        100% {
-            opacity: 1;
-        }
-        50% {
-            opacity: 0;
-        }
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 1;
     }
-
-    @keyframes spin-slow {
-        to {
-            transform: rotate(360deg);
-        }
+    50% {
+      opacity: 0;
     }
+  }
 
-    @keyframes ping-soft {
-        0% {
-            transform: scale(1);
-            opacity: 0.7;
-        }
-        80%,
-        100% {
-            transform: scale(2.8);
-            opacity: 0;
-        }
+  @keyframes spin-slow {
+    to {
+      transform: rotate(360deg);
     }
+  }
 
-    @keyframes scan {
-        0% {
-            transform: translateY(-100%);
-        }
-        100% {
-            transform: translateY(100%);
-        }
+  @keyframes ping-soft {
+    0% {
+      transform: scale(1);
+      opacity: 0.7;
     }
-
-    @keyframes breathe {
-        0%,
-        100% {
-            transform: scale(1);
-            opacity: 0.85;
-        }
-        50% {
-            transform: scale(1.08);
-            opacity: 1;
-        }
+    80%,
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
     }
+  }
 
-    @keyframes float {
-        0%,
-        100% {
-            transform: translateY(0);
-        }
-        50% {
-            transform: translateY(-12px);
-        }
+  @keyframes scan {
+    0% {
+      transform: translateY(-100%);
     }
-
-    --animate-build-x: build-x 6s cubic-bezier(0.76, 0, 0.24, 1) infinite both;
-    --animate-build-y: build-y 6s cubic-bezier(0.76, 0, 0.24, 1) infinite both;
-    --animate-notify: notify 6s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
-    --animate-draw: draw 6s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
-    --animate-cursor-tour: cursor-tour 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    --animate-click: click 6s ease-out infinite;
-    --animate-pop: pop 6s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
-    --animate-flicker: flicker 4s steps(1, end) infinite;
-    --animate-wave: wave 7s linear infinite;
-    --animate-smoke: smoke 5s ease-in-out infinite;
-
-    @keyframes build-x {
-        0% {
-            transform: scaleX(0);
-        }
-        16%,
-        84% {
-            transform: scaleX(1);
-        }
-        100% {
-            transform: scaleX(0);
-        }
+    100% {
+      transform: translateY(100%);
     }
+  }
 
-    @keyframes build-y {
-        0% {
-            transform: scaleY(0);
-        }
-        16%,
-        84% {
-            transform: scaleY(1);
-        }
-        100% {
-            transform: scaleY(0);
-        }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+      opacity: 0.85;
     }
-
-    @keyframes notify {
-        0%,
-        12% {
-            transform: translateY(-160%);
-            opacity: 0;
-        }
-        22%,
-        72% {
-            transform: translateY(0);
-            opacity: 1;
-        }
-        82%,
-        100% {
-            transform: translateY(-160%);
-            opacity: 0;
-        }
+    50% {
+      transform: scale(1.08);
+      opacity: 1;
     }
+  }
 
-    @keyframes draw {
-        0% {
-            stroke-dashoffset: 1;
-        }
-        45%,
-        80% {
-            stroke-dashoffset: 0;
-        }
-        100% {
-            stroke-dashoffset: -1;
-        }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
     }
-
-    @keyframes cursor-tour {
-        0% {
-            transform: translate(72%, 86%);
-        }
-        30%,
-        42% {
-            transform: translate(22%, 47%);
-        }
-        72% {
-            transform: translate(80%, 24%);
-        }
-        100% {
-            transform: translate(72%, 86%);
-        }
+    50% {
+      transform: translateY(-12px);
     }
+  }
 
-    @keyframes click {
-        0%,
-        33% {
-            transform: scale(0);
-            opacity: 0;
-        }
-        35% {
-            transform: scale(0.5);
-            opacity: 0.8;
-        }
-        52%,
-        100% {
-            transform: scale(2.6);
-            opacity: 0;
-        }
+  --animate-build-x: build-x 6s cubic-bezier(0.76, 0, 0.24, 1) infinite both;
+  --animate-build-y: build-y 6s cubic-bezier(0.76, 0, 0.24, 1) infinite both;
+  --animate-notify: notify 6s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+  --animate-draw: draw 6s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+  --animate-cursor-tour: cursor-tour 6s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-click: click 6s ease-out infinite;
+  --animate-pop: pop 6s cubic-bezier(0.16, 1, 0.3, 1) infinite both;
+  --animate-flicker: flicker 4s steps(1, end) infinite;
+  --animate-wave: wave 7s linear infinite;
+  --animate-smoke: smoke 5s ease-in-out infinite;
+
+  @keyframes build-x {
+    0% {
+      transform: scaleX(0);
     }
-
-    @keyframes pop {
-        0%,
-        10% {
-            transform: scale(0.6);
-            opacity: 0;
-        }
-        22%,
-        80% {
-            transform: scale(1);
-            opacity: 1;
-        }
-        92%,
-        100% {
-            transform: scale(0.6);
-            opacity: 0;
-        }
+    16%,
+    84% {
+      transform: scaleX(1);
     }
-
-    @keyframes flicker {
-        0%,
-        100% {
-            opacity: 1;
-        }
-        30% {
-            opacity: 0.35;
-        }
-        55% {
-            opacity: 1;
-        }
-        75% {
-            opacity: 0.6;
-        }
+    100% {
+      transform: scaleX(0);
     }
+  }
 
-    @keyframes wave {
-        from {
-            transform: translateX(0);
-        }
-        to {
-            transform: translateX(-50%);
-        }
+  @keyframes build-y {
+    0% {
+      transform: scaleY(0);
     }
-
-    @keyframes smoke {
-        0%,
-        100% {
-            transform: translateY(0) scale(1);
-            opacity: 0.9;
-        }
-        50% {
-            transform: translateY(-8%) scale(1.04);
-            opacity: 1;
-        }
+    16%,
+    84% {
+      transform: scaleY(1);
     }
+    100% {
+      transform: scaleY(0);
+    }
+  }
 
-    --radius-sm: calc(var(--radius) * 0.6);
-    --radius-md: calc(var(--radius) * 0.8);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) * 1.4);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
+  @keyframes notify {
+    0%,
+    12% {
+      transform: translateY(-160%);
+      opacity: 0;
+    }
+    22%,
+    72% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    82%,
+    100% {
+      transform: translateY(-160%);
+      opacity: 0;
+    }
+  }
 
+  @keyframes draw {
+    0% {
+      stroke-dashoffset: 1;
+    }
+    45%,
+    80% {
+      stroke-dashoffset: 0;
+    }
+    100% {
+      stroke-dashoffset: -1;
+    }
+  }
+
+  @keyframes cursor-tour {
+    0% {
+      transform: translate(72%, 86%);
+    }
+    30%,
+    42% {
+      transform: translate(22%, 47%);
+    }
+    72% {
+      transform: translate(80%, 24%);
+    }
+    100% {
+      transform: translate(72%, 86%);
+    }
+  }
+
+  @keyframes click {
+    0%,
+    33% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    35% {
+      transform: scale(0.5);
+      opacity: 0.8;
+    }
+    52%,
+    100% {
+      transform: scale(2.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes pop {
+    0%,
+    10% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    22%,
+    80% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    92%,
+    100% {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+  }
+
+  @keyframes flicker {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    30% {
+      opacity: 0.35;
+    }
+    55% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes wave {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes smoke {
+    0%,
+    100% {
+      transform: translateY(0) scale(1);
+      opacity: 0.9;
+    }
+    50% {
+      transform: translateY(-8%) scale(1.04);
+      opacity: 1;
+    }
+  }
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
 :root {
-    color-scheme: dark;
-    /* DXL Solutions colour system (brand guide, concept 001 and system 002) */
-    --void: #0e0e0e;
-    --graphite: #1f1f1f;
-    --ash: #8c8a84;
-    --bone: #f4eee5;
-    --ignition: #ff3800;
+  color-scheme: dark;
+  /* DXL Solutions colour system (brand guide, concept 001 and system 002) */
+  --void: #0e0e0e;
+  --graphite: #1f1f1f;
+  --ash: #8c8a84;
+  --bone: #f4eee5;
+  --ignition: #ff3800;
 
-    /* Fixed brand colours that never swap with the theme (text on Ignition, for example) */
-    --ink: #0e0e0e;
-    --paper: #f4eee5;
+  /* Fixed brand colours that never swap with the theme (text on Ignition, for example) */
+  --ink: #0e0e0e;
+  --paper: #f4eee5;
 
-    --grain-opacity: 0.06;
+  --grain-opacity: 0.06;
 
-    --background: var(--void);
-    --foreground: var(--bone);
-    --card: var(--graphite);
-    --card-foreground: var(--bone);
-    --popover: var(--graphite);
-    --popover-foreground: var(--bone);
-    --primary: var(--ignition);
-    --primary-foreground: var(--void);
-    --secondary: var(--graphite);
-    --secondary-foreground: var(--bone);
-    --muted: var(--graphite);
-    --muted-foreground: var(--ash);
-    --accent: color-mix(in srgb, var(--bone) 10%, var(--void));
-    --accent-foreground: var(--bone);
-    --destructive: #ff6b57;
-    --border: color-mix(in srgb, var(--bone) 12%, transparent);
-    --input: color-mix(in srgb, var(--bone) 18%, transparent);
-    --ring: var(--ignition);
-    --chart-1: var(--ignition);
-    --chart-2: var(--bone);
-    --chart-3: var(--ash);
-    --chart-4: #ff8a5c;
-    --chart-5: var(--graphite);
-    --radius: 0.375rem;
-    --sidebar: var(--void);
-    --sidebar-foreground: var(--bone);
-    --sidebar-primary: var(--ignition);
-    --sidebar-primary-foreground: var(--void);
-    --sidebar-accent: var(--graphite);
-    --sidebar-accent-foreground: var(--bone);
-    --sidebar-border: color-mix(in srgb, var(--bone) 12%, transparent);
-    --sidebar-ring: var(--ignition);
+  --background: var(--void);
+  --foreground: var(--bone);
+  --card: var(--graphite);
+  --card-foreground: var(--bone);
+  --popover: var(--graphite);
+  --popover-foreground: var(--bone);
+  --primary: var(--ignition);
+  --primary-foreground: var(--void);
+  --secondary: var(--graphite);
+  --secondary-foreground: var(--bone);
+  --muted: var(--graphite);
+  --muted-foreground: var(--ash);
+  --accent: color-mix(in srgb, var(--bone) 10%, var(--void));
+  --accent-foreground: var(--bone);
+  --destructive: #ff6b57;
+  --border: color-mix(in srgb, var(--bone) 12%, transparent);
+  --input: color-mix(in srgb, var(--bone) 18%, transparent);
+  --ring: var(--ignition);
+  --chart-1: var(--ignition);
+  --chart-2: var(--bone);
+  --chart-3: var(--ash);
+  --chart-4: #ff8a5c;
+  --chart-5: var(--graphite);
+  --radius: 0.375rem;
+  --sidebar: var(--void);
+  --sidebar-foreground: var(--bone);
+  --sidebar-primary: var(--ignition);
+  --sidebar-primary-foreground: var(--void);
+  --sidebar-accent: var(--graphite);
+  --sidebar-accent-foreground: var(--bone);
+  --sidebar-border: color-mix(in srgb, var(--bone) 12%, transparent);
+  --sidebar-ring: var(--ignition);
 }
 
-:root[data-theme='light'] {
-    /*
+:root[data-theme="light"] {
+  /*
      * Day mode. The site is written with Void as the ground and Bone as the ink, so day mode swaps
      * the two and every bg-void, text-bone and border-bone follows. Ash is darkened a step so small
      * grey text still reads on Bone. Ignition stays Ignition.
      */
-    --void: #f4eee5;
-    --graphite: #ebe4d9;
-    --ash: #6c6a64;
-    --bone: #0e0e0e;
-    --grain-opacity: 0.035;
-    color-scheme: light;
+  --void: #f4eee5;
+  --graphite: #ebe4d9;
+  --ash: #6c6a64;
+  --bone: #0e0e0e;
+  --grain-opacity: 0.035;
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
-    :root:not([data-theme='dark']) {
+  :root:not([data-theme="dark"]) {
     /*
      * Day mode. The site is written with Void as the ground and Bone as the ink, so day mode swaps
      * the two and every bg-void, text-bone and border-bone follows. Ash is darkened a step so small
@@ -451,101 +459,104 @@
     --bone: #0e0e0e;
     --grain-opacity: 0.035;
     color-scheme: light;
-    }
+  }
 }
 
 @layer base {
-    * {
-        @apply border-border outline-ring/50;
-    }
-    body {
-        @apply bg-background text-foreground;
-    }
-    html {
-        @apply font-sans antialiased;
-    }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
 }
 
 /* DXL Solutions: base behaviour, brand utilities and motion support */
 
 @layer base {
-    html {
-        scrollbar-color: color-mix(in srgb, var(--bone) 22%, var(--void)) var(--void);
-        -webkit-tap-highlight-color: transparent;
+  html {
+    scrollbar-color: color-mix(in srgb, var(--bone) 22%, var(--void))
+      var(--void);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  ::selection {
+    background: var(--ignition);
+    color: var(--ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ignition);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* DXL CHANGE START: headings par naya font. Headings use the display face (Montech V02). A font-mono class on a heading still wins. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading;
+  }
+  /* DXL CHANGE END */
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
 
-    body {
-        text-rendering: optimizeLegibility;
-        transition: background-color 0.4s ease, color 0.4s ease;
+    [class*="animate-build"],
+    [class*="animate-notify"],
+    [class*="animate-draw"],
+    [class*="animate-pop"] {
+      animation: none !important;
     }
-
-    ::selection {
-        background: var(--ignition);
-        color: var(--ink);
-    }
-
-    :focus-visible {
-        outline: 2px solid var(--ignition);
-        outline-offset: 3px;
-    }
-
-    h1,
-    h2,
-    h3 {
-        text-wrap: balance;
-    }
-
-    /* DXL CHANGE START: headings par naya font. Headings use the display face (Montech V02). A font-mono class on a heading still wins. */
-    h1,
-    h2,
-    h3,
-    h4 {
-        @apply font-heading;
-    }
-    /* DXL CHANGE END */
-
-    p {
-        text-wrap: pretty;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-            animation-duration: 0.01ms !important;
-            animation-iteration-count: 1 !important;
-            transition-duration: 0.01ms !important;
-        }
-
-        [class*='animate-build'],
-        [class*='animate-notify'],
-        [class*='animate-draw'],
-        [class*='animate-pop'] {
-            animation: none !important;
-        }
-    }
+  }
 }
 
 @layer components {
-    .grain-overlay {
-        pointer-events: none;
-        position: fixed;
-        inset: 0;
-        z-index: 120;
-        will-change: transform;
-        contain: strict;
-        opacity: var(--grain-opacity);
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
+  .grain-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    will-change: transform;
+    contain: strict;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
 
-    /* Set before first paint (see _document) when the intro has already played in this session. */
-    [data-intro-seen] .preloader-failsafe {
-        display: none;
-    }
+  /* Set before first paint (see _document) when the intro has already played in this session. */
+  [data-intro-seen] .preloader-failsafe {
+    display: none;
+  }
 
-    .preloader-failsafe {
-        animation: preloader-failsafe 0.5s ease 6s forwards;
-    }
+  .preloader-failsafe {
+    animation: preloader-failsafe 0.5s ease 6s forwards;
+  }
 }
 
 /*
@@ -554,208 +565,250 @@
  * --color-* names, so those are reset here too.
  */
 @utility theme-dark {
-    --void: #0e0e0e;
-    --graphite: #1f1f1f;
-    --ash: #8c8a84;
-    --bone: #f4eee5;
-    --color-void: var(--void);
-    --color-graphite: var(--graphite);
-    --color-ash: var(--ash);
-    --color-bone: var(--bone);
-    --color-background: var(--void);
-    --color-foreground: var(--bone);
-    --color-muted-foreground: var(--ash);
-    --color-border: color-mix(in srgb, var(--bone) 12%, transparent);
-    color-scheme: dark;
-    background-color: var(--void);
-    color: var(--bone);
+  --void: #0e0e0e;
+  --graphite: #1f1f1f;
+  --ash: #8c8a84;
+  --bone: #f4eee5;
+  --color-void: var(--void);
+  --color-graphite: var(--graphite);
+  --color-ash: var(--ash);
+  --color-bone: var(--bone);
+  --color-background: var(--void);
+  --color-foreground: var(--bone);
+  --color-muted-foreground: var(--ash);
+  --color-border: color-mix(in srgb, var(--bone) 12%, transparent);
+  color-scheme: dark;
+  background-color: var(--void);
+  color: var(--bone);
 }
 
 /* Inside an Ignition panel, Void and Bone stay ink and paper in both themes, so text on orange keeps its contrast. */
 @utility on-ignition {
-    --void: var(--ink);
-    --bone: var(--paper);
-    --color-void: var(--ink);
-    --color-bone: var(--paper);
+  --void: var(--ink);
+  --bone: var(--paper);
+  --color-void: var(--ink);
+  --color-bone: var(--paper);
 }
 
 @utility shell {
-    width: 100%;
-    max-width: 1440px;
-    margin-inline: auto;
-    padding-inline: clamp(1.25rem, 4vw, 3rem);
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
 }
 
 @utility chamfer {
-    clip-path: polygon(var(--chamfer, 10px) 0, 100% 0, 100% calc(100% - var(--chamfer, 10px)), calc(100% - var(--chamfer, 10px)) 100%, 0 100%, 0 var(--chamfer, 10px));
+  clip-path: polygon(
+    var(--chamfer, 10px) 0,
+    100% 0,
+    100% calc(100% - var(--chamfer, 10px)),
+    calc(100% - var(--chamfer, 10px)) 100%,
+    0 100%,
+    0 var(--chamfer, 10px)
+  );
 }
 
 @utility chamfer-br {
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--chamfer, 10px)), calc(100% - var(--chamfer, 10px)) 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--chamfer, 10px)),
+    calc(100% - var(--chamfer, 10px)) 100%,
+    0 100%
+  );
 }
 
 @utility chamfer-tr {
-    clip-path: polygon(0 0, calc(100% - var(--chamfer, 10px)) 0, 100% var(--chamfer, 10px), 100% 100%, 0 100%);
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer, 10px)) 0,
+    100% var(--chamfer, 10px),
+    100% 100%,
+    0 100%
+  );
 }
 
 @utility type-outline {
-    color: transparent;
-    -webkit-text-stroke: var(--outline-width, 1.5px) var(--outline-color, var(--bone));
+  color: transparent;
+  -webkit-text-stroke: var(--outline-width, 1.5px)
+    var(--outline-color, var(--bone));
 }
 
 @utility blueprint-grid {
-    background-image:
-        linear-gradient(to right, color-mix(in srgb, var(--bone) 5.5%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in srgb, var(--bone) 5.5%, transparent) 1px, transparent 1px);
-    background-size: var(--grid-size, 80px) var(--grid-size, 80px);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--bone) 5.5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--bone) 5.5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: var(--grid-size, 80px) var(--grid-size, 80px);
 }
 
 @utility blueprint-grid-dark {
-    background-image:
-        linear-gradient(to right, color-mix(in srgb, var(--void) 7%, transparent) 1px, transparent 1px),
-        linear-gradient(to bottom, color-mix(in srgb, var(--void) 7%, transparent) 1px, transparent 1px);
-    background-size: var(--grid-size, 80px) var(--grid-size, 80px);
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in srgb, var(--void) 7%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--void) 7%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: var(--grid-size, 80px) var(--grid-size, 80px);
 }
 
 @utility edge-fade-x {
-    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
 }
 
 @utility edge-fade-radial {
-    mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 25%, transparent 72%);
 }
 
 @keyframes preloader-failsafe {
-    to {
-        opacity: 0;
-        visibility: hidden;
-    }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 
 /* Button labels flip colour when the hover fill sweeps in */
-.group:hover > [data-btn-label='outline'],
-.group:hover > [data-btn-label='dark'],
-.group:focus-visible > [data-btn-label='outline'],
-.group:focus-visible > [data-btn-label='dark'],
-.group:hover > [data-btn-label='outline'] + svg,
-.group:hover > [data-btn-label='dark'] + svg {
-    color: var(--void);
+.group:hover > [data-btn-label="outline"],
+.group:hover > [data-btn-label="dark"],
+.group:focus-visible > [data-btn-label="outline"],
+.group:focus-visible > [data-btn-label="dark"],
+.group:hover > [data-btn-label="outline"] + svg,
+.group:hover > [data-btn-label="dark"] + svg {
+  color: var(--void);
 }
 
-.group:hover > [data-btn-label='outline-dark'],
-.group:focus-visible > [data-btn-label='outline-dark'],
-.group:hover > [data-btn-label='outline-dark'] + svg {
-    color: var(--bone);
+.group:hover > [data-btn-label="outline-dark"],
+.group:focus-visible > [data-btn-label="outline-dark"],
+.group:hover > [data-btn-label="outline-dark"] + svg {
+  color: var(--bone);
 }
 
 /* Print-ready documents (/form-guide): each .guide-page prints as one A4 landscape sheet, nothing else reaches the paper */
 @page dxl-guide {
-    size: A4 landscape;
-    margin: 0;
+  size: A4 landscape;
+  margin: 0;
 }
 
 @media print {
-    html:has(.print-doc),
-    body:has(.print-doc) {
-        height: auto !important;
-        min-height: 0 !important;
-        overflow: visible !important;
-        background: none !important;
-    }
+  html:has(.print-doc),
+  body:has(.print-doc) {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    background: none !important;
+  }
 
-    body:has(.print-doc) div:has(> .print-root) {
-        height: auto !important;
-    }
+  body:has(.print-doc) div:has(> .print-root) {
+    height: auto !important;
+  }
 
-    .print-root ~ * {
-        display: none !important;
-    }
+  .print-root ~ * {
+    display: none !important;
+  }
 
-    body:has(.print-doc) {
-        visibility: hidden;
-        page: dxl-guide;
-    }
+  body:has(.print-doc) {
+    visibility: hidden;
+    page: dxl-guide;
+  }
 
-    .print-doc {
-        visibility: visible;
-        page: dxl-guide;
-    }
+  .print-doc {
+    visibility: visible;
+    page: dxl-guide;
+  }
 
-    .print-doc,
-    .print-doc * {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-    }
+  .print-doc,
+  .print-doc * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
-    .print-doc .guide-page {
-        page: dxl-guide;
-        break-after: page;
-        break-inside: avoid;
-    }
+  .print-doc .guide-page {
+    page: dxl-guide;
+    break-after: page;
+    break-inside: avoid;
+  }
 
-    .print-doc .guide-page:last-child {
-        break-after: auto;
-    }
+  .print-doc .guide-page:last-child {
+    break-after: auto;
+  }
 }
 
 /* Home page luxury layer: a light sweep through accent words and slow rising embers in the hero. */
 @theme {
-    --animate-sheen: sheen 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
-    --animate-ember: ember 9s linear infinite;
+  --animate-sheen: sheen 5.5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-ember: ember 9s linear infinite;
 
-    @keyframes sheen {
-        0%,
-        30% {
-            background-position: 100% 0;
-        }
-        70%,
-        100% {
-            background-position: 0% 0;
-        }
+  @keyframes sheen {
+    0%,
+    30% {
+      background-position: 100% 0;
     }
+    70%,
+    100% {
+      background-position: 0% 0;
+    }
+  }
 
-    @keyframes ember {
-        0% {
-            transform: translate3d(0, 0, 0) scale(1);
-            opacity: 0;
-        }
-        12% {
-            opacity: 1;
-        }
-        70% {
-            opacity: 0.7;
-        }
-        100% {
-            transform: translate3d(var(--drift, 20px), -70vh, 0) scale(0.4);
-            opacity: 0;
-        }
+  @keyframes ember {
+    0% {
+      transform: translate3d(0, 0, 0) scale(1);
+      opacity: 0;
     }
+    12% {
+      opacity: 1;
+    }
+    70% {
+      opacity: 0.7;
+    }
+    100% {
+      transform: translate3d(var(--drift, 20px), -70vh, 0) scale(0.4);
+      opacity: 0;
+    }
+  }
 }
 
 /* The social feed columns in the services stack, drifting past each other. */
 @theme {
-    --animate-feed-up: feed-up 16s ease-in-out infinite both;
-    --animate-feed-down: feed-down 16s ease-in-out infinite both;
+  --animate-feed-up: feed-up 16s ease-in-out infinite both;
+  --animate-feed-down: feed-down 16s ease-in-out infinite both;
 
-    @keyframes feed-up {
-        0%,
-        100% {
-            transform: translateY(0%);
-        }
-        50% {
-            transform: translateY(-18%);
-        }
+  @keyframes feed-up {
+    0%,
+    100% {
+      transform: translateY(0%);
     }
+    50% {
+      transform: translateY(-18%);
+    }
+  }
 
-    @keyframes feed-down {
-        0%,
-        100% {
-            transform: translateY(-18%);
-        }
-        50% {
-            transform: translateY(0%);
-        }
+  @keyframes feed-down {
+    0%,
+    100% {
+      transform: translateY(-18%);
     }
+    50% {
+      transform: translateY(0%);
+    }
+  }
 }
 
 /*
@@ -767,88 +820,305 @@
 [data-offscreen] *,
 [data-offscreen] *::before,
 [data-offscreen] *::after {
-    animation-play-state: paused !important;
+  animation-play-state: paused !important;
 }
 
 /* Sections far off screen are not rendered. Their measured height holds their place (useSkipSections). */
 [data-skip][data-offscreen] {
-    content-visibility: auto;
-    contain-intrinsic-height: var(--skip-height);
+  content-visibility: auto;
+  contain-intrinsic-height: var(--skip-height);
+}
+
+/*
+ * The home gallery (work-gallery.tsx). The browser ties these layers to the scroll by itself, on the
+ * thread that draws the screen, so the cards keep gliding even while scripts are busy.
+ *
+ * `--gallery` is the scroll they follow: the pinned section from lg up, the swiped track below it. `--at`
+ * is the point where a card is in the middle and `--step` the distance to the next card. A layer plays
+ * from `--reach` cards before the middle (0%) to as many after it (100%), so 50% is always the card in
+ * focus. Without --at and --step a layer runs along the whole section.
+ *
+ * Browsers without scroll timelines keep the keyframes paused and useGalleryScroll moves them.
+ */
+@property --reach {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 2;
+}
+
+@utility gallery-layer {
+  animation: var(--layer) 1s linear both paused;
+
+  @supports (animation-timeline: view()) {
+    --from: calc(var(--at, 50%) - var(--reach) * var(--step, 25%));
+    --to: calc(var(--at, 50%) + var(--reach) * var(--step, 25%));
+    animation-timeline: --gallery;
+    animation-range: var(--from) var(--to);
+    /* Also off screen, where other animations pause: a card that woke up late would jump. */
+    animation-play-state: running !important;
+
+    @media (width >= 64rem) {
+      animation-range: contain var(--from) contain var(--to);
+    }
+  }
+}
+
+@keyframes gallery-track {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(100vw - 100%));
+  }
+}
+
+@keyframes gallery-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gallery-word {
+  from {
+    transform: translateX(4%);
+  }
+  to {
+    transform: translateX(-22%);
+  }
+}
+
+/*
+ * A layer that turns around at the focus slows down into it and speeds up out of it. At one even speed it
+ * would flip direction in a single frame there, which reads as a small jerk. The curve has to sit in the
+ * same block as the transform it leads away from; in a block of its own the browser ignores it.
+ */
+
+/* One card either side (--reach: 1). The card in focus opens to full size, the ones beside it shrink and turn toward the middle. */
+@keyframes gallery-card {
+  from {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    transform: perspective(1800px) translateY(70px) scale(0.86) rotateY(16deg);
+  }
+  50% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    transform: perspective(1800px) translateY(0) scale(1) rotateY(0deg);
+  }
+  to {
+    transform: perspective(1800px) translateY(70px) scale(0.86) rotateY(-16deg);
+  }
+}
+
+@keyframes gallery-card-swipe {
+  from,
+  to {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    transform: scale(0.92);
+    opacity: 0.5;
+  }
+  50% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* The name and text hold still around the focus, so they can be read wherever the scroll comes to rest near it. */
+@keyframes gallery-name {
+  from,
+  20% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    transform: translateY(110%);
+  }
+  32%,
+  68% {
+    animation-timing-function: cubic-bezier(0.37, 0, 0.63, 1);
+    transform: translateY(0%);
+  }
+  80%,
+  to {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes gallery-text {
+  from,
+  to {
+    opacity: 0.35;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* Two cards either side: every layer inside a card has its own speed. The photo lags behind the frame, the screens run ahead. */
+@keyframes gallery-photo {
+  from {
+    transform: translateX(-12%) scale(1.16);
+  }
+  25% {
+    animation-timing-function: cubic-bezier(0.33, 0.33, 0.67, 1);
+    transform: translateX(-6%) scale(1.16);
+  }
+  50% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.67);
+    transform: translateX(0%) scale(1.04);
+  }
+  75% {
+    transform: translateX(6%) scale(1.16);
+  }
+  to {
+    transform: translateX(12%) scale(1.16);
+  }
+}
+
+@keyframes gallery-side-phone {
+  from {
+    transform: translateX(-12%);
+  }
+  to {
+    transform: translateX(12%);
+  }
+}
+
+@keyframes gallery-browser {
+  from {
+    transform: translateX(18%);
+  }
+  to {
+    transform: translateX(-18%);
+  }
+}
+
+@keyframes gallery-phone {
+  from {
+    transform: translateX(110%);
+  }
+  to {
+    transform: translateX(-110%);
+  }
+}
+
+@keyframes gallery-shot {
+  from {
+    transform: translate3d(70%, 18%, 60px) rotate(10deg);
+  }
+  25% {
+    animation-timing-function: cubic-bezier(0.33, 0.33, 0.67, 1);
+    transform: translate3d(35%, 18%, 60px) rotate(10deg);
+  }
+  50% {
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.67);
+    transform: translate3d(0%, 0%, 60px) rotate(-3deg);
+  }
+  75% {
+    transform: translate3d(-35%, 18%, 60px) rotate(-14deg);
+  }
+  to {
+    transform: translate3d(-70%, 18%, 60px) rotate(-14deg);
+  }
 }
 
 /* Touch screens (below lg): a tap fills a button the way a hover does on desktop, so the label flips colour with it. */
 @media (max-width: 1023.98px) {
-    .group:active > [data-btn-label='outline'],
-    .group:active > [data-btn-label='dark'],
-    .group:active > [data-btn-label='outline'] + svg,
-    .group:active > [data-btn-label='dark'] + svg {
-        color: var(--void);
-    }
+  .group:active > [data-btn-label="outline"],
+  .group:active > [data-btn-label="dark"],
+  .group:active > [data-btn-label="outline"] + svg,
+  .group:active > [data-btn-label="dark"] + svg {
+    color: var(--void);
+  }
 
-    .group:active > [data-btn-label='outline-dark'],
-    .group:active > [data-btn-label='outline-dark'] + svg {
-        color: var(--bone);
-    }
+  .group:active > [data-btn-label="outline-dark"],
+  .group:active > [data-btn-label="outline-dark"] + svg {
+    color: var(--bone);
+  }
 }
 
 /* A light that wanders across the hero grid on screens without a mouse, standing in for the pointer spotlight. */
 @theme {
-    --animate-roam: roam 16s ease-in-out infinite;
-    --animate-roam-grid: roam-grid 16s ease-in-out infinite;
-    --animate-nudge: nudge 1.8s ease-in-out infinite;
+  --animate-roam: roam 16s ease-in-out infinite;
+  --animate-roam-grid: roam-grid 16s ease-in-out infinite;
+  --animate-nudge: nudge 1.8s ease-in-out infinite;
 
-    /*
+  /*
      * The roaming light is a 340px window that travels across the hero (roam) while the grid inside
      * it travels the opposite way (roam-grid), so the lines stay put. Both are transforms, which the
      * GPU moves without repainting the hero on every frame. Sizes come from the hero's container units.
      */
-    @keyframes roam {
-        0%,
-        100% {
-            transform: translate(calc((100cqw - 340px) * 0.15), calc((100cqh - 340px) * 0.2));
-        }
-        25% {
-            transform: translate(calc((100cqw - 340px) * 0.85), calc((100cqh - 340px) * 0.35));
-        }
-        50% {
-            transform: translate(calc((100cqw - 340px) * 0.65), calc((100cqh - 340px) * 0.85));
-        }
-        75% {
-            transform: translate(calc((100cqw - 340px) * 0.2), calc((100cqh - 340px) * 0.65));
-        }
+  @keyframes roam {
+    0%,
+    100% {
+      transform: translate(
+        calc((100cqw - 340px) * 0.15),
+        calc((100cqh - 340px) * 0.2)
+      );
     }
+    25% {
+      transform: translate(
+        calc((100cqw - 340px) * 0.85),
+        calc((100cqh - 340px) * 0.35)
+      );
+    }
+    50% {
+      transform: translate(
+        calc((100cqw - 340px) * 0.65),
+        calc((100cqh - 340px) * 0.85)
+      );
+    }
+    75% {
+      transform: translate(
+        calc((100cqw - 340px) * 0.2),
+        calc((100cqh - 340px) * 0.65)
+      );
+    }
+  }
 
-    @keyframes roam-grid {
-        0%,
-        100% {
-            transform: translate(calc((100cqw - 340px) * -0.15), calc((100cqh - 340px) * -0.2));
-        }
-        25% {
-            transform: translate(calc((100cqw - 340px) * -0.85), calc((100cqh - 340px) * -0.35));
-        }
-        50% {
-            transform: translate(calc((100cqw - 340px) * -0.65), calc((100cqh - 340px) * -0.85));
-        }
-        75% {
-            transform: translate(calc((100cqw - 340px) * -0.2), calc((100cqh - 340px) * -0.65));
-        }
+  @keyframes roam-grid {
+    0%,
+    100% {
+      transform: translate(
+        calc((100cqw - 340px) * -0.15),
+        calc((100cqh - 340px) * -0.2)
+      );
     }
+    25% {
+      transform: translate(
+        calc((100cqw - 340px) * -0.85),
+        calc((100cqh - 340px) * -0.35)
+      );
+    }
+    50% {
+      transform: translate(
+        calc((100cqw - 340px) * -0.65),
+        calc((100cqh - 340px) * -0.85)
+      );
+    }
+    75% {
+      transform: translate(
+        calc((100cqw - 340px) * -0.2),
+        calc((100cqh - 340px) * -0.65)
+      );
+    }
+  }
 
-    @keyframes nudge {
-        0%,
-        100% {
-            transform: translateX(0);
-        }
-        50% {
-            transform: translateX(6px);
-        }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateX(0);
     }
+    50% {
+      transform: translateX(6px);
+    }
+  }
 }
 
 /* DXL CHANGE START: naye font ki letter spacing. Montech V02 display spacing. The face is monospaced and already spaced tight for display, so the
    tighter Archivo tracking classes on headings would crowd it. Unlayered on purpose so it wins over
    every tracking utility on Montech type; mono labels keep their own tracking. */
 :is(h1, h2, h3, h4, .font-heading):not(.font-mono) {
-    letter-spacing: -0.015em;
+  letter-spacing: -0.015em;
 }
 /* DXL CHANGE END */

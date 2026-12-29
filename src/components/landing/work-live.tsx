@@ -23,7 +23,7 @@ import { XMarkOutline } from "@/components/generals/logo";
 import { BrowserFrame, PhoneFrame } from "@/components/landing/device-frames";
 import { PaletteStrip } from "@/components/landing/work-study";
 import { getService } from "@/constants/services";
-import { projectLabel } from "@/constants/work";
+import { projectLabel, workGlow } from "@/constants/work";
 
 interface LiveShowcaseProps {
   study: WorkStudy;
@@ -41,7 +41,7 @@ type Shot = {
   src: string;
   alt: string;
   path?: string;
-  /* Width over height of a brand piece on the stage, such as '4/3', and where to crop it. */
+  /* Width over height of the piece, such as '4/3' (a site capture is 1440/900 unless set), and where to crop a brand piece. */
   aspect?: string;
   position?: string;
 };
@@ -97,7 +97,7 @@ const PGBX = "/images/work/pgbx";
 const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   "dxl-academy": {
     theme: {
-      glow: "39 86 200",
+      glow: workGlow["dxl-academy"],
       ice: "#a9beeb",
       deep: "#05060b",
       tile: "#070910",
@@ -193,7 +193,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   },
   kartz: {
     theme: {
-      glow: "255 192 0",
+      glow: workGlow.kartz,
       ice: "#ffe08a",
       deep: "#0e0f14",
       tile: "#14151b",
@@ -201,6 +201,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
     stage: {
       main: {
         src: `${KARTZ}/desktop-home.webp`,
+        aspect: "1439/762",
         alt: "The Kartz.pk homepage: On the move, with phones, electronics and home appliances at the best cash prices",
       },
       left: {
@@ -209,9 +210,9 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
         path: "/collections/easy-instalments",
       },
       right: {
-        src: `${KARTZ}/desktop-plan.webp`,
-        alt: "A product page with the instalment plans open: 3, 6, 9 or 12 months with 30% on delivery",
-        path: "/products/xiaomi-redmi-note-15-pro-8gb-256gb",
+        src: `${KARTZ}/desktop-plans.webp`,
+        aspect: "1440/874",
+        alt: "A refrigerator product page with the instalment plans open: 3, 6, 9 or 12 months with 30% on delivery",
       },
       phoneBack: {
         src: `${KARTZ}/mobile-plan.webp`,
@@ -249,9 +250,9 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
           caption: "Plan based EMI on every product page",
           shots: [
             {
-              src: `${KARTZ}/desktop-plan.webp`,
-              alt: "The Kartz instalment plans: 3 months at Rs 28,000, 6 months at Rs 15,750, 9 and 12 months, with the plan summary",
-              path: "/products/xiaomi-redmi-note-15-pro-8gb-256gb",
+              src: `${KARTZ}/desktop-plans.webp`,
+              aspect: "1440/874",
+              alt: "The Kartz instalment plans on a refrigerator: 3 months at Rs 69,867, 6 months at Rs 39,300, 9 months at Rs 27,656 and 12 months at Rs 22,925",
             },
           ],
         },
@@ -301,7 +302,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   },
   "lanka-coffee": {
     theme: {
-      glow: "196 122 76",
+      glow: workGlow["lanka-coffee"],
       ice: "#e9cfb3",
       deep: "#0e0907",
       tile: "#130d0a",
@@ -411,7 +412,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
     stageLabel: "Brand identity / Karachi",
     stageNote: "Glass, print and outdoor",
     theme: {
-      glow: "224 30 34",
+      glow: workGlow["mandarin-kitchen"],
       ice: "#f3c9c4",
       deep: "#0d0505",
       tile: "#140707",
@@ -521,7 +522,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
   },
   axelerate: {
     theme: {
-      glow: "201 162 72",
+      glow: workGlow.axelerate,
       ice: "#ecd492",
       deep: "#070604",
       tile: "#0d0b07",
@@ -617,7 +618,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
     stageLabel: "Brand identity / Two drops",
     stageNote: "Flight 24 and Café Sol",
     theme: {
-      glow: "226 208 64",
+      glow: workGlow.breakout,
       ice: "#f3e98a",
       deep: "#0b0a05",
       tile: "#12110a",
@@ -732,7 +733,7 @@ const SHOWCASES: Partial<Record<WorkStudySlug, Showcase>> = {
     stageLabel: "Customer app / Pakistan",
     stageNote: "Browsing as a guest",
     theme: {
-      glow: "28 140 84",
+      glow: workGlow.pgbx,
       ice: "#f4d58a",
       deep: "#03120a",
       tile: "#061a10",
@@ -866,6 +867,7 @@ const StageScreen: FC<StageScreenProps> = ({
         src={shot.src}
         alt={shot.alt}
         domain={hostOf(domain, shot.path)}
+        aspect={shot.aspect}
         sizes={sizes}
         priority={priority}
       />
@@ -908,11 +910,11 @@ const CoinMark: FC<{ shot: Shot; sizes: string }> = ({
     <div className="relative aspect-square">
       <span
         aria-hidden
-        className="absolute -inset-[44%] rounded-full border border-(--lv-ice)/10"
+        className="absolute inset-[-44%] rounded-full border border-(--lv-ice)/10"
       />
       <span
         aria-hidden
-        className="absolute -inset-[22%] animate-spin-slow rounded-full border border-dashed border-(--lv-ice)/35"
+        className="absolute inset-[-22%] animate-spin-slow rounded-full border border-dashed border-(--lv-ice)/35"
       />
       <span
         aria-hidden
@@ -1034,7 +1036,7 @@ const ShowcaseStage: FC<ShowcaseStageProps> = ({
         className="will-change-transform"
         style={frameStyles[motionOf(variant)]}
       >
-        <div className="chamfer relative aspect-[4/5] overflow-hidden bg-(--lv-deep) [--chamfer:22px] sm:aspect-[16/12] md:[--chamfer:32px] lg:aspect-[16/9]">
+        <div className="chamfer relative aspect-4/5 overflow-hidden bg-(--lv-deep) [--chamfer:22px] sm:aspect-16/12 md:[--chamfer:32px] lg:aspect-video">
           <motion.div
             aria-hidden
             className="absolute inset-0 bg-[radial-gradient(70%_55%_at_50%_0%,rgb(var(--lv-glow)/0.6),transparent_72%)] will-change-transform"
@@ -1055,7 +1057,7 @@ const ShowcaseStage: FC<ShowcaseStageProps> = ({
 
           <motion.div
             aria-hidden
-            className="absolute left-1/2 top-1/2 w-[78%] max-w-[900px] -translate-x-1/2 -translate-y-1/2 text-[rgb(var(--lv-glow)/0.3)] will-change-transform"
+            className="absolute left-1/2 top-1/2 w-[78%] max-w-225 -translate-x-1/2 -translate-y-1/2 text-[rgb(var(--lv-glow)/0.3)] will-change-transform"
             style={{ rotate: markRotate }}
           >
             <XMarkOutline className="h-auto w-full" />
@@ -1075,7 +1077,7 @@ const ShowcaseStage: FC<ShowcaseStageProps> = ({
                 className="absolute left-[-6%] top-[24%] z-0 w-[36%] sm:left-[14%] sm:top-[18%] sm:w-[23%] lg:left-[25%] lg:top-[17%] lg:w-[16%] will-change-transform"
                 style={{ x: leftX, y: backY }}
               >
-                <div className="-rotate-[8deg] opacity-85">
+                <div className="rotate-[-8deg] opacity-85">
                   <PhoneFrame
                     src={stage.left.src}
                     alt={stage.left.alt}
@@ -1118,7 +1120,7 @@ const ShowcaseStage: FC<ShowcaseStageProps> = ({
                 className="absolute bottom-[-14%] left-[6%] z-20 hidden w-[14%] lg:block will-change-transform"
                 style={{ y: phoneBackY }}
               >
-                <div className="-rotate-[10deg]">
+                <div className="rotate-[-10deg]">
                   <PhoneFrame
                     src={stage.phoneBack.src}
                     alt={stage.phoneBack.alt}
@@ -1147,7 +1149,7 @@ const ShowcaseStage: FC<ShowcaseStageProps> = ({
                 className="absolute left-[3%] top-[13%] z-0 hidden w-[44%] lg:block will-change-transform"
                 style={{ x: leftX, y: backY }}
               >
-                <div className="-rotate-[7deg] opacity-80">
+                <div className="rotate-[-7deg] opacity-80">
                   <StageScreen
                     shot={stage.left}
                     domain={domain}
@@ -1161,7 +1163,7 @@ const ShowcaseStage: FC<ShowcaseStageProps> = ({
                 className="absolute right-[3%] top-[11%] z-0 hidden w-[42%] lg:block will-change-transform"
                 style={{ x: rightX, y: backY }}
               >
-                <div className="rotate-[6deg] opacity-80">
+                <div className="rotate-6 opacity-80">
                   <StageScreen
                     shot={stage.right}
                     domain={domain}
@@ -1193,7 +1195,7 @@ const ShowcaseStage: FC<ShowcaseStageProps> = ({
                 className="absolute bottom-[-24%] left-[6%] z-20 w-[34%] sm:bottom-[-30%] sm:w-[24%] lg:bottom-[-26%] lg:left-[9%] lg:w-[14%] will-change-transform"
                 style={{ y: phoneBackY }}
               >
-                <div className="-rotate-[8deg]">
+                <div className="rotate-[-8deg]">
                   {brand ? (
                     <PrintFrame
                       shot={stage.phoneBack}
@@ -1371,18 +1373,18 @@ const AngleTile: FC<AngleTileProps> = ({
 };
 
 const HOVER_LIFT =
-  "transition-[translate,scale] duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.02] max-lg:group-data-[focus=on]/focus:-translate-y-2";
+  "transition-[translate,scale] duration-1100 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2 group-hover:scale-[1.02] max-lg:group-data-[focus=on]/focus:-translate-y-2";
 const HOVER_ZOOM =
-  "transition-[scale] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] max-lg:group-data-[focus=on]/focus:scale-[1.06]";
+  "transition-[scale] duration-1400 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06] max-lg:group-data-[focus=on]/focus:scale-[1.06]";
 
 /* Where each of the six tiles sits in the bento grid, in order. */
 const TILE_LAYOUT = [
-  "aspect-[4/3] md:col-span-7 md:aspect-auto md:h-[32rem] lg:h-[36rem]",
-  "aspect-[4/5] md:col-span-5 md:aspect-auto md:h-[32rem] lg:h-[36rem]",
-  "aspect-[4/5] md:col-span-4 md:aspect-auto md:h-[30rem]",
-  "aspect-[4/3] md:col-span-8 md:aspect-auto md:h-[30rem]",
-  "aspect-[4/3] md:col-span-6 md:aspect-auto md:h-[26rem]",
-  "aspect-[4/3] md:col-span-6 md:aspect-auto md:h-[26rem]",
+  "aspect-4/3 md:col-span-7 md:aspect-auto md:h-128 lg:h-144",
+  "aspect-4/5 md:col-span-5 md:aspect-auto md:h-128 lg:h-144",
+  "aspect-4/5 md:col-span-4 md:aspect-auto md:h-120",
+  "aspect-4/3 md:col-span-8 md:aspect-auto md:h-120",
+  "aspect-4/3 md:col-span-6 md:aspect-auto md:h-104",
+  "aspect-4/3 md:col-span-6 md:aspect-auto md:h-104",
 ];
 
 /* Drift speed of each tile, in order. Neighbours differ by less than the row gap, so tiles never touch. */
@@ -1402,6 +1404,7 @@ const TileContent: FC<{ tile: Tile; domain: string }> = ({
             src={shot.src}
             alt={shot.alt}
             domain={hostOf(domain, shot.path)}
+            aspect={shot.aspect}
             sizes="(min-width: 768px) 52vw, 90vw"
           />
         </div>
@@ -1440,7 +1443,7 @@ const TileContent: FC<{ tile: Tile; domain: string }> = ({
           return (
             <div
               key={item.src}
-              className={cn("max-w-[15rem]", width, HOVER_LIFT)}
+              className={cn("max-w-60", width, HOVER_LIFT)}
               style={{ transitionDelay: `${index * 90}ms` }}
             >
               <div
@@ -1465,7 +1468,7 @@ const TileContent: FC<{ tile: Tile; domain: string }> = ({
   if (tile.kind === "mark") {
     return (
       <div className="absolute inset-0 flex items-center justify-center pb-[12%]">
-        <div className={cn("w-[42%] max-w-[15rem]", HOVER_ZOOM)}>
+        <div className={cn("w-[42%] max-w-60", HOVER_ZOOM)}>
           <CoinMark shot={shot} sizes="(min-width: 768px) 16vw, 40vw" />
         </div>
       </div>
@@ -1598,7 +1601,7 @@ const GhostIndex: FC<{ index: string; flip: boolean }> = ({
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none absolute -right-[3vw] top-0 h-[80vh]"
+      className="pointer-events-none absolute right-[-3vw] top-0 h-[80vh]"
     >
       <motion.span
         /* DXL CHANGE: naya font (sirf ye ek line) */ className="type-outline block whitespace-nowrap font-heading text-[clamp(6rem,15vw,16rem)] font-semibold leading-none tracking-[-0.06em] [--outline-color:rgb(var(--lv-glow)/0.4)] [--outline-width:1.5px] will-change-transform"
@@ -1719,7 +1722,7 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({
                       as="li"
                       x={-16}
                       y={0}
-                      className="group/item group/focus relative flex items-start gap-4 border-b border-border py-4 transition-colors duration-300 hover:bg-bone/[0.03]"
+                      className="group/item group/focus relative flex items-start gap-4 border-b border-border py-4 transition-colors duration-300 hover:bg-bone/3"
                     >
                       <FocusProbe />
                       <span className="mt-1 font-mono text-[11px] text-ignition">
@@ -1828,7 +1831,7 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({
                 >
                   <p className="flex flex-wrap items-baseline gap-2">
                     <span
-                      /* DXL CHANGE: naya font (sirf ye ek line) */ className="font-heading text-[clamp(2.4rem,4vw,3.4rem)] font-semibold leading-none tracking-[-0.05em] text-bone transition-colors duration-500 group-hover:text-ignition"
+                      /* DXL CHANGE: naya font (sirf ye ek line) */ className="font-heading text-[clamp(2.4rem,4vw,3.4rem)] font-semibold leading-none tracking-tighter text-bone transition-colors duration-500 group-hover:text-ignition"
                     >
                       {item.value}
                     </span>
@@ -1878,11 +1881,6 @@ export const LiveShowcase: FC<LiveShowcaseProps> = ({
       />
     </section>
   );
-};
-
-/* The client colour a live project's showcase glows with, as an "r g b" triple, for other sections to reuse. */
-export const getShowcaseGlow = (slug: WorkStudySlug): string | null => {
-  return SHOWCASES[slug]?.theme.glow ?? null;
 };
 
 /* What the scroll interlude before a live project shows: its colours, whether it is a site, brand or app, and the stage's main screen as the cover. */

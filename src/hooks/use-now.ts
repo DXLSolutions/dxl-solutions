@@ -1,55 +1,64 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
 
-const timeFormatters = new Map<string, Intl.DateTimeFormat>()
-const offsetFormatters = new Map<string, Intl.DateTimeFormat>()
+const timeFormatters = new Map<string, Intl.DateTimeFormat>();
+const offsetFormatters = new Map<string, Intl.DateTimeFormat>();
 
 export const useNow = (interval: number = 1000): Date | null => {
-    const [now, setNow] = useState<Date | null>(null)
+  const [now, setNow] = useState<Date | null>(null);
 
-    useEffect(() => {
-        setNow(new Date())
+  useEffect(() => {
+    setNow(new Date());
 
-        const id = window.setInterval(() => setNow(new Date()), interval)
+    const id = window.setInterval(() => setNow(new Date()), interval);
 
-        return () => window.clearInterval(id)
-    }, [interval])
+    return () => window.clearInterval(id);
+  }, [interval]);
 
-    return now
-}
+  return now;
+};
 
-export const formatTime = (date: Date, timeZone: string, withSeconds: boolean = false): string => {
-    const key = `${timeZone}-${withSeconds}`
-    let formatter = timeFormatters.get(key)
+export const formatTime = (
+  date: Date,
+  timeZone: string,
+  withSeconds: boolean = false,
+): string => {
+  const key = `${timeZone}-${withSeconds}`;
+  let formatter = timeFormatters.get(key);
 
-    if (!formatter) {
-        formatter = new Intl.DateTimeFormat('en-GB', {
-            timeZone,
-            hour: '2-digit',
-            minute: '2-digit',
-            second: withSeconds ? '2-digit' : undefined,
-            hourCycle: 'h23'
-        })
-        timeFormatters.set(key, formatter)
-    }
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-GB", {
+      timeZone,
+      hour: "2-digit",
+      minute: "2-digit",
+      second: withSeconds ? "2-digit" : undefined,
+      hourCycle: "h23",
+    });
+    timeFormatters.set(key, formatter);
+  }
 
-    return formatter.format(date)
-}
+  return formatter.format(date);
+};
 
 export const formatOffset = (date: Date, timeZone: string): string => {
-    let formatter = offsetFormatters.get(timeZone)
+  let formatter = offsetFormatters.get(timeZone);
 
-    if (!formatter) {
-        formatter = new Intl.DateTimeFormat('en-US', { timeZone, timeZoneName: 'shortOffset' })
-        offsetFormatters.set(timeZone, formatter)
-    }
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-US", {
+      timeZone,
+      timeZoneName: "shortOffset",
+    });
+    offsetFormatters.set(timeZone, formatter);
+  }
 
-    const part = formatter.formatToParts(date).find(item => item.type === 'timeZoneName')
+  const part = formatter
+    .formatToParts(date)
+    .find((item) => item.type === "timeZoneName");
 
-    return part ? part.value.replace('GMT', 'UTC') : ''
-}
+  return part ? part.value.replace("GMT", "UTC") : "";
+};
 
 const getHourIn = (date: Date, timeZone: string): number => {
-    const value = formatTime(date, timeZone).split(':')[0]
+  const value = formatTime(date, timeZone).split(":")[0];
 
-    return Number.parseInt(value, 10)
-}
+  return Number.parseInt(value, 10);
+};

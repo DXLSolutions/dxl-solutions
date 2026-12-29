@@ -8,7 +8,11 @@ import { PhoneFrame } from "@/components/landing/device-frames";
 
 interface MockupProps {
   className?: string;
+  /* How wide the picture inside is shown. */
+  sizes?: string;
 }
+
+const MOCKUP_SIZES = "(min-width: 768px) 34vw, 72vw";
 
 const delay = (seconds: number): CSSProperties => ({
   animationDelay: `${seconds}s`,
@@ -107,7 +111,7 @@ const NabzMockup: FC<MockupProps> = ({ className }): ReactNode => {
     {
       token: "03",
       name: "Checked in",
-      tone: "bg-[#0b1f33]/[0.06] text-[#0b1f33]",
+      tone: "bg-[#0b1f33]/6 text-[#0b1f33]",
     },
     { token: "04", name: "On the way", tone: "bg-[#e5484d]/15 text-[#e5484d]" },
   ];
@@ -330,7 +334,7 @@ const NoorMockup: FC<MockupProps> = ({ className }): ReactNode => {
     >
       <div
         aria-hidden
-        className="absolute -right-[12cqw] -top-[16cqw] size-[52cqw] rounded-full [background-image:repeating-conic-gradient(rgba(255,184,0,0.16)_0deg_5deg,transparent_5deg_15deg)] animate-spin-slow"
+        className="absolute right-[-12cqw] top-[-16cqw] size-[52cqw] rounded-full bg-[repeating-conic-gradient(rgba(255,184,0,0.16)_0deg_5deg,transparent_5deg_15deg)] animate-spin-slow"
       />
       <div
         aria-hidden
@@ -431,7 +435,10 @@ const liveMockup = (
   background: string,
   chrome: string,
 ): FC<MockupProps> => {
-  const LiveMockup: FC<MockupProps> = ({ className }): ReactNode => {
+  const LiveMockup: FC<MockupProps> = ({
+    className,
+    sizes = MOCKUP_SIZES,
+  }): ReactNode => {
     return (
       <div
         className={cn(
@@ -449,7 +456,7 @@ const liveMockup = (
             <span className="size-[1.5cqw] rounded-full bg-white/15" />
             <span className="size-[1.5cqw] rounded-full bg-white/15" />
           </span>
-          <span className="mx-auto flex items-center gap-[1cqw] rounded-full bg-white/[0.06] px-[4cqw] py-[0.8cqw] text-[1.9cqw] leading-none text-white/60">
+          <span className="mx-auto flex items-center gap-[1cqw] rounded-full bg-white/6 px-[4cqw] py-[0.8cqw] text-[1.9cqw] leading-none text-white/60">
             <Lock aria-hidden className="size-[1.7cqw]" />
             {domain}
           </span>
@@ -460,7 +467,7 @@ const liveMockup = (
             src={src}
             alt=""
             fill
-            sizes="(min-width: 768px) 34vw, 72vw"
+            sizes={sizes}
             className="object-cover object-top"
           />
         </div>
@@ -492,7 +499,10 @@ const LankaCoffeeMockup = liveMockup(
 
 /* A brand project shows one of its own pieces instead of a website. */
 const brandMockup = (src: string, position: string): FC<MockupProps> => {
-  const BrandMockup: FC<MockupProps> = ({ className }): ReactNode => {
+  const BrandMockup: FC<MockupProps> = ({
+    className,
+    sizes = MOCKUP_SIZES,
+  }): ReactNode => {
     return (
       <div
         className={cn(
@@ -504,7 +514,7 @@ const brandMockup = (src: string, position: string): FC<MockupProps> => {
           src={src}
           alt=""
           fill
-          sizes="(min-width: 768px) 34vw, 72vw"
+          sizes={sizes}
           className="object-cover"
           style={{ objectPosition: position }}
         />
@@ -561,16 +571,15 @@ const MOCKUPS: Record<WorkStudySlug, FC<MockupProps>> = {
   pgbx: PgbxMockup,
 };
 
-interface StudyMockupProps {
+interface StudyMockupProps extends MockupProps {
   slug: WorkStudySlug;
-  className?: string;
 }
 
 export const StudyMockup: FC<StudyMockupProps> = ({
   slug,
-  className,
+  ...props
 }): ReactNode => {
   const Mockup = MOCKUPS[slug];
 
-  return <Mockup className={className} />;
+  return <Mockup {...props} />;
 };
